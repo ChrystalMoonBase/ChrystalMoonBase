@@ -14,7 +14,7 @@ All rights in these hardware designs are held by Berechja Kerkdijk and Nexus Ign
 
 This licence applies to all **hardware designs** in this repository, including:
 
-- CMB8LF-L1 robot chassis — mechanical design, leg architecture, tool head interfaces
+- CMB8LF robot chassis — mechanical design, leg architecture, tool head interfaces
 - The MAST-POD structure — mast segments, bloom deployment, anchoring variants
 - All dome architecture designs — layer specifications, construction concepts
 - All processing module concepts — M-Glass, M-Ti, M-O2, and all others

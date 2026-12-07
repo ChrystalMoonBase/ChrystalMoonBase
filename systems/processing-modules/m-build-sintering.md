@@ -82,7 +82,7 @@ the regolith's (weak) microwave absorption.
         CMB8LF robot arm
               │
         ┌─────┴─────┐
-        │  laser /  │   <- 808 nm sinter / 976 nm anneal (per S1 design)
+        │  laser /  │   <- 808 nm sinter / 976 nm anneal (per CMB8LF Prototype design)
         │  optics   │      or concentrated-solar spot
         └─────┬─────┘
               ▼  focused beam (~MW/m² spot)

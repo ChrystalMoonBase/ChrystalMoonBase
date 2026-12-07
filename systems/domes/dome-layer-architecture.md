@@ -39,7 +39,7 @@ Layers are listed from outside to inside — from the lunar environment toward t
 **Thickness:** TBD by structural engineering  
 **Function:** Primary structure, radiation shielding, micrometeorite protection
 
-The outermost layer is sintered directly from the lunar regolith by CMB8LF-L1 robots. It is not a manufactured component delivered from Earth — it is grown in place from the Moon's own material.
+The outermost layer is sintered directly from the lunar regolith by CMB8LF robots. It is not a manufactured component delivered from Earth — it is grown in place from the Moon's own material.
 
 The sintered highland-anorthosite shell provides:
 - **Mass shielding against radiation** — the primary defence against galactic cosmic rays and solar energetic particles. The required thickness to achieve Mars-equivalent radiation levels inside is a function of sintered-regolith density and composition — this requires calculation with actual Peary regolith composition data, which is not yet available. Estimates suggest 2–5 metres of regolith equivalent for adequate shielding, though thinner layers combined with the water layer (Layer 4) provide substantial additional protection.

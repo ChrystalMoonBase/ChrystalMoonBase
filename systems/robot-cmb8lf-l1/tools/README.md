@@ -1,71 +1,45 @@
-# CMB8LF-L1 Tool Interface — EPM Standard & Spare Parts
+# CMB8LF Tool Interface — Fixed Palm Lasers (replaces EPM tool rack)
 
 **Chrystal Moon Base · Phase 0.2**
+**Status:** Revised 6 Dec 2026
 **Licence:** CC0
 
 ---
 
-## What the EPM rack holds
+## What changed
 
-Every CMB8LF-L1 tool — including the arm modules themselves — connects via the same EPM interface. The rack in each garage holds everything:
+The CMB8LF no longer swaps tool modules. Earlier versions described an EPM (electropermanent magnet) tool rack with a swappable sintering-laser module and a W-Re forming tip. That design is replaced by:
 
-| Item | Type | Phase | Purpose |
-|---|---|---|---|
-| Sintering laser module | Arm module (left) | 0.2 | Melts regolith to ~1200C |
-| W-Re forming tip | Arm module (right) | 0.2 | Shapes and smooths molten regolith |
-| Bulldozer blade | Heavy tool | 0.2 | Grades loose regolith |
-| Digger tool | Heavy tool | 1.2+ | Excavates underground tunnels |
+- **Two lasers fixed in the two palms** (one sinters, one anneals; either palm can take either role), see `../head-sintering.md`
+- **Four-finger hands** (N/E/S/W): precise positioning, tweezers, scooping and a protective shroud around the laser, see `../front-limbs-arm-mode.md`
+- The robot is **head-less**; there are no detachable heads.
 
-Spares of the laser module and W-Re tip are stored alongside the heavy tools. Same rack. Same EPM connection. Same swap procedure.
+Digging and dozing are done by the CMB Excavator (see `../../robot-excavator/`), not by the CMB8LF (decision 2026-07-20).
 
 ---
 
-## The EPM interface
+## Where the EPM is still used
+
+The EPM principle (a permanent magnet holds without power; a short pulse of under 5 W for under 1 s switches it) remains the **leg coupling** described in `../chassis.md`. Fail mode: locked, so a power loss does not drop a leg.
 
 | Parameter | Value |
 |---|---|
-| Activation energy | less than 5 W for less than 1 second |
-| Hold power | 0 W — permanent magnet holds without power |
-| Release energy | less than 5 W for less than 1 second |
-| Moving parts | None |
-| Fail mode | Locked — module cannot accidentally drop |
+| Activation / release energy | under 5 W for under 1 s [design target, unverified] |
+| Hold power | 0 W (permanent magnet) |
+| Fail mode | Locked |
 
 ---
 
-## Swap procedure (any module)
+## Sensors
 
-1. Robot walks to tool rack
-2. EPM pulse — module detaches
-3. Robot aligns arm-tip to replacement module on rack
-4. EPM pulse — locked
-5. Robot resumes work
-
-No second robot. No human. No mission pause.
+All sensors (terrain scanner, thermal camera, photodiodes, load cells, cameras) are permanently integrated in body and legs. They never swap.
 
 ---
 
-## Two-arm operation
+## Open question: wear parts
 
-The two arm-legs operate independently. In standard sintering mode:
-
-- **Left arm:** laser module active — melts the surface
-- **Right arm:** W-Re forming tip active — presses and shapes the melt
-
-When heavy physical work is needed, one or both arm modules are swapped for the blade or digger. The laser and forming tip go back on the rack while the heavy tool is in use. When the grading or excavation is done, the robot picks its arm modules back up.
-
----
-
-## What is NOT an EPM swap
-
-All sensors (terrain scanner, temperature sensors, cameras, photodiodes, structural load cells) are permanently integrated into the chassis body. They never swap. They never go on the rack.
-
----
-
-## Compatibility
-
-The W-Re forming tip and the sintering laser module both use the same EPM mounting geometry. A robot with two forming tips or two laser modules is mechanically possible — though the standard configuration is one of each.
+Finger contact surfaces near the melt (tungsten-rhenium class candidate, see `../../MATERIALS-POLICY.md`) and the shroud liner wear out. How a worn finger or palm is replaced (by another robot, by hand, from Earth-supplied spares) is not yet decided.
 
 ---
 
 **Parent:** [../README.md](../README.md)
-**Repository:** github.com/ChrystalMoonBase/ChrystalMoonBase

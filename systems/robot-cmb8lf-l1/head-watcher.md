@@ -1,4 +1,4 @@
-# CMB8LF-L1 — The Watcher Task (Quality Control and Monitoring)
+# CMB8LF — The Watcher Task (Quality Control and Monitoring)
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal  

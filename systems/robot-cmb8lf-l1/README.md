@@ -1,7 +1,7 @@
-# CMB8LF-L1 — Autonomous Octopod Construction Robot
+# CMB8LF — Autonomous Octopod Construction Robot
 
 **Chrystal Moon Base · Phase 0.2**
-**Status:** Concept proposal — no prototype exists. Open question, not a specification.
+**Status:** Concept proposal — no prototype exists. Open question, not a specification. Revised 6 Dec 2026 (head-less, two-laser, four-finger hands).
 **Kinematic reference:** [Robugtix T8](https://www.robugtix.com) — 8 legs, 3 DOF/leg, verified platform
 **Licence:** CC0 (documents) · CERN-OHL-S-2.0 (hardware designs)
 
@@ -9,7 +9,7 @@
 
 ## Design philosophy: sixteen identical, fully capable
 
-There are no specialists. There is no dependency between robots. Every CMB8LF-L1 is identical to every other CMB8LF-L1, and every CMB8LF-L1 can do everything.
+There are no specialists. There is no dependency between robots. Every CMB8LF is identical to every other CMB8LF, and every CMB8LF can do everything.
 
 This is not a choice driven by elegance. It is driven by reliability. On the Moon there is no repair crew. With sixteen identical chassis, loss of one robot means loss of one-sixteenth of capacity — nothing more. The other fifteen continue unchanged.
 
@@ -19,113 +19,88 @@ This is not a choice driven by elegance. It is driven by reliability. On the Moo
 
 | Parameter | Value | Notes |
 |---|---|---|
-| Mass | ~300 kg | Estimated |
+| Mass | ~250–350 kg | Estimate only — not a design target; robustness first |
 | Legs | 8 × 3-DOF | T8 kinematic architecture |
-| Configuration | 6 stance · 2 arm-legs | Front pair — each carries a separate module |
-| Foot type | Snowshoe flat plate | 400 × 150 mm — no sinkage in 1/6 g regolith |
-| Frame | Ti-6Al-4V | Titanium alloy structural skeleton |
+| Head | None (head-less) | Brain in the body; sensing distributed over body and legs |
+| Configuration | 6 stance · 2 arm-legs | Front pair — each carries one laser in its palm |
+| Hand | 4 precise fingers (N/E/S/W) | Tweezer, scoop and laser-shroud modes (see below) |
+| Lasers | 2 per robot | One sinters, one anneals (slow cooling); either palm can take either role |
+| Foot type | Snowshoe flat plate | 400 × 150 mm — no sinkage in 1/6 g regolith [unverified, needs test] |
+| Frame | Ti-6Al-4V (Earth-supplied) | Highland regolith is poor in Ti and Fe; see `../MATERIALS-POLICY.md` |
 | Armour | Mineral fibre (anorthosite) + MgAl2O4 ceramic | Multi-layer thermal and impact protection |
-| Power | Laser beaming | GaAs PV receiver, quadrant beam tracking |
-| Battery | Solid-state LiPON | One cell per leg segment — local motor power |
-| Left arm module | Sintering laser | 10-20 cm compact unit, EPM-swappable |
-| Right arm module | W-Re alloy forming tip | Direct regolith shaping, EPM-swappable |
-| Heavy tool interface | EPM electropermanent magnet | less than 5 W pulse to lock, 0 W to hold |
-| Temperature range | -180C to +130C | Full Peary crater rim operational envelope |
-| AI system | Triple Modular Redundancy TMR | Fault-tolerant autonomous control |
+| Power | Laser beaming | GaAs PV receivers distributed over the body; cautious 30–40 % efficiency margin |
+| Battery | Solid-state, distributed (25 units) | See `chassis.md` |
+| Temperature range | −180 °C to +130 °C | Full Peary crater rim operational envelope [unverified] |
+| AI system | Triple Modular Redundancy (TMR) | Fault-tolerant autonomous control |
 | Degraded mode | 5-leg gait | On single leg failure — no mission abort |
-| Dust sealing | Triple-ring brush NiC fibre | All joints and rotation interfaces |
+| Dust sealing | Triple-ring brush NiC fibre | All joints and rotation interfaces [unverified] |
+
+Leg couplings use the electromagnetic (EPM) interface described in `chassis.md`. Work tools are **not** swapped: the lasers are fixed in the palms.
 
 ---
 
-## The two-arm system: melt and form
+## The two-arm system: sinter and anneal
 
-This is the core of what the CMB8LF-L1 does. Two arm-legs. Two functions. One continuous motion.
+Two arm-legs. Two lasers. One continuous motion. Details in `head-sintering.md`.
 
-### Left arm — laser module
+- **Sinter laser** (one palm): heats the regolith to sintering or melting temperature. Reference temperatures: ~1,200 °C for mare basalt, ~1,550 °C for highland anorthosite (Peary). The anorthosite coupling to near-infrared light is uncertain and must be tested.
+- **Anneal laser** (other palm): follows closely behind the sinter spot and cools the material slowly, which reduces thermal-stress cracks and brittleness. The roles can be swapped at any time (either palm, either role).
+- A thermal camera watches the spot; the AI adjusts power and speed.
+- The robot builds **layer by layer**: a very thin layer is melted, then the next layer on top, up to a total thickness of ~25 cm.
 
-A compact laser unit (10-20 cm) connects to the left arm-leg via EPM. It melts lunar regolith to approximately 1100-1200 degrees C. The laser module is a swappable unit: if it fails, the robot walks to the tool rack, disconnects the old module, picks up a spare, and resumes in minutes.
+> **Feedstock note:** The ~1,200 °C figure is basalt-referenced. The Peary feedstock is highland anorthosite, which melts hotter (~1,550 °C), raising laser-energy demand. See `systems/sintering/laser-sintering-physics.md`.
 
-### Right arm — W-Re forming tip
+### The four-finger hand
 
-A tungsten-rhenium alloy tip connects to the right arm-leg via EPM. While the left arm melts the surface, the right arm presses, shapes, and holds the molten regolith as it cools from ~1200C toward ~800C. The result is a formed, smooth, solid surface.
+Each arm-leg ends in a hand with four fingers (north, east, south, west) around the palm that carries the laser:
 
-In vacuum there is no convective cooling. Molten regolith in lunar vacuum cools significantly slower than on Earth, giving the forming tip time to work. At forming temperature its viscosity is comparable to thick syrup — a few newtons of steady pressure is enough to shape it. (Viscosity/temperature figures here are basalt-referenced; see the feedstock note below.)
+- **Precision:** the fingers position accurately; two pointing down can act as tweezers.
+- **Scooping:** the fingers can scoop loose regolith.
+- **Shroud:** while the laser fires, the four fingers close around the beam and protect the surroundings (and the robot) from stray light and spatter.
+- **Contact surfaces:** where fingers touch hot material a high-melting metal is the candidate (tungsten-rhenium class, optional HfC coating, melting point 3,958 °C). Caveats: W-Re is brittle at lunar cold (pre-heat before contact), is non-magnetic, and is Earth-supplied (no Peary source). Whether molten anorthosite sticks to it is untested. Sources and further caveats: `../MATERIALS-POLICY.md`.
+- **Thermal isolation:** a ceramic thermal break (aerogel + ZrO2 standoffs) between hot finger/palm parts and the Ti-6Al-4V arm structure [design idea, untested].
 
-This is, in essence, robotic glassblowing on the Moon — with melted regolith (anorthosite).
+Details of motion and stance: `front-limbs-arm-mode.md`.
 
-> **Feedstock note:** The ~1,200 °C figure is *basalt-referenced* (from published experiments and simulants). The actual Peary feedstock is highland anorthosite, which melts hotter (~1,550 °C), raising laser-energy demand and tightening forming-tip and cooling margins. See `systems/sintering/laser-sintering-physics.md` → "Melt Temperature — Basalt versus Highland Anorthosite".
+### If something fails
 
-
-**Why W-Re:**
-
-| Property | Value | Significance |
-|---|---|---|
-| Melting point | above 3000C | Safe margin over molten regolith (~1,200 C basalt-ref / ~1,550 C anorthosite) |
-| Ductility | W-25%Re: significantly higher elongation than pure W | Survives arm-leg impact loads without fracture |
-| Magnetic | Non-magnetic | Does not attract electrostatically charged lunar dust |
-| Chemical stability | No oxidation below 500-600C | In lunar vacuum: zero oxidation |
-| Surface coating | HfC melting point 3958C | Reduces molten-regolith adhesion to the tip |
-
-**Thermal isolation:** A ceramic thermal break (aerogel + ZrO2 standoffs) sits between the W-Re tip and the Ti-6Al-4V arm structure.
-
-### If a module fails: detach and replace
-
-Both the laser module and the W-Re forming tip connect via the same EPM interface. If either fails:
-
-1. Robot walks to the tool rack
-2. EPM pulse — module detaches
-3. Robot picks up spare module from rack
-4. EPM pulse — locked
-5. Robot resumes
-
-No other robot needed. No mission pause. Spare inventory: laser modules, W-Re tips, bulldozer blades, digger tools — all in the same rack, all using the same EPM interface.
+- **Leg or arm-leg damaged:** decouple it (EPM leg interface), AI re-plans the gait; 5-leg degraded mode.
+- **A laser fails:** the other laser takes over the sinter role (either palm can do either role) at reduced quality (no slow cooling) until repair or replacement by another robot or by hand.
+- Spare palms/fingers as Earth-supplied wear parts are an open question.
 
 ### Two robots working together
 
-One robot can operate both arms on a single patch. Two robots can also collaborate: one melts with its left arm while the second forms with its right arm on the same surface. This doubles throughput on critical sections and provides natural redundancy.
+One robot works a patch alone. Two robots can also collaborate on the same surface (one sinters, the other anneals), which doubles throughput on critical sections and gives natural redundancy.
 
 ---
 
 ## All sensors integrated in the chassis
 
-No sensor specialist. Every CMB8LF-L1 carries the full suite permanently:
+Every CMB8LF carries the full suite permanently, distributed over body and legs:
 
-- Terrain scanner — continuous surface mapping
-- Temperature sensors — monitoring sintered surface temperature in real time
+- Terrain scanner (LiDAR/ranging) — continuous surface mapping
+- Thermal camera and temperature sensors — sintered surface temperature in real time
 - Beam tracking photodiode — quadrant sensor for laser power alignment at 100 Hz
 - Structural load sensors — in each leg segment
-- Stereo cameras — on the main body
+- Stereo/work-zone cameras — for situation assessment by a human engineer (not real-time control: ~2.6 s delay)
 
 ---
 
 ## Stability during arm operation
 
-Six stance legs hold the robot steady while both arm-legs work.
-
-**Snowshoe feet** — 400 x 150 mm flat plates distribute ground pressure. No sinkage even under arm reaction forces in 1/6 g regolith.
-
-**Six-leg positioning** — 3 DOF per leg. All six splay wide, lower the centre of mass, and pre-load before arm contact.
-
-**W-Re tip geometry** — the forming tip presses with controlled, predictable force. The HfC coating prevents sticking. The arm releases cleanly at any point in the forming cycle.
+Six stance legs hold the robot steady while both arm-legs work. Snowshoe feet distribute ground pressure; all six legs splay wide, lower the centre of mass and pre-load before arm contact. The stability margin of a six-leg stance under arm reaction forces has not been analysed yet.
 
 ---
 
-## Heavy tool operations (EPM-swapped)
+## Heavy regolith moving
 
-When the robot needs to move large volumes of loose regolith or excavate tunnels, it swaps one or both arm modules for heavy tools:
-
-- **[Bulldozer blade](./tools/bulldozer-blade.md)** — Al-Mg-Sc, 1.2 m x 0.4 m
-- **[Digger tool](./tools/digger-tool.md)** — counter-rotating bucket drums (Phase 1.2+)
-
-The swap is the same motion as swapping a laser module or forming tip. Walk to rack, EPM pulse, walk away.
+Moving large volumes of loose regolith and excavating tunnels is the job of the robot types in `systems/robot-excavator/` and the Auger worms (`horizon/`). The CMB8LF scoops only small amounts with its fingers. The earlier EPM-swapped bulldozer blade and digger tool were already moved to the CMB Excavator on 2026-07-20 and are no longer CMB8LF tools.
 
 ---
 
 ## What this replaces
 
-**Previous concept (archived):** Four specialist robot types — melter, all-rounder, temperature buddy, bulldozer. Specialist dependency.
-
-**Current concept:** Sixteen identical chassis. Left arm melts. Right arm forms. EPM swaps anything. Nothing depends on a specialist.
+**Archived concepts:** four specialist robot types (melter, all-rounder, temperature buddy, bulldozer); a detachable-head variant; EPM-swappable laser module and forming tip. Current concept: identical head-less chassis, two lasers in the palms, four-finger hands.
 
 ---
 
@@ -133,13 +108,13 @@ The swap is the same motion as swapping a laser module or forming tip. Walk to r
 
 | Question | Why it matters |
 |---|---|
-| Does molten regolith (anorthosite) adhere to HfC-coated W-Re? | Core feasibility of the forming tip |
-| Optimal W-Re tip geometry for molten-regolith shaping | Flat press? Curved blade? Requires physical test |
+| Does molten regolith (anorthosite) adhere to HfC-coated W-Re finger surfaces? | Core feasibility of the contact surfaces |
+| Cold brittleness of W-Re at lunar temperatures | Pre-heat procedure needed |
 | Thermal break performance under -150C to +1200C cycling | Ceramic standoffs must survive repeated thermal shock |
-| Laser module thermal management in arm-leg | Heat routing within confined arm structure |
-| Molten regolith cooling rate in lunar vacuum | Determines working window for the forming tip |
+| Laser thermal management in the palm | Heat routing within confined arm structure |
+| Molten regolith cooling rate in lunar vacuum | Determines the anneal-laser timing |
 | LiPON battery after repeated thermal cycling | Leg segment power reliability |
-| Sintering energy nominal 8000 kWh per cubic metre | Most uncertain number in the entire system |
+| Sintering energy nominal 8000 kWh per cubic metre | Deliberate high design margin (founder); real value to be measured |
 | Regolith bearing capacity at Peary rim | Determines leg stance force limits |
 
 ---
@@ -149,10 +124,9 @@ The swap is the same motion as swapping a laser module or forming tip. Walk to r
 ```
 systems/robot-cmb8lf-l1/
 ├── README.md                         <- this file
+├── chassis.md, front-limbs-arm-mode.md, head-sintering.md, ...
 ├── tools/
-│   ├── README.md                     <- EPM interface and spare parts
-│   ├── bulldozer-blade.md
-│   └── digger-tool.md
+│   └── README.md
 └── reference/
     └── kinematic-reference-t8.md
 ```

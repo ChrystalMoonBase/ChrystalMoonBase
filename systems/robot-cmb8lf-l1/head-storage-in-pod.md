@@ -10,10 +10,10 @@
 > described the Pod storing **32 interchangeable role-heads** (sintering / thermal-buddy
 > / bulldozer / watcher), 8 per robot, where a robot changed role by swapping its head.
 > That model is **superseded**. In the current design the 16 robots are **identical with
-> everything integrated** (all sensors + sintering laser + infrared annealing), and role
+> everything integrated** (all sensors + sintering laser + annealing laser), and role
 > is set by **software task assignment**, not by swapping heads (see `swarm-logic.md` and
 > `overview.md`). The Pod is therefore **not** a head depot. It is a **spare-parts and
-> heavy-tool depot** — which is what this document now describes.
+> depot** — which is what this document now describes.
 
 ---
 
@@ -28,13 +28,11 @@ built in, there are no role-heads to store. What the depot holds instead is what
 fleet genuinely needs to keep 16 robots working for years with no resupply:
 
 **What the depot stores:**
-- **Heavy tools** — bulldozer blades and digger tools, the only items a robot physically
-  swaps onto its EPM arm interface (see `tools/README.md`). A working stock plus spares.
 - **Spare legs** — complete 3-segment leg assemblies, so a robot that loses a leg can be
   restored to 8 legs by a Watcher-tasked robot rather than running indefinitely degraded.
-- **Spare integrated modules** — replaceable sub-assemblies of the integrated head
-  (optics, sensor packs, laser module) for in-field repair of an otherwise healthy robot.
-- **Consumable/wear parts** — EPM tool plates, dust seals, and similar items expected to
+- **Spare integrated modules** — replaceable sub-assemblies of the body-integrated sensing and laser palms
+  (optics, sensor packs, laser/palm units) for in-field repair of an otherwise healthy robot.
+- **Consumable/wear parts** — EPM leg-coupling parts, dust seals, finger contact surfaces, and similar items expected to
   wear over a multi-year mission.
 
 The exact quantity of each is an open logistics question, bounded by the Pod's mass and
@@ -53,8 +51,6 @@ cheaper to **repair** a robot than to lose it. A stocked depot means:
 - A lost leg is replaced, not permanently lost — the robot returns to full capability.
 - A degraded integrated module (a failed optic, a weak laser) can be swapped for a spare
   rather than retiring the whole robot.
-- Heavy tools (blade, digger) are shared across the fleet from a common rack — no robot
-  carries one it is not currently using.
 - A dead robot beyond repair becomes a **parts donor** (see `failure-modes-and-degradation.md`),
   and its harvested legs/modules re-enter the depot.
 
@@ -76,10 +72,7 @@ Each spare item is stowed in a dedicated chamber within the Pod structure. Chamb
 
 **Chamber door:** Protected by the same electromagnetic cover principle as the chassis coupling points — a sintered-regolith composite cover that moves aside only during access and closes again automatically. The sensitive interfaces inside are never exposed to the lunar environment unnecessarily.
 
-> Heavy tools (blades, diggers) may also be kept in an external tool rack near the work
-> area rather than only inside the Pod, since they are swapped frequently during normal
-> operation — see `tools/README.md`. The Pod chambers are best suited to the items that
-> are retrieved rarely and must stay clean: spare legs, integrated modules, and wear parts.
+> (Earlier text about an external rack for blades and diggers was removed: digging and dozing belong to the CMB Excavator.)
 
 ---
 
@@ -88,7 +81,6 @@ Each spare item is stowed in a dedicated chamber within the Pod structure. Chamb
 The swarm coordinator maintains a complete real-time inventory of the depot:
 
 - Which spare part or tool is in which chamber
-- Which heavy tools are currently fitted on which robots
 - Which spares have been used, and how much working stock remains
 - Which returned parts have been flagged as degraded or retired
 - Which spares are available for immediate use

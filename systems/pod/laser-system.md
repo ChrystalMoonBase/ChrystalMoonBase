@@ -19,8 +19,31 @@ The laser system converts a portion of the electrical power from the CIGS solar 
 Diode lasers are selected for this concept because:
 - Wall-plug efficiency of 50–65% — higher than ytterbium fibre lasers at lower power levels
 - Compact, no moving parts, long operational life
-- The 800–980 nm wavelength range is well-matched to GaAs photovoltaic receiver cells on robots
+- The 800–980 nm wavelength range is well-matched to GaAs photovoltaic receiver cells on robots (see *Wavelength — open for engineers* below for the 1064 nm alternative)
 - Direct electrical-to-optical conversion without intermediate fibre amplification
+
+### Wavelength — open for engineers
+
+Two candidate wavelength families exist. Each requires **different receiver cells**, so the laser and
+the robot receiver must be chosen together. The author's personal preference is option 1; the final
+choice belongs to the engineers who build and test it.
+
+| | Option 1 — diode, ~808–860 nm | Option 2 — fibre laser, ~1064–1070 nm |
+|---|---|---|
+| Receiver cell | GaAs / AlGaAs | InGaAs / InGaAsP (GaAs does **not** absorb at 1064 nm: its band gap corresponds to ~870 nm) |
+| Reported cell efficiency | 68.9 % at 858 nm (Fraunhofer ISE, 2021); 74.7 % at 150 K, 808 nm (Photonics 2022) | 55 % at 18 W output, 1070 nm (Photonics 2025); ~53 % at 1075 nm (NREL, 2024); Fraunhofer ISE 1064 nm converters (2023) |
+| Laser | High-power diode stacks, 50–65 % wall-plug | Ytterbium fibre, mature at multi-kW |
+| Note | Fits the BOM (808 nm) and the cold lunar environment (efficiency rises when cold) | Commercial multi-kW sources are plentiful; cells are less mature |
+
+The efficiency used below (~30–40 %) is a deliberately cautious design margin, below all of the
+published values above.
+
+Sources:
+- Fraunhofer ISE, 68.9 % GaAs laser power converter: https://www.ise.fraunhofer.de/en/press-media/press-releases/2021/record-efficiency-68-9-percent-for-gaas-thin-film-photovoltaic-cell.html
+- Fafard & Masson, 74.7 % at 150 K, 808 nm: https://doi.org/10.3390/photonics9080579
+- 55 % at 1070 nm, multijunction: https://mdpi.com/2304-6732/12/5/406
+- NREL 1075 nm GaInAs cell: https://nrel.gov/docs/fy24osti/89871.pdf
+- Fraunhofer ISE 1064 nm converters: https://publica.fraunhofer.de/handle/publica/457183
 
 > **Note:** The receiver cells on the robots are GaAs — not CIGS. The CIGS change applies only to the mast solar film, which must be rolled. Robot receiver panels do not need to be flexible and GaAs offers superior efficiency at the laser wavelength.
 
@@ -38,7 +61,7 @@ Diode lasers are selected for this concept because:
 | Distribution to 5 BSMs | Optical fibre splitter | ~2 kW per BSM nominal |
 | Delivery efficiency (pointing, dust) | ~80% estimated | Highly uncertain |
 | Power at robot receiver | ~0.4–1.6 kW per robot | Depends on distance and BSM |
-| GaAs receiver efficiency at wavelength | ~30–40% | Literature range |
+| Receiver cell efficiency at wavelength | ~30–40% | Deliberately cautious; published values are 53–69 % (see wavelength table above) |
 | **Electrical power at robot** | **~0.12–0.64 kW per robot** | Wide uncertainty range |
 
 These estimates carry significant uncertainty. The actual operating point requires detailed optical modelling, thermal analysis, and ground testing. These figures are starting points, not specifications.

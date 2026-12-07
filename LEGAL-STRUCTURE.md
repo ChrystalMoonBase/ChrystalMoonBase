@@ -62,13 +62,13 @@ are dropped. Robotics is a division *inside* Nexus Ignis B.V.
 
 The following are open source under the CERN Open Hardware Licence Version 2 — Strongly Reciprocal:
 
-- CMB8LF robot chassis (CMB8LF-S1 scale and CMB8LF-L1 lunar) — mechanical design, leg architecture, tool head interfaces
+- CMB8LF robot chassis (CMB8LF Prototype scale and CMB8LF lunar) — mechanical design, leg architecture, tool head interfaces
 - The mast structure — segments, deployment mechanism, anchoring variants
 - The pod structure — bloom deployment, leaf design, storage chambers
 - All dome architecture designs
 - All processing module concepts (M-Glass, M-Aluminium, M-O2, and all others)
 
-**In practice:** You may build a CMB8LF-L1 chassis. You may modify and sell hardware based on these designs. You must credit "Chrystal Moon Base / Nexus Ignis B.V. / Berechja Kerkdijk" and share modifications under the same licence.
+**In practice:** You may build a CMB8LF chassis. You may modify and sell hardware based on these designs. You must credit "Chrystal Moon Base / Nexus Ignis B.V. / Berechja Kerkdijk" and share modifications under the same licence.
 
 Full licence text: [LICENSE-HARDWARE.md](./LICENSE-HARDWARE.md)
 

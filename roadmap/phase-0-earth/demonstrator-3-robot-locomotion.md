@@ -8,13 +8,13 @@
 
 ## Objective
 
-Demonstrate that a CMB8LF-L1 prototype chassis can walk reliably on simulated lunar regolith terrain under representative thermal and dust conditions, including fault-tolerance scenarios (leg loss, head swap).
+Demonstrate that a CMB8LF prototype chassis can walk reliably on simulated lunar regolith terrain under representative thermal and dust conditions, including fault-tolerance scenarios (leg loss, head swap).
 
 ---
 
 ## Test Protocol (Proposed)
 
-**Test robot:** A CMB8LF-L1 prototype chassis — not necessarily flight-quality, but representative of the leg architecture, variable ride height, and front-limb dual-function capability.
+**Test robot:** A CMB8LF prototype chassis — not necessarily flight-quality, but representative of the leg architecture, variable ride height, and front-limb dual-function capability.
 
 **Test surface:** A regolith simulant bed of at least 5 × 5 metres, filled with MMS-1 or equivalent to a depth of 30 cm. Surface prepared with representative rock obstacles and slope variations.
 
@@ -26,11 +26,11 @@ Demonstrate that a CMB8LF-L1 prototype chassis can walk reliably on simulated lu
 
 2. **Variable ride height** — transition between high and low configurations on flat and sloped terrain. Measure stability during transition.
 
-3. **Front limb arm mode** — lower to arm configuration, use front limbs to pick up and place a weighted object (simulating head attachment/detachment). Measure success rate over 20 repetitions.
+3. **Front limb arm mode** — lower to arm configuration, use front limbs to pick up and place a weighted object (simulating arm-module handling). Measure success rate over 20 repetitions.
 
 4. **Leg loss simulation** — disable one leg electronically, trigger gait recalculation, and measure time to stable resumed locomotion. Repeat for 2-leg loss scenarios.
 
-5. **Head swap** — robot approaches a simulated Pod storage chamber, detaches its current head, retrieves and attaches a different head. Measure time and success rate.
+5. **Arm-module swap** — robot approaches a simulated Pod tool rack, detaches its current arm module (e.g. sintering laser) via the EPM interface, retrieves and attaches a different module (e.g. W-Re forming tip). Measure time and success rate. (Sensors are permanently integrated into the body and are not part of this test — see `OPEN-DESIGN-INQUIRY-robot-head.md`.)
 
 6. **Dust exposure** — operate robot in environment with active dust suspension for 24 hours. Inspect joint seals, optical sensors, and electronics for dust ingress.
 

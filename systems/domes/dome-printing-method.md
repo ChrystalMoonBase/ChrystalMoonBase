@@ -8,7 +8,7 @@
 
 ## Overview
 
-Domes are not assembled from pre-manufactured components. They are printed in place by CMB8LF-L1 robots from local materials, in a sequence that builds each layer outward from the center, starting with the innermost glass layer and ending with the outer sintered regolith shell.
+Domes are not assembled from pre-manufactured components. They are printed in place by CMB8LF robots from local materials, in a sequence that builds each layer outward from the center, starting with the innermost glass layer and ending with the outer sintered regolith shell.
 
 The "inside-out" printing approach — starting from the inner glass surface and working outward — was chosen because the optical quality of the inner glass surface (which residents will see and which must be smooth and clear) is highest when it is printed first, before the mechanical disturbance of outer layer construction.
 

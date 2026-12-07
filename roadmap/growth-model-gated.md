@@ -25,10 +25,10 @@ side by side, while the building goes on.
 
 ## The gates (each must work before the next begins)
 
-1. **The prototype works** (`CMB8LF-S1`, 1:3.5 scale, on Earth). This is where
+1. **The prototype works** (`CMB8LF Prototype`, 1:3.5 scale, on Earth). This is where
    everything starts. If this gate cannot be passed, the project does not proceed
    beyond commercial 3D-printing — and that is an acceptable, complete outcome.
-2. **The full-size robot is built and works** (`CMB8LF-L1`), funded by the revenue
+2. **The full-size robot is built and works** (`CMB8LF`), funded by the revenue
    that a working prototype makes possible.
 3. **A team of these robots works autonomously together** — they dig, sinter, and
    build without human intervention. Only once this is proven does building a Pod

@@ -8,7 +8,7 @@ a physical law, it is stated explicitly.
 This folder collects the most exploratory CMB ideas. They are written to be *questioned
 and corrected*, not believed. Two chapters so far:
 
-1. **ISRU Cable Network & CMB8LF-B1 Tunnel-Mole** — linking the four Peary peaks.
+1. **ISRU Cable Network & CMB Auger Tunnel-Mole** — linking the four Peary peaks.
 2. **Hybrid Radiation Shielding (open question)** — could a superconducting magnet +
    passive layered dome ever help protect a habitat? Written as an honest open question;
    the most speculative item in the whole repo.
@@ -21,7 +21,7 @@ horizon/
 ├── HORIZON_magnetic_shield_question.md     # chapter 2 — hybrid shield (THEORETICAL ONLY)
 ├── figures/
 │   ├── mesh_overview.svg           # Fig.1 — 4 Pods + communication mesh
-│   ├── worm_cross_section.svg      # Fig.2 — CMB8LF-B1 tunnel-mole, 2 zones
+│   ├── worm_cross_section.svg      # Fig.2 — CMB Auger tunnel-mole, 2 zones
 │   ├── electrical_schematic.svg    # Fig.3 — cable build-up + Pod-to-Pod line
 │   └── factory_chain.svg           # Fig.4 — regolith→cable factory chain (F1-F4)
 └── _werkversie_NL/                 # Dutch working copies (not for publication)
@@ -49,16 +49,16 @@ no energy transported across the crater — which is physically impossible at th
 scale (130 kW over 100 km is 2–3 orders beyond the DARPA/China/Caltech state of the art;
 diffraction is a physical law). Any cabling is made **on site** from regolith: aluminium
 conductor (MRE/anorthite), glass/ceramic insulation (same regolith), laid underground by
-the **CMB8LF-B1** — a new *Bore/Burrow* class robot that melt-bores a smooth glass duct
+the **CMB Auger** — a new *Bore/Burrow* class robot that melt-bores a smooth glass duct
 and lays the cable during production. One feedstock, three functions.
 
 ## Robot class registry
 
 | Class | Meaning | Example | Status |
 |---|---|---|---|
-| S | Scale prototype | CMB8LF-S1 (1:3.5) | hard pillar |
-| L | Lunar surface robot | CMB8LF-L1 (+ L1-Sinter/Dozer/Watcher) | hard pillar |
-| **B** | **Bore / Burrow** | **CMB8LF-B1** (melt-boring tunnel-mole) | **HORIZON (speculative)** |
+| S | Scale prototype | CMB8LF Prototype (1:3.5) | hard pillar |
+| L | Lunar surface robot | CMB8LF (+ L1-Sinter/Dozer/Watcher) | hard pillar |
+| **B** | **Bore / Burrow** | **CMB Auger** (melt-boring tunnel-mole) | **HORIZON (speculative)** |
 
 ## Honesty note
 

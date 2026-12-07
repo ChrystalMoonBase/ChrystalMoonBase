@@ -1,4 +1,6 @@
-# CMB8LF-S1 — Bill of Materials v6
+> **6 Dec 2026 — head-less.** This BOM still lists the head (pan/tilt motors, 2 moteus, 9th coupling, eyes). Apply `CMB8LF_v1_HL_BOM.md`; the corrected total with margin is in `CMB8LF_v1_BUDGET.md`. Module headers below were corrected to match their line items. Electronics review: see end of this file.
+
+# CMB8LF Prototype — Bill of Materials v6
 ## Chrystal Moon Base · 8 Legged Freaks · Volledige Revisie
 **Brushless · 24V Gedistribueerd · CAN Bus · Vacuum-Proof**
 **CC0 · Berechja Kerkdijk · 2026**
@@ -66,7 +68,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 2. MOTOREN & CONTROLLERS — €2.180
+## 2. MOTOREN & CONTROLLERS — €2.842
 
 ### 2A. moteus r4.11 CAN Controllers
 
@@ -100,7 +102,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 3. BATTERIJEN & POWER — €480
+## 3. BATTERIJEN & POWER — €801
 
 ### 3A. Segment Batterijen (25 nodes)
 
@@ -138,7 +140,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 4. CAN BUS & BEDRADING — €95
+## 4. CAN BUS & BEDRADING — €96
 
 | Onderdeel | Aantal | Prijs/st | Totaal | Noot |
 |---|---|---|---|---|
@@ -150,7 +152,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 5. KOPPELINGSSYSTEEM — €320
+## 5. KOPPELINGSSYSTEEM — €581 (v6; head-less: 8 koppelingen)
 
 ### Bistabiele Magneetkoppeling × 9 (8 benen + hoofd)
 
@@ -167,7 +169,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 6. SENSOREN — €375
+## 6. SENSOREN — €476
 
 | Onderdeel | Aantal | Prijs/st | Totaal | Bus | Positie |
 |---|---|---|---|---|---|
@@ -183,7 +185,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 7. LASER PALM SYSTEEM — €180 (×2 palmen)
+## 7. LASER PALM SYSTEEM — €353 (2 palmen)
 
 | Onderdeel | Aantal | Prijs/st | Totaal | Noot |
 |---|---|---|---|---|
@@ -200,7 +202,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 8. MECHANISCH — €175
+## 8. MECHANISCH — €178
 
 | Onderdeel | Prijs | Noot |
 |---|---|---|
@@ -218,7 +220,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 9. THERMISCH & VACUUM COATING — €145
+## 9. THERMISCH & VACUUM COATING — €190
 
 | Onderdeel | Prijs | ASTM E595 | Noot |
 |---|---|---|---|
@@ -258,7 +260,7 @@ Per maand (1 been)   ~€365-520
 
 ---
 
-## 12. FILAMENT — €485
+## 12. FILAMENT — €595
 
 | Materiaal | Hoeveelheid | Prijs | Gebruik | Vacuum |
 |---|---|---|---|---|
@@ -376,8 +378,26 @@ MAAND 11-12   Kalibratie + software
 
 ---
 
-*CMB8LF-S1 · BOM v6 · Volledige Revisie*
+*CMB8LF Prototype · BOM v6 · Volledige Revisie*
 *Multi-AI: Claude · ChatGPT · Gemini · DeepSeek · Meta*
 *Human decisions: Berechja Kerkdijk*
 *CC0 2026 — Chrystal Moon Base — No rights reserved*
 *No flags. No patents. For all humanity. 🌙*
+
+
+---
+
+## ELEKTRONICA-REVIEW (6 dec 2026)
+
+Gecontroleerd door doorrekening van de regels en de firmware (`laser_palm_v6.py`, `safety_pico.py`). Dit zijn bevindingen, geen ontwerpbesluiten.
+
+| # | Bevinding | Ernst | Voorstel |
+|---|---|---|---|
+| 1 | **E-stop snijdt niet alles af.** 1 knop + 1 relais (30A) schakelt de body-accu. De motoren worden gevoed uit 25 gedistribueerde segment-packs; het relais bereikt die niet. | Hoog | E-stop moet elke segmentpack-uitgang openen (per pack een hardware-schakelaar/MOSFET, aangestuurd door een bedrade veiligheidslus), of de moteus-controllers hardware-matig uitschakelen. Bedrade lus, niet via software. |
+| 2 | **Laser-interlock is software-afhankelijk.** `EN_PIN`/`INTERLOCK_IN` worden door de RP2350 uitgelezen en gezet; een softwarefout kan de laser dus inschakelen terwijl de grijper open is. De README zegt 'hardware interlock'. | Hoog | Interlock-signaal (grijper gesloten) en E-stop in serie met de driver-enable plaatsen (AND-poort of schakelaar), zodat de driver zonder beide fysiek niet kan werken. |
+| 3 | **BMS 5 A vs motorpieken.** 6S mini-BMS 5A per segment; de heup-motor (5208-klasse) kan vele malen die stroom trekken bij piek. 16340-cellen van 700 mAh leveren continu maar enkele ampère [unverified: celspecificatie nog niet gecontroleerd]. | Middel-hoog | Piekstroom per gewricht meten/berekenen (dyno-test op één been), dan cel en BMS kiezen. Eerst één been bouwen en meten (past bij de bouwvolgorde). |
+| 4 | **MOSFET-type.** BOM v5 noemt de IRF520 'logic-level'; dat is hij niet (stuurspanning ~10 V nodig). v6 noemt alleen 'IR LED driver MOSFET'. | Middel | Een echte logic-level MOSFET gebruiken (Vgs(th) ruim onder 3,3 V, bv. volgens datasheet RDS(on) gespecificeerd bij Vgs=3,3 V of 4,5 V) en dat in de BOM noteren. Type [nog te kiezen]. |
+| 5 | **24 BMS voor 25 nodes.** | Laag | Afstemmen: 25e node (body-chassis) heeft een eigen BMS (de 4S body-BMS). Documenteren. |
+| 6 | **Motortelling.** v6: 10× GM4108H en 8× GM3506 = 18 + 8× 5208 = 26; benodigd 8/8/8 = 24. | Laag | Naar 8/8/8 (−2× GM4108H). Al verwerkt in `CMB8LF_v1_BUDGET.md`. |
+| 7 | **Laserbril OD4+.** Voor een 2 W 808 nm-diode direct in het oog is de vereiste OD afhankelijk van norm (EN 207 / ANSI Z136) en vermogen. | Middel | Brilkeuze toetsen aan de norm en vermogen vóór de eerste inschakeling [unverified: berekening niet gedaan]. Hoort bij Demonstrator 1. |
+| 8 | **Moteus-spanning.** 6S Li-ion volledig geladen = 25,2 V; moteus r4.11 werkt op 10–44 V ([mjbots docs](https://mjbots.github.io/moteus)). | OK | Geen actie. Regeneratie bij remmen: let op overspanning bij 44 V-limiet (niet geanalyseerd). |

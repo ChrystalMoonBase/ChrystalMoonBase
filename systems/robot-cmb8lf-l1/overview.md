@@ -1,4 +1,4 @@
-# CMB8LF-L1 Construction Robot — Overview
+# CMB8LF Construction Robot — Overview
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal — not yet prototyped  
@@ -9,19 +9,21 @@
 
 ---
 
+> **Materials:** all robots are built on Earth. Replaceable parts that will eventually be made on the Moon follow the rule in `../MATERIALS-POLICY.md` (no rubber or plastic in those parts).
+
 ## Design Philosophy
 
-The CMB8LF-L1 is designed around one principle: **no single failure should stop the mission.**
+The CMB8LF is designed around one principle: **no single failure should stop the mission.**
 
 Every component that can fail has a fallback. Every robot that breaks can be compensated for by its teammates. Every leg that is damaged can be discarded. The AI continuously recalculates around whatever is still working.
 
-A modern car contains hundreds of sensors, cameras, computers, and actuators — all invisible, all integrated, all working simultaneously. The CMB8LF-L1 follows the same principle: **everything that can be integrated, should be integrated.** The robot does not swap heads to see, to measure, or to think. It always sees. It always measures. It always thinks.
+A modern car contains hundreds of sensors, cameras, computers, and actuators — all invisible, all integrated, all working simultaneously. The CMB8LF follows the same principle: **everything that can be integrated, should be integrated.** The robot does not swap heads to see, to measure, or to think. It always sees. It always measures. It always thinks.
 
 ---
 
 ## Core Concept: One Chassis, All Capabilities
 
-All CMB8LF-L1 robots share an **identical chassis** with all sensing, communication, and power reception capabilities permanently integrated. The robot is a complete autonomous platform at all times — not a carrier for interchangeable modules.
+All CMB8LF robots share an **identical chassis** with all sensing, communication, and power reception capabilities permanently integrated. The robot is a complete autonomous platform at all times — not a carrier for interchangeable modules.
 
 **Permanently integrated (always present on every robot):**
 - Full sensor suite — thermal camera, LiDAR, ground-penetrating radar, stereo cameras, dust counter, radiation dosimeter, microseismometer
@@ -29,27 +31,24 @@ All CMB8LF-L1 robots share an **identical chassis** with all sensing, communicat
 - Laser power reception — distributed GaAs panels on chassis and upper leg segments
 - Laser communication — all robot-to-robot and robot-to-mast communication
 - Onboard AI — locomotion, fault detection, task execution, hibernation management
-- Infrared lamps — for controlled cooling of freshly sintered material
+- Second (annealing) laser — a lower-power, wider beam trailing the sintering spot, for slow, controlled cooling of freshly sintered material (one laser per palm; either palm can take either role)
 
 ---
 
 ## Tool Interface — Open Engineering Question
 
-Two construction functions may require a physical interface that cannot be fully integrated into the chassis without significant trade-offs:
+**Update, 2026-07-20:** the blade/dozing question below is resolved — grading and digging
+go to a dedicated separate machine, the **CMB Excavator** (see `../robot-excavator/`),
+because the CMB8LF is strong and stable but too slow for ground-moving work. One construction
+function remains a genuinely open interface question:
 
-**1. Heavy sintering tool**
+**Heavy sintering tool**
 A high-power focused sintering nozzle for deep structural work may exceed what can be elegantly integrated into the chassis front face. Whether this is best implemented as a fixed integrated component, a folding mechanism, or a swappable attachment is an open engineering question.
-
-**2. Bulldozer blade**
-A blade for clearing, grading, and compacting regolith before sintering is inherently a large physical component. Whether this is best implemented as a folding integrated blade, a swappable attachment, or a separate dedicated robot variant is an open engineering question.
-
-The founder has no strong preference on implementation. The functional requirements are clear — the engineering solution is not. Both options, and combinations of both, remain open:
 
 | Option | Description | Trade-off |
 |---|---|---|
-| Fully integrated, folding | Blade and nozzle fold into chassis when not in use | Complexity, mass, lunar dust in mechanisms |
-| Swappable attachment (2 types only) | Sintering nozzle or bulldozer blade attach at front interface | Simpler chassis, requires storage and swap mechanism |
-| Dedicated robot variant | One chassis variant per primary function | Loses flexibility, increases parts inventory |
+| Fully integrated, folding | Nozzle folds into chassis when not in use | Complexity, mass, lunar dust in mechanisms |
+| Swappable attachment | Sintering nozzle attaches at front interface | Simpler chassis, requires storage and swap mechanism |
 | Other | Engineering may identify a better solution | Unknown until prototyped |
 
 This is explicitly left open for engineers to resolve based on prototyping and testing.
@@ -58,14 +57,14 @@ This is explicitly left open for engineers to resolve based on prototyping and t
 
 ## Physical Description
 
-The CMB8LF-L1 is an **octopod** — eight legs. The front two legs are dual-function limbs capable of operating as arms when the robot lowers its body and transfers weight to the remaining six legs.
+The CMB8LF is an **octopod** — eight legs. The front two legs are dual-function limbs capable of operating as arms when the robot lowers its body and transfers weight to the remaining six legs.
 
 | Parameter | Estimate |
 |---|---|
 | Body length | ~1.2 m |
 | Body width | ~0.8 m |
 | Standing height (variable) | ~0.4–1.0 m |
-| Mass (without attachments) | ~250–350 kg (estimate) |
+| Mass | ~250–350 kg (estimate only — not a design target; robustness and reliability take priority over mass) |
 | Legs | 8 (octopod) |
 | Front limbs | Dual-function: legs or arms |
 
@@ -82,7 +81,7 @@ Each robot receives power wirelessly via laser from the mast BSMs. Distributed G
 Because sensing and basic sintering are always integrated, every robot can simultaneously:
 - Map terrain ahead
 - Monitor the health of nearby robots
-- Control cooling of freshly sintered material (via integrated infrared lamps)
+- Control cooling of freshly sintered material (via the integrated annealing laser)
 - Sinter regolith
 - Communicate with the mast and other robots
 
@@ -103,4 +102,4 @@ Role specialisation is achieved through **task assignment by the swarm AI**, not
 | laser-communication.md | Laser-only communication system |
 | cargo-carrying-protocol.md | Module transport by robot teams |
 | head-sintering.md | Sintering tool interface (open engineering question) |
-| head-bulldozer.md | Bulldozer interface (open engineering question) |
+| archive/head-attachment-mechanism.md | Superseded bayonet head-swap mechanism (historical record only) |

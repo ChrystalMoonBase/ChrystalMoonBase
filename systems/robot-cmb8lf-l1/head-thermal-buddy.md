@@ -1,11 +1,11 @@
-# CMB8LF-L1 — Thermal-Buddy / Annealing (Integrated Function)
+# CMB8LF — Thermal-Buddy / Annealing (Integrated Function)
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal  
 **Licence:** CC0
 
 > **Terminology updated (was "Thermal Buddy head").** Cooling control is **not** a swappable
-> head — the infrared annealing lamps are **integrated into every robot** (see `README.md`,
+> head — the annealing laser (second laser) is **integrated into every robot** (see `README.md`,
 > `crack-prevention.md`). Two consequences: (1) every sintering robot anneals its own bead as
 > it goes (per-robot dual-laser melt+anneal), and (2) "Thermal Buddy" is a **task** the swarm
 > AI can assign to a robot to manage cooling over a *broader area* behind the build front —
@@ -36,7 +36,7 @@ On Earth, glassworkers call this problem annealing — and they solve it by cont
 
 ## Design Concept
 
-**Infrared lamps:** The head carries a bank of infrared heating lamps directed at the freshly sintered surface behind the sintering robot. These lamps apply heat to slow the cooling rate, keeping the sintered material above the critical cracking temperature until thermal stress has dissipated.
+**Annealing laser:** The robot uses its second laser (the annealing laser, defocused to a wider spot) on the freshly sintered surface behind the sintering robot. This beam applies heat to slow the cooling rate, keeping the sintered material above the critical cracking temperature until thermal stress has dissipated.
 
 **Thermal camera:** A high-resolution thermal camera continuously monitors the surface temperature of the sintered material. The thermal buddy AI uses this data to adjust lamp power in real time — more heat when cooling is too fast, less when temperature is adequate.
 
@@ -54,7 +54,7 @@ The optimal spacing depends on the sintering robot's forward speed and the cooli
 
 ## Open Questions
 
-1. What infrared lamp type, power level, and beam pattern provides the required heat distribution on a variable-width sintered strip?
+1. What annealing-laser wavelength, power level, and beam pattern provides the required heat distribution on a variable-width sintered strip?
 2. What is the critical cooling rate threshold below which thermal cracking does not occur in sintered Peary-composition regolith?
 3. What is the optimal spacing between sintering robot and thermal buddy, and how does this vary with robot speed?
 4. How does the vacuum environment affect the thermal radiation exchange between the lamps and the sintered surface? (No convection — all heat transfer is radiative)

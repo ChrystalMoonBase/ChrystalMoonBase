@@ -140,12 +140,15 @@ wordt een dode robot zelf een onderdelen-bron.
 **Sluit de cirkel — versterkt 4 en 4b.**
 
 - Sterft een robot aan kapotte elektronica, dan zijn z'n **mechanische modules vaak nog
-  prima** (poten, soms kop). Omdat die kant-en-klaar koppelbaar zijn (zie 4b), kunnen ze
-  eraf gehaald worden en als **reserve voor een andere robot** dienen. Dode robot =
-  eigen onderdelen-depot.
-- **Geen nieuw gereedschap nodig:** de Watchers kunnen al modules decouplen / head-swaps
-  doen. Een kadaver oogsten is mechanisch dezelfde handeling als een reparatie. Het
-  systeem kán dit al — het hoeft alleen als protocol erkend te worden.
+  prima** (poten, arm-modules zoals de sinterlaser en W-Re tip). Omdat die kant-en-klaar
+  koppelbaar zijn via EPM (zie 4b), kunnen ze eraf gehaald worden en als **reserve voor
+  een andere robot** dienen. Dode robot = eigen onderdelen-depot. *(Bijgewerkt
+  2026-07-20: sensoren zitten vast geïntegreerd in het lichaam sinds de headless-keuze —
+  zie `OPEN-DESIGN-INQUIRY-robot-head.md` — en zijn dus niet oogstbaar als los onderdeel.
+  Poten en arm-modules blijven wel oogstbaar.)*
+- **Geen nieuw gereedschap nodig:** de Watchers kunnen al poten/arm-modules decouplen. Een
+  kadaver oogsten is mechanisch dezelfde handeling als een reparatie. Het systeem kán dit
+  al — het hoeft alleen als protocol erkend te worden.
 - **Verkleint de meegebrachte voorraad verder:** de vloot genereert z'n eigen reserve-
   modules naarmate robots sterven. De zwerm kannibaliseert z'n doden om langer door te
   gaan — zelfvoorzienende kringloop.
@@ -299,7 +302,7 @@ Nuances scherp te houden (testfase aarde / vacuümkamer):
   elektronica-reparatie nodig (4b), één dode robot geen ramp (4c), levert eigen
   reserveonderdelen (4c), sintert eigen schone pad (7). De zwerm is het hart; de rest is
   ondersteuning of gevolg.
-- **Praktische consequentie (bevestigt huidige focus):** het prototype (CMB8LF-S1),
+- **Praktische consequentie (bevestigt huidige focus):** het prototype (CMB8LF Prototype),
   gait-logica, Jetson voor lokaal zien-en-denken, sinteren testen in vacuümkamers — dat
   IS werk aan de zwerm-capaciteit. De beperkte tijd/geld staat al op het meest kritieke
   punt. Goed instinct.

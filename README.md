@@ -15,7 +15,7 @@ No flags. No patents. For all of humanity.
 
 Chrystal Moon Base is an open-source concept for building a permanent human settlement on the lunar north pole (Peary Crater rim, 88.63°N) using:
 
-- **Autonomous octopod robots** (CMB8LF-L1) — 16 robots powered by laser beamed from a ~35-metre solar mast
+- **Autonomous octopod robots** (CMB8LF) — 16 robots powered by laser beamed from a ~35-metre solar mast
 - **In-situ laser sintering** — fusing Peary highland regolith (anorthosite) into structural sintered glass-ceramic floors, walls, and dome foundations
 - **600 m² roll-out CIGS solar system** — ~104–143 kW continuous power
 - **Local material processing** — ~20 processing modules extracting glass, aluminium, oxygen, silicon, and (pending confirmed ice) water from the Moon
@@ -35,18 +35,20 @@ Just a man with a dream — researched and grounded in current science and techn
 
 ---
 
-## CMB8LF-S1 — Scale Prototype
+## CMB8LF Prototype — Scale Prototype
 
-The **CMB8LF-S1** (Chrystal Moon Base 8 Legged Freaks, version 1) is a 1:3.5 scale prototype of the CMB8LF-L1 lunar robot. It is the door that opens all other doors — a fully functional demonstrator that proves the concept physically.
+The **CMB8LF Prototype** (Chrystal Moon Base 8 Legged Freaks, version 1) is a 1:3.5 scale prototype of the CMB8LF lunar robot. It is the door that opens all other doors — a fully functional demonstrator that proves the concept physically.
 
-**Key specifications:**
-- 26× brushless BLDC motors with moteus r4.11 CAN controllers
+**Update, 6 Dec 2026:** the CMB8LF Prototype is **head-less**: all sensors are integrated into the body, there is no head module and no ninth coupling. The two former variants (`CMB8LF_v1` and `CMB8LF_v1_HL`) have been merged into `systems/CMB8LF_v1/`; the old head module is archived in `systems/CMB8LF_v1/archive-head-variant/`.
+
+**Key specifications (CMB8LF Prototype, head-less — current build target):**
+- 24× brushless BLDC motors with moteus r4.11 CAN controllers
 - Distributed 22V power (25 independent battery nodes)
 - Wave gait locomotion (maximum stability — 7 feet always grounded)
 - Dual-laser palm: 808nm sinter + 976nm anneal (real glass powder sintering)
 - 4-finger adaptive gripper: box grip / pincer / foot modes
-- Bistable electromagnetic coupling (9 identical interfaces)
-- All sensors in detachable head module
+- Bistable electromagnetic coupling (8 identical leg interfaces)
+- All sensors integrated into the body — no detachable head module
 - Full vacuum compatibility (MoS₂ dry film · Si₃N₄ ceramic bearings · PEEK-CF)
 - CAN bus internal · FSO laser communication external
 
@@ -98,7 +100,7 @@ public/               Website source (chrystalmoonbase.com)
 
 | Phase | Status |
 |---|---|
-| Phase 0 — CMB8LF-S1 prototype | **Active development** |
+| Phase 0 — CMB8LF Prototype prototype | **Active development** |
 | Phase 0 — Earth demonstrators | Planning |
 | Phase 0.2 — The Pod | Concept proposal |
 | Phase 1+ | Long-term concept |
@@ -112,9 +114,9 @@ public/               Website source (chrystalmoonbase.com)
 **Build the prototype:** Follow `systems/CMB8LF_v1/README.md`
 **You are an engineer:** Review the specifications. Find the problems. Say so clearly.
 
-**Help us validate an open design question:** We are currently weighing an **integrated,
-head-less robot** against the earlier **detachable-head** design, and we want engineering
-input on whether we made the right call. See **`OPEN-DESIGN-INQUIRY-robot-head.md`**.
+**Help us validate an adopted design decision:** We have committed to an **integrated,
+head-less robot** over the earlier **detachable-head** design, and we still want
+engineering input on whether we made the right call. See **`OPEN-DESIGN-INQUIRY-robot-head.md`**.
 
 All contributors credited in `CREDITS.md`.
 

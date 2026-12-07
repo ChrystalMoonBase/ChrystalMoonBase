@@ -30,7 +30,7 @@ Demonstrator 1 scales up from laboratory samples to construction-relevant patche
 
 **Simulant:** MMS-1 (Marketed Lunar Mare Simulant) or LHS-1 (Lunar Highland Simulant), depending on Peary regolith composition best-match. Both are commercially available.
 
-**Laser:** A commercial ytterbium fibre laser in the 1–5 kW range, operated at wavelengths of approximately 1070 nm (matching the planned flight laser wavelength).
+**Laser:** A commercial ytterbium fibre laser in the 1–5 kW range, operated at approximately 1070 nm. This is one of two candidate wavelength families for the flight system (see `../../systems/pod/laser-system.md`); a second run with a diode laser at ~808 nm is recommended so that both can be compared on the same simulant.
 
 **Test series:**
 

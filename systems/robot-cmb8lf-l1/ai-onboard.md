@@ -1,4 +1,4 @@
-# CMB8LF-L1 Onboard AI
+# CMB8LF Onboard AI
 ## Chrystal Moon Base — Robot Intelligence Concept
 
 **Status:** Concept proposal — no software implementation exists  
@@ -9,7 +9,7 @@
 
 ## Overview
 
-Each CMB8LF-L1 robot runs its own onboard AI — Level 1 in the three-level AI architecture described in SWARM-LOGIC.md. This AI handles everything that requires real-time response: locomotion, balance, tool head operation, local fault response, and hibernation management.
+Each CMB8LF robot runs its own onboard AI — Level 1 in the three-level AI architecture described in SWARM-LOGIC.md. This AI handles everything that requires real-time response: locomotion, balance, tool head operation, local fault response, and hibernation management.
 
 The onboard AI is designed around one requirement: **the robot must remain useful even when completely isolated.** If the mast communication link is lost, if the swarm coordinator fails, if Earth cannot be reached — the individual robot continues operating on its last known task assignment until contact is restored or a pre-programmed emergency response triggers.
 
@@ -23,11 +23,11 @@ All leg joint angles are computed in real time. The locomotion AI handles terrai
 After any leg configuration change — planned reassignment or emergency discard — the gait AI recalculates a stable walking pattern for the current leg count within seconds. See AI-GAIT-RECALCULATION.md.
 
 ### Tool and Task Operation
-Every robot has the full capability set integrated — sensors, sintering laser, and infrared annealing lamps are always on board. The onboard AI runs the relevant operational module for whatever **task** the swarm AI has currently assigned, not for a swapped-in head:
+Every robot has the full capability set integrated — sensors, sintering laser, and an annealing laser (second laser) are always on board. The onboard AI runs the relevant operational module for whatever **task** the swarm AI has currently assigned, not for a swapped-in head:
 - **Sintering task** — controls laser scanning patterns and power levels.
-- **Annealing/cooling task** — manages the integrated infrared lamp power based on thermal-camera feedback (this travels with every sintering robot; broader-area thermal management is assigned as needed).
+- **Annealing/cooling task** — manages the annealing-laser power based on thermal-camera feedback (this travels with every sintering robot; broader-area thermal management is assigned as needed).
 - **Observation (Watcher) task** — manages the full integrated sensor suite and data prioritisation.
-- **Heavy-tool task** — when the bulldozer blade or digger is fitted via the EPM arm interface, the corresponding module controls blade depth / compaction or drum excavation. These two heavy tools are the only physically swapped items (see `tools/README.md`).
+- **Scooping/placing task** — controls the four-finger hands for scooping, tweezer work and cargo handling. Heavy digging and dozing belong to the CMB Excavator, not the CMB8LF. Nothing on the CMB8LF is swapped in the field (see `tools/README.md`).
 
 All of these modules run on the same robot; which one is active is set by task assignment in software, not by changing hardware.
 
@@ -61,7 +61,7 @@ Hibernation is one of the most critical onboard AI functions. When solar power i
 **Hibernation sequence:**
 1. Current task suspended — robot halts at current position
 2. All leg joints locked in current position — mechanical detent engages
-3. Tool head locked — electromagnetic coupling confirmed
+3. Fingers closed and both lasers off — palms in safe position, leg couplings confirmed locked
 4. All active systems shut down sequentially — sintering, locomotion, active sensors
 5. Communication reduced to minimum keep-alive or shut down completely
 6. Solid-state battery thermal management activates — minimum heater power only
@@ -98,7 +98,7 @@ The communication round-trip delay to Earth is a minimum of 2.6 seconds. In most
 | Situation | Automated Response |
 |---|---|
 | Leg sensor failure | Assess leg function, attempt recovery, discard if non-functional |
-| Head power failure | Return to Pod, retrieve replacement |
+| Laser failure (one palm) | Other laser takes the sinter role at reduced quality; robot returns to garage for repair |
 | Laser power loss | Initiate hibernation if batteries below threshold |
 | Robot stuck — locomotion failure | Alert Watcher, halt, await assistance |
 | Thermal overheating | Shut down affected system, alert swarm coordinator |

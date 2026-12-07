@@ -1,17 +1,17 @@
-# CMB8LF-L1 Leg Architecture
+# CMB8LF Leg Architecture
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal — not yet prototyped 
 **Author:** Berechja Kerkdijk 
 **Licence:** CC0
 
-> This document describes the founder's vision for the CMB8LF-L1 leg system. Engineering decisions — specific materials, actuator types, exact dimensions — are explicitly left open for expert input. The vision sets the direction. Engineers determine the execution.
+> This document describes the founder's vision for the CMB8LF leg system. Engineering decisions — specific materials, actuator types, exact dimensions — are explicitly left open for expert input. The vision sets the direction. Engineers determine the execution.
 
 ---
 
 ## Overview
 
-Each CMB8LF-L1 robot has 8 legs. Every leg consists of 3 segments: upper leg, lower leg, and foot. All segments follow identical internal construction principles. All joints aim to be frictionless where technically possible.
+Each CMB8LF robot has 8 legs. Every leg consists of 3 segments: upper leg, lower leg, and foot. All segments follow identical internal construction principles. All joints aim to be frictionless where technically possible.
 
 The leg system follows the same core philosophy as the entire robot: **everything critical is inside, everything exposed is protected, everything that can fail has a fallback.**
 
@@ -50,7 +50,7 @@ Metal that bends rather than rotates. No hinge pin, no bearing, no lubrication r
 Consistent with the frictionless philosophy used throughout the chassis coupling system. Where conventional joints cannot be avoided, the goal is to minimise contact surfaces and eliminate all lubricants that could fail in vacuum or extreme temperatures.
 
 **The engineering question for experts:**
-Which actuation principle — flexure bearing, piezo motor, shape memory alloy, conventional motor with vacuum-rated dry film coating, or another approach entirely — provides the optimal combination of reliability, power consumption, temperature range, and lunar material compatibility? This is one of the most important open engineering questions in the CMB8LF-L1 design.
+Which actuation principle — flexure bearing, piezo motor, shape memory alloy, conventional motor with vacuum-rated dry film coating, or another approach entirely — provides the optimal combination of reliability, power consumption, temperature range, and lunar material compatibility? This is one of the most important open engineering questions in the CMB8LF design.
 
 ---
 
@@ -121,7 +121,7 @@ All sensor data is processed locally by the segment's own controller. Summary da
 
 ## The Road First — Protecting the Legs
 
-A fundamental operational principle of the CMB8LF-L1 fleet directly affects leg longevity:
+A fundamental operational principle of the CMB8LF fleet directly affects leg longevity:
 
 **Robots never walk on loose regolith if they can avoid it.**
 

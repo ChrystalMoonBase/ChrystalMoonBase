@@ -30,15 +30,15 @@ A ~1.3% linear contraction (higher than the basalt-based ~1%) in a constrained m
 ## Mitigation Strategies
 
 **1. Controlled cooling rate (integrated annealing + Thermal-Buddy task):**
-The primary mitigation is to control the cooling rate so that thermal stress develops slowly enough for the material to relieve it by creep and micro-deformation rather than cracking. Every robot's integrated infrared lamps apply heating to the freshly sintered surface to slow cooling; a robot assigned the broader-area **Thermal-Buddy task** extends this control behind the build front (the lamps are integrated on every robot, not a swappable head — see `../robot-cmb8lf-l1/head-thermal-buddy.md`).
+The primary mitigation is to control the cooling rate so that thermal stress develops slowly enough for the material to relieve it by creep and micro-deformation rather than cracking. Every robot's integrated annealing laser (second laser, wider and lower-power than the sintering beam) applies heating to the freshly sintered surface to slow cooling; a robot assigned the broader-area **Thermal-Buddy task** extends this control behind the build front (the lamps are integrated on every robot, not a swappable head — see `../robot-cmb8lf-l1/head-thermal-buddy.md`).
 
 Target cooling rate: < 50°C/minute (this figure is a rough estimate based on glass annealing literature — actual required rate for the highland anorthosite composition must be determined experimentally, and is likely stricter than basalt data suggests).
 
 ### Dual-laser annealing — every robot melts *and* holds
 
-Crack prevention is built into the robot hardware, not left to a single dedicated machine. Every full CMB8LF-L1 carries **two laser functions**: one melts the regolith (sintering), the second holds the just-formed material at temperature and slows its cooling (in-place annealing). The melting laser forms the floor; the annealing laser trails it, keeping the fresh sintered material above the critical cracking temperature until thermal stress has dissipated. This is the glassworker's annealing principle applied per-robot: melt slowly, cool slowly — *slow but sure*. Because the annealing travels with every sintering robot, no point is sintered without immediate cooling-rate control.
+Crack prevention is built into the robot hardware, not left to a single dedicated machine. Every full CMB8LF carries **two laser functions**: one melts the regolith (sintering), the second holds the just-formed material at temperature and slows its cooling (in-place annealing). The melting laser forms the floor; the annealing laser trails it, keeping the fresh sintered material above the critical cracking temperature until thermal stress has dissipated. This is the glassworker's annealing principle applied per-robot: melt slowly, cool slowly — *slow but sure*. Because the annealing travels with every sintering robot, no point is sintered without immediate cooling-rate control.
 
-The dedicated **Thermal Buddy** role (`systems/robot-cmb8lf-l1/head-thermal-buddy.md`, infrared area heating) complements this at larger area scale — managing the cooling of a broader freshly-built region rather than just the bead behind one robot. Together: per-robot annealing laser for the immediate weld, Thermal Buddy for the surrounding area.
+The dedicated **Thermal Buddy** role (`systems/robot-cmb8lf-l1/head-thermal-buddy.md`, area thermal management by a robot's annealing laser) complements this at larger area scale — managing the cooling of a broader freshly-built region rather than just the bead behind one robot. Together: per-robot annealing laser for the immediate weld, Thermal Buddy for the surrounding area.
 
 > **Design note / to confirm:** the per-robot dual-laser (melt + anneal) is the current design intent. Its exact relationship to the separate Thermal Buddy robot — whether the Thermal Buddy is a complement at area scale or is partly superseded by per-robot annealing — should be stated consistently across the robot documents in a future pass.
 
@@ -51,7 +51,7 @@ The dual-laser annealing solves cracking *during construction*. It does **not** 
 - **Still open:** a large, rigid, brittle slab can nonetheless accumulate stress through repeated expansion/contraction. Expansion joints or a ring-segmentation design (sintering the floor as keyed segments rather than one monolithic sheet) are the likely mitigations. Validating the real long-term cracking behaviour — and the joint/segmentation design — is a specific Phase 0 thermal-cycling test task. The annealing lasers cannot help here, because they are not present once the floor is finished.
 
 **2. Pre-heating the surface:**
-Before sintering, the surface is pre-heated by the thermal buddy's infrared lamps. A warmer starting temperature reduces the total temperature drop and therefore the total thermal stress.
+Before sintering, the surface is pre-heated by the thermal buddy's annealing laser. A warmer starting temperature reduces the total temperature drop and therefore the total thermal stress.
 
 **3. Segmented sintering:**
 Rather than sintering a continuous large area at once, the surface is sintered in smaller segments with time between segments to allow cooling and stress relief. The ring-by-ring pattern naturally creates this segmentation.
@@ -63,4 +63,4 @@ In dome construction (not floor sintering), deliberate narrow grooves in the sin
 
 ## Validation Required
 
-The effective cooling rate threshold, the required infrared lamp power and pattern, and the role of surface pre-heating must all be determined experimentally in Demonstrator 1. This cannot be reliably predicted from first principles alone — the specific composition and grain size distribution of the actual sintering material dominates the outcome.
+The effective cooling rate threshold, the required annealing-laser power and beam pattern, and the role of surface pre-heating must all be determined experimentally in Demonstrator 1. This cannot be reliably predicted from first principles alone — the specific composition and grain size distribution of the actual sintering material dominates the outcome.

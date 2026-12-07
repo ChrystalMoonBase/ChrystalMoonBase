@@ -1,8 +1,13 @@
 # Open Design Inquiry — Does the robot need a "head" at all?
 
-**Status: active design direction, seeking engineering validation.**
-**We are taking the lead with an integrated (head-less) concept, but we are explicitly
-asking: did we make the right call, or should we step back to the detachable-head design?**
+> **RESOLVED — 6 Dec 2026.** The founder decided: **the CMB8LF and the CMB8LF Prototype are head-less.** There is no detachable head and no ninth coupling; sensing is integrated into body and legs, and work tools (two lasers) sit in the palms of the two front arm-legs. The text below is kept as the history of the question. Engineers may still comment on the sensor-protection sub-question (window, mounting, time-sharing near the melt).
+
+
+**Status: adopted, 2026-07-20 — propagated across the repository. Still seeking engineering
+validation; the door is not closed.**
+**We have committed to the integrated (head-less) concept and it is now the standing
+design throughout this repository, but we are still explicitly asking: did we make the
+right call, or should we step back to the detachable-head design?**
 
 This is a question-led document in the spirit of the project: we would rather show the
 open question honestly and invite correction than present a frozen decision. If you are an
@@ -110,14 +115,16 @@ open (`github.com/ChrystalMoonBase`, `chrystalmoonbase.com`); hardware under CER
 docs under CC0.
 
 > **Note:** the head-less direction is not just a sketch — a **complete parallel prototype
-> variant** is already worked out at `systems/CMB8LF_v1_HL/` (BOM, CAD, schematics, firmware).
+> variant** is already worked out at `systems/CMB8LF_v1/` (head-less files named `*_HL_*`) (BOM, CAD, schematics, firmware).
 > So whichever way this resolves, the build is ready: it is a choice between two finished
 > designs, not a request to start designing the alternative.
 
 ---
 
-*This document records a design direction under active consideration. It is intentionally
-not yet propagated into the full build documents; `chassis.md` now leads with the
-integrated concept and references the superseded detachable-head design, but the older
-`head-*.md` files are retained (with superseded banners) so the full history of the
-decision stays visible.*
+*This document records the adopted design direction. As of 2026-07-20 it is fully
+propagated into the build documents: `chassis.md` and `overview.md` lead with the
+integrated concept, and the older `head-*.md` files are retained (with superseded banners)
+so the full history of the decision stays visible. The older physical head-swap mechanism
+document has been moved to `systems/robot-cmb8lf-l1/archive/`. Engineering correction is
+still welcome — this stays open for review even though it is now the working assumption
+everywhere else in the repository.*

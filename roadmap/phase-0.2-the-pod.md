@@ -24,7 +24,7 @@ If the Pod concept works, three more pods would follow, each building on what th
 
 | Item | Quantity | Notes |
 |---|---|---|
-| CMB8LF-L1 octopod robots | 16 | 2 per garage, fully integrated sensors |
+| CMB8LF octopod robots | 16 | 2 per garage, fully integrated sensors |
 | Telescoping mast | 1 | Toray M55J CFRP, 5 segments, stowed ~9.7 m, deployed ~35 m |
 | Magnetic rotation bearing | 1 | AMB/PMB — frictionless azimuth tracking |
 | CIGS roll-out solar film | 1 | ~600 m² (2 arms × 9 m × 30 m), vertical, azimuth-tracking |
@@ -148,7 +148,7 @@ The Peary crater rim has four candidate illumination peaks — locations where h
 - Construction rate scales with every additional Pod
 
 **Pod 2 is also a resupply mission:**
-If and when subsequent Pods fly, each can bring fresh heads, spare components, and potentially new robot chassis. But the fleet is **not designed to depend on this**. Because resupply timing cannot be guaranteed, the fleet must be able to operate independently for the full head-wear lifetime (5–10 years) using only what it already has, with in-field repair and head-swap (see `systems/robot-cmb8lf-l1/failure-modes-and-degradation.md`). Any resupply that does arrive is a bonus, not a requirement.
+If and when subsequent Pods fly, each can bring spare legs and components, and potentially new robot chassis. But the fleet is **not designed to depend on this**. Because resupply timing cannot be guaranteed, the fleet must be able to operate independently for the full component-wear lifetime (5–10 years) using only what it already has, with in-field repair via arm-module and leg swap (sensors are permanently integrated into the body, not swappable — see `OPEN-DESIGN-INQUIRY-robot-head.md` — repair relies on `systems/robot-cmb8lf-l1/failure-modes-and-degradation.md`). Any resupply that does arrive is a bonus, not a requirement.
 
 **The sequence (expansion scenario — if it works and the project continues):**
 

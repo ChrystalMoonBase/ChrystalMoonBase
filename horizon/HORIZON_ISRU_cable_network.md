@@ -22,8 +22,8 @@
 ![Four-peak mesh overview](figures/mesh_overview.svg)
 *Fig. 1 — Four energetically independent Pods on Peary's rim, linked by a communication mesh.*
 
-![CMB8LF-B1 tunnel-mole cross-section](figures/worm_cross_section.svg)
-*Fig. 2 — CMB8LF-B1 melt-boring tunnel-mole, two-zone cross-section.*
+![CMB Auger tunnel-mole cross-section](figures/worm_cross_section.svg)
+*Fig. 2 — CMB Auger melt-boring tunnel-mole, two-zone cross-section.*
 
 ![Electrical / build-up schematic](figures/electrical_schematic.svg)
 *Fig. 3 — Cable build-up (ISRU), voltage-vs-thickness, Pod-to-Pod communication line.*
@@ -38,11 +38,11 @@ letter = class, number = generation, optional role suffix.
 
 | Class | Meaning | Example | Status |
 |---|---|---|---|
-| **S** | Scale (test prototype) | CMB8LF-S1 (1:3.5 scale) | hard pillar |
-| **L** | Lunar (full-size surface robot) | CMB8LF-L1, role variants L1-Sinter / L1-Dozer / L1-Watcher | hard pillar |
-| **B** | **Bore / Burrow (this chapter)** | **CMB8LF-B1** — melt-boring tunnel-mole | **HORIZON (speculative)** |
+| **S** | Scale (test prototype) | CMB8LF Prototype (1:3.5 scale) | hard pillar |
+| **L** | Lunar (full-size surface robot) | CMB8LF, role variants L1-Sinter / L1-Dozer / L1-Watcher | hard pillar |
+| **B** | **Bore / Burrow (this chapter)** | **CMB Auger** — melt-boring tunnel-mole | **HORIZON (speculative)** |
 
-> The **CMB8LF-B1** is introduced here as a *new* class. It is a horizontal,
+> The **CMB Auger** is introduced here as a *new* class. It is a horizontal,
 > melt-boring cousin of the surface robots: it reuses the laser-sinter core of the
 > L-class but moves and works fundamentally differently (peristaltic/spiked locomotion,
 > melt-boring, cable-laying). It is **speculative** and belongs to this Horizon chapter,
@@ -74,7 +74,7 @@ the final form is what it is.
    transporting energy. This is **category (3)**.
 7. **Consequence:** if cable is then still needed (for communication, or in a far future
    possibly power), you make it **on site** from regolith (aluminium) and lay it
-   **underground** with a slow **CMB8LF-B1**. Also **category (3)**.
+   **underground** with a slow **CMB Auger**. Also **category (3)**.
 
 > **Core conclusion:** the Moon rewards those who haul nothing unnecessary. Every idea
 > of the form "link two distant points with imported material or a laser beam" collides
@@ -88,7 +88,7 @@ the final form is what it is.
 
 **Four energetically independent Pods** on the four peaks of (near-)eternal light on the
 rim of Peary crater (88.63°N), linked into a **meshed communication network**. The Pods
-are the **nodes** (coordination) and the **beacons** (navigation for the CMB8LF-B1s that lay
+are the **nodes** (coordination) and the **beacons** (navigation for the CMB Augers that lay
 the network).
 
 ### 1.1 Why four independent Pods instead of one large one
@@ -105,7 +105,7 @@ the network).
 
 - Transporting energy over tens of km = lossy (cable: I²R loss) or physically impossible
   (laser, §4). Communication is a **signal**, not amperes → the cable can be very thin,
-  the CMB8LF-B1 can be thin, you melt far less (§7.3).
+  the CMB Auger can be thin, you melt far less (§7.3).
 - The Pods coordinate: *"Peak 1 is now in shadow — Peaks 2/3/4 take over the computation
   and control."* The shadow goal is achieved **without sending a single watt across the
   crater.**
@@ -115,7 +115,7 @@ the network).
 Full mesh between 4 points = **6 links**: 1–2, 1–3, 1–4, 2–3, 2–4, 3–4.
 - **Robust / self-healing:** if 1–2 fails, traffic routes via 1–3–2 or 1–4–2. Like the
   internet: no single cable is indispensable.
-- **Fits gated-growth:** build one link, prove the CMB8LF-B1, then add the next.
+- **Fits gated-growth:** build one link, prove the CMB Auger, then add the next.
   *"Whatever is already laid, stays."* Every successful tunnel is permanent gain.
 - **Trade-off:** 6 tunnels = 6× the work. A **ring** (1–2–3–4–1, four links) already
   gives almost all the robustness for two thirds of the work. Diagonals 1–3 and 2–4 are
@@ -311,7 +311,7 @@ brittle at lunar-night cold, not ISRU). The jacket comes from your own feedstock
 
 ---
 
-## 7. The CMB8LF-B1 tunnel-mole — operation (category 3)
+## 7. The CMB Auger tunnel-mole — operation (category 3)
 
 Goal: lay an underground **glass conduit** holding the (communication or power) cable.
 Underground, because regolith shields against micrometeorites, thermal swing and
@@ -325,11 +325,11 @@ radiation.
 | **Force/precision** | brute force unavailable | go **slow** → little force per step. "Slow is a feature." |
 
 ### 7.2 Two zones (an important design correction)
-The CMB8LF-B1 treats the wall in **two physically separate zones**:
+The CMB Auger treats the wall in **two physically separate zones**:
 - **FRONT (work zone):** melt head + grip. May be **rough** — here you actually want
   grip. Fresh, just-solidified glass; spikes/clamps bite/grip here.
 - **REAR (conduit zone):** the final **smooth** glass conduit in which the cable lies.
-  No longer touched by the CMB8LF-B1; it is "done."
+  No longer touched by the CMB Auger; it is "done."
 → No contradiction between "grip" and "smooth": they are different tunnel sections. Any
 spike debris is **re-melted** into the wall by the melt head.
 
@@ -377,7 +377,7 @@ On the Moon the easy methods fall away: **no GPS** (no lunar nav-sats), **no com
   than metal-on-metal; (c) **MoS₂** for certainty. → together practically excluded.
 
 ### 7.7 Production + laying combined — and the "duct" advantage
-- The **cable factory produces continuously** and the CMB8LF-B1 **lays during production**
+- The **cable factory produces continuously** and the CMB Auger **lays during production**
   (needle-and-thread): the laid section stays **still**, only fresh material is added →
   avoids the drag friction of "pulling the entire length forward."
 - **Repair/upgrade = cheap:** the expensive step (melting the tunnel) is done **once**.
@@ -403,7 +403,7 @@ On the Moon the easy methods fall away: **no GPS** (no lunar nav-sats), **no com
 | **F4** | **Jacket / insulation unit** | cable + regolith glass/fibre/ceramic → insulated cable | feedstock = MRE by-product | brittle glass → fibre or thin enamel |
 
 Plus the **field system** (not a factory, but the deployment platform):
-- **CMB8LF-B1 (new BORE/BURROW class):** melt head (laser/heater, reusing the sinter
+- **CMB Auger (new BORE/BURROW class):** melt head (laser/heater, reusing the sinter
   technique) + grip (peristaltic / WC spikes) + heat shield + IMU + cable feed-through.
   *A horizontal cousin of the sinter robot.*
 
@@ -423,7 +423,7 @@ Plus the **field system** (not a factory, but the deployment platform):
 - Shadow goal achieved via **spreading + coordination**, not via energy transport.
 - **Aluminium** conductor from anorthite (MRE), **glass/ceramic** insulation from the
   same regolith — one feedstock, three functions (conductor, tunnel, jacket).
-- A **slow CMB8LF-B1** lays a smooth glass **duct**; cable loose inside → replaceable/
+- A **slow CMB Auger** lays a smooth glass **duct**; cable loose inside → replaceable/
   upgradeable, does not stick.
 
 **What does not work (category 1) — state honestly in every public piece:**

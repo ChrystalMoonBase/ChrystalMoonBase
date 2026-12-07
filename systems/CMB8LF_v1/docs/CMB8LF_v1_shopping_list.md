@@ -1,4 +1,4 @@
-# CMB8LF-S1 — Boodschappenlijst
+# CMB8LF Prototype — Boodschappenlijst
 ## Gefaseerd per Bouwmaand
 **CC0 · Chrystal Moon Base · 2026**
 

@@ -22,9 +22,9 @@ Laser power beaming has been demonstrated on Earth. PowerLight Technologies (for
 
 ## Test Protocol (Proposed)
 
-**Transmitter:** Commercial high-power ytterbium fibre laser, 5–15 kW output. Mounted on a fixed tower at 10–20 metres height (scaled model of mast BSM geometry).
+**Transmitter:** Commercial high-power laser, 5–15 kW output — either a diode laser at ~808–860 nm (GaAs receiver) or an ytterbium fibre laser at ~1064–1070 nm (InGaAs/InGaAsP receiver); see `../../systems/pod/laser-system.md`, section *Wavelength — open for engineers*. Mounted on a fixed tower at 10–20 metres height (scaled model of mast BSM geometry).
 
-**Receiver:** A scaled CMB8LF-L1 chassis or a dedicated test platform carrying the laser power receiver — photovoltaic cells optimised for the laser wavelength, power conditioning electronics, and a load bank.
+**Receiver:** A scaled CMB8LF chassis or a dedicated test platform carrying the laser power receiver — photovoltaic cells optimised for the laser wavelength, power conditioning electronics, and a load bank.
 
 **Tracking system:** Fast steering mirror with quadrant photodiode feedback — the same pointing architecture proposed for the flight system BSMs.
 

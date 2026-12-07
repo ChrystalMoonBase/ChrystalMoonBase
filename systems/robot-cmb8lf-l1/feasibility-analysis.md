@@ -1,4 +1,4 @@
-# CMB8LF-L1 — Design Concept & Feasibility Assessment
+# CMB8LF — Design Concept & Feasibility Assessment
 ## Chrystal Moon Base · Phase 0.2
 
 **Status:** Concept proposal — no prototype exists  
@@ -6,19 +6,19 @@
 **Licence:** CC0  
 **Last updated:** May 2026
 
-> This document combines the CMB8LF-L1 robot concept with an independent feasibility assessment. Every claim is referenced. Every uncertainty is stated. If you find an error, open a GitHub Issue.
+> This document combines the CMB8LF robot concept with an independent feasibility assessment. Every claim is referenced. Every uncertainty is stated. If you find an error, open a GitHub Issue.
 
 ---
 
 ## 1. Design Philosophy
 
-The CMB8LF-L1 is designed around three principles:
+The CMB8LF is designed around three principles:
 
 **No single failure stops the mission.**
 Every critical system has a fallback. Every robot that breaks is compensated by its teammates. The AI continuously recalculates around whatever is still working.
 
 **Everything that can be integrated, should be integrated.**
-A modern car contains hundreds of sensors, cameras, and computers — all invisible, all simultaneous. The CMB8LF-L1 follows the same principle. The robot does not swap modules to see or to measure. It always sees. It always measures.
+A modern car contains hundreds of sensors, cameras, and computers — all invisible, all simultaneous. The CMB8LF follows the same principle. The robot does not swap modules to see or to measure. It always sees. It always measures.
 
 **The location does the heavy lifting.**
 The choice of Peary Crater rim (88.63°N) is the single most important engineering decision in the entire concept. Near-continuous sunlight (~89% annually). Temperature range of only −50°C to +10°C versus −150°C at the equator. This location makes a thermally passive, non-nuclear robotic system feasible where it would be impossible anywhere else on the Moon.
@@ -27,7 +27,7 @@ The choice of Peary Crater rim (88.63°N) is the single most important engineeri
 
 ## 2. Physical Description
 
-The CMB8LF-L1 is an **octopod** — 8 legs. The front two legs are dual-function limbs capable of operating as arms when the robot lowers its body and transfers weight to the remaining six legs.
+The CMB8LF is an **octopod** — 8 legs. The front two legs are dual-function limbs capable of operating as arms when the robot lowers its body and transfers weight to the remaining six legs.
 
 | Parameter | Estimate |
 |---|---|
@@ -42,7 +42,7 @@ The CMB8LF-L1 is an **octopod** — 8 legs. The front two legs are dual-function
 
 ## 3. Always-Integrated Systems
 
-Every CMB8LF-L1 carries the following at all times — no swapping, no configuration changes:
+Every CMB8LF carries the following at all times — no swapping, no configuration changes:
 
 **Sensing:**
 - Thermal camera (integrated, always active)
@@ -61,7 +61,7 @@ Every CMB8LF-L1 carries the following at all times — no swapping, no configura
 
 **Construction:**
 - Integrated sintering laser (for regolith fusing)
-- Infrared lamps (for controlled post-sintering cooling — crack prevention)
+- Second (annealing) laser (for controlled post-sintering cooling — crack prevention)
 
 **Protection:**
 - Sintered regolith outer armour (see Section 7)
@@ -74,9 +74,9 @@ Every CMB8LF-L1 carries the following at all times — no swapping, no configura
 Two functions may require a physical interface that cannot be fully integrated without significant trade-offs:
 
 **Heavy sintering tool** — a high-power focused nozzle for deep structural work  
-**Bulldozer blade** — for clearing, grading, and compacting regolith before sintering
+**Bulldozer blade** — now the job of the CMB Excavator (moved 2026-07-20)
 
-Whether these are best implemented as fixed integrated components, folding mechanisms, or swappable attachments is an **open engineering question**. The functional requirements are clear. The implementation is not. Options:
+Decision (6 Dec 2026): the lasers are fixed in the palms and the hands have four precise fingers; the heavy tools are not CMB8LF equipment. The table below is kept as history of the options considered. The functional requirements are clear. The implementation is not. Options:
 
 | Option | Trade-off |
 |---|---|
@@ -95,7 +95,7 @@ Each robot receives power wirelessly via laser from the mast Beam and Sensor Mod
 **Research basis:**
 NASA's Vertical Solar Array Technology (VSAT) study (2024) demonstrates a complete surface-to-surface laser power beaming system: a 1.07-µm fibre laser on a 10 m mast, beaming 300 W continuously to receivers up to 10 km away, total landed mass under 625 kg. End-to-end efficiency of 11.55% measured at 10 m ground distance, with identified optimisation paths.
 
-The CMB8LF-L1's steerable receiver panels actively optimise angle of incidence as the robot moves — substantially improving practical efficiency beyond the baseline measurement.
+The CMB8LF's steerable receiver panels actively optimise angle of incidence as the robot moves — substantially improving practical efficiency beyond the baseline measurement.
 
 **TRL assessment: 5–6** — demonstrated at sub-scale, not yet at operational scale.
 
@@ -142,7 +142,7 @@ Hawaiian basalt has been sintered at 1,120–1,180°C, producing structural cera
 **Better highland references exist and should be used in Phase 0:** NASA's **NU-LHT** series (Lunar Highlands Type, e.g. NU-LHT-2M / -3M) and the European **EAC-1A** are anorthosite-bearing highland simulants far closer to Peary composition than basalt. Phase 0 sintering tests should use a highland simulant of this class, not a mare basalt simulant, to produce numbers that actually apply to the chosen site.
 
 **What this enables:**
-The robot carries its own repair material. Another CMB8LF-L1 can use its sintering laser to fuse replacement tiles onto a damaged unit from regolith collected at site. This is a self-healing capability no other lunar rover concept has proposed.
+The robot carries its own repair material. Another CMB8LF can use its sintering laser to fuse replacement tiles onto a damaged unit from regolith collected at site. This is a self-healing capability no other lunar rover concept has proposed.
 
 **Honest caveat:** Spot-sintering of a specific replacement tile onto a moving robot in lunar conditions has never been demonstrated. The material properties are proven. The repair process is aspirational. This requires Phase 0 validation before it can be claimed as operational.
 

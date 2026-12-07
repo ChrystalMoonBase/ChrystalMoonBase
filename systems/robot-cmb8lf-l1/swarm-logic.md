@@ -1,4 +1,4 @@
-# CMB8LF-L1 Swarm Logic
+# CMB8LF Swarm Logic
 ## Chrystal Moon Base — Robot Coordination Concept
 
 **Status:** Concept proposal — no software implementation exists 
@@ -9,7 +9,7 @@
 
 ## Core Philosophy — No Fixed Roles
 
-The CMB8LF-L1 swarm operates on one fundamental principle: **no robot has a permanent role.**
+The CMB8LF swarm operates on one fundamental principle: **no robot has a permanent role.**
 
 Every chassis is identical, and every robot carries the full capability set permanently built in — all sensors, the sintering laser, infrared annealing lamps, communication, and power reception. A robot does not change *hardware* to change role; it changes *what it is told to do*. The AI — onboard and mast-based — continuously evaluates the current situation and assigns the optimal task to each of the 16 robots.
 
@@ -27,9 +27,9 @@ This is not a team of specialists. It is a team of generalists that can speciali
 
 **Default starting pattern** (pre-programmed on Earth, illustrative, not fixed):
 - some robots tasked with sintering the floor
-- some tasked with terrain preparation (with the bulldozer blade fitted)
+- some tasked with simple terrain preparation by scooping (heavy grading is the CMB Excavator's job)
 - some tasked with quality-control / observation (the Watcher task)
-- annealing/cooling control runs on every sintering robot via its own infrared lamps, with broader-area thermal management assigned as needed
+- annealing/cooling control runs on every sintering robot via its own annealing laser, with broader-area thermal management assigned as needed
 
 This is a starting point, not a fixed assignment. It can be changed at any time by the AI or by Earth.
 
@@ -51,7 +51,7 @@ Any of the following task changes can happen at any time — in software, withou
 - Construction strategy changes → full re-tasking commanded from Earth
 - Any task change Earth considers beneficial
 
-**The only physical swap left is the heavy tool.** A robot that needs to grade or excavate walks to the tool rack and fits the bulldozer blade or digger via the EPM interface (`tools/README.md`); when done, it returns the tool and resumes integrated work. Sensing and sintering are never swapped — they are always on board. The AI maintains a complete inventory of which heavy tools are where, in use, in reserve, or damaged.
+**Nothing is swapped in the field.** Sensing, sintering and annealing are always on board (lasers fixed in the palms). Grading and excavating are done by the CMB Excavator, not by the CMB8LF (`tools/README.md`). The AI keeps an inventory of spare legs and parts at the garage.
 
 ---
 
@@ -139,7 +139,7 @@ When solar power returns, the mast detects it first and sends a wake signal. Rob
 ## AI Architecture — Three Levels
 
 ### Level 1 — Individual Robot AI (onboard each robot)
-Real-time control of locomotion, tool head operation, and local fault response. Operates independently if mast communication is lost. Can sustain useful autonomous operation for several hours without coordination.
+Real-time control of locomotion, laser/hand operation, and local fault response. Operates independently if mast communication is lost. Can sustain useful autonomous operation for several hours without coordination.
 
 ### Level 2 — Swarm Coordinator (mast-based computer)
 - Monitors all 16 robots simultaneously
@@ -164,7 +164,7 @@ The communication delay to Earth (minimum 2.6 seconds round trip) means that eme
 
 All foreseeable emergency scenarios are pre-programmed before launch:
 - Robot leg failure → discard and reconfigure
-- Head failure → return to Pod and replace
+- Laser or hand failure → other palm laser takes over, return to garage for repair
 - Robot stuck → Watcher dispatched, physical assistance attempted
 - Laser power interruption → hibernation initiated
 - Mast communication loss → individual robots continue last assigned task autonomously

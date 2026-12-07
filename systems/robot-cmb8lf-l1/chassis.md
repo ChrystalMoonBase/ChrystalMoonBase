@@ -1,19 +1,21 @@
-# CMB8LF-L1 Chassis
+# CMB8LF Chassis
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal — not yet prototyped  
 **Author:** Berechja Kerkdijk  
 **Licence:** CC0
 
-> This document describes the founder's vision for the CMB8LF-L1 chassis in detail. Engineering decisions — materials, exact dimensions, specific mechanisms — remain open for expert input. The vision sets the direction. Engineers determine the execution.
+> This document describes the founder's vision for the CMB8LF chassis in detail. Engineering decisions — materials, exact dimensions, specific mechanisms — remain open for expert input. The vision sets the direction. Engineers determine the execution.
 
 ---
 
 ## Design Philosophy
 
-The chassis is the structural and computational core of the CMB8LF-L1. Every design decision follows three principles:
+The chassis is the structural and computational core of the CMB8LF. Every design decision follows three principles:
 
 1. **Materials from the Moon** — no material may be used in the chassis that cannot eventually be sourced from lunar resources. This means no carbon-fibre reinforced polymer (CFRP), no exotic Earth-only composites. Aluminium, mineral-fibre composite, and glass are the leading *locally-sourceable* candidates at highland Peary. Titanium is excellent but is NOT locally available here (no ilmenite) — so imported robots may use it, but the "from the Moon" goal points to aluminium/regolith composites for any locally-built robots. The specific selection is an engineering decision.
+
+   **Honest caveat (verified in `../MATERIALS-POLICY.md`):** the Peary highland regolith is rich in Al, Si, Ca, O but poor in Fe and Ti. Robots are built on Earth (frame, actuators, electronics); only replaceable parts that will later be made on the Moon must avoid rubber, plastics and other Earth-only materials. The strict long-term target is lunar-only materials, with electronics as the only exception. Mass figures are estimates only; robustness and reliability come first.
 
 **Feedstock note (stated as fact, not resolved):** The mineral-fibre composite is referred to elsewhere in this project as "basalt composite," because basalt fibre is the well-characterised terrestrial reference material. The actual Peary feedstock is highland **anorthosite**, not basalt — so the real armour would be an anorthosite/regolith-derived mineral fibre, whose properties differ from terrestrial basalt fibre and are not yet characterised. Both terms describe the same intent (a locally-sourced mineral-fibre composite skin); the reader should read "basalt composite" in the robot documents as feedstock-referenced shorthand. See `systems/sintering/laser-sintering-physics.md` for the basalt-vs-anorthosite distinction and `systems/processing-modules/m-basalt.md` for the fibre-production feedstock question.
 
@@ -25,106 +27,63 @@ The chassis is the structural and computational core of the CMB8LF-L1. Every des
 
 ## Shape and Dimensions (Estimated)
 
-The chassis is a compact, enclosed body — smooth exterior, no protruding elements except the tool head and leg attachment interfaces. All sensitive systems are internal. The shape is approximately elliptical when viewed from above, widest at the midpoint, tapering toward front and rear.
+The chassis is a compact, enclosed body — smooth exterior, no protruding elements except the leg attachment interfaces. All sensitive systems are internal. The shape is approximately elliptical when viewed from above, widest at the midpoint, tapering toward front and rear.
 
 Estimated dimensions:
 - Length: 1.2–1.5 m
 - Width: 0.8–1.0 m
-- Height (body only, excluding head): 0.3–0.4 m
+- Height (body only, excluding legs): 0.3–0.4 m
 
 These are starting estimates. Final dimensions depend on the mass budget, leg geometry, and internal component layout — all of which require engineering analysis that does not yet exist.
 
 ---
 
-## The Nine Universal Coupling Points
+## The Eight Universal Leg Coupling Points
 
-The chassis has **nine identical universal coupling interfaces**:
+The chassis has **eight identical universal coupling interfaces**, distributed symmetrically around the chassis perimeter, four per side. The CMB8LF is **head-less**: there is no head and no ninth coupling point (decision by the founder, 6 Dec 2026). Sensing is built into the body and legs (see below), and the brain sits in the protected body core.
 
-- **Eight leg coupling points** — distributed symmetrically around the chassis perimeter, four per side
-- **(Under review) one front coupling point** — in the detachable-head design, a ninth universal coupling at the **front** (spider position) carries a removable head. In the integrated head-less direction now being evaluated, this point may be dropped in favour of body-integrated sensing. See the "Sensing & Head" section below and `OPEN-DESIGN-INQUIRY-robot-head.md`.
-
-All eight leg interfaces are identical in mechanical design, electrical connection, and optical connection. Any leg can attach to any leg coupling point. **In the detachable-head design**, the front coupling is universal too, so the head is removable just like a leg (swap for repair or harvest from a dead unit) — keeping a nine-identical-interface scheme (8 legs + 1 head). **In the integrated direction**, sensing is built into body and legs and there is no separate head to attach; the brain stays in the body in either case.
+All eight interfaces are identical in mechanical design, electrical connection, and optical connection. Any leg can attach to any coupling point.
 
 This universality is fundamental to the design philosophy:
 - Any leg can function as an arm — the AI decides which legs to reassign based on current task and terrain
 - A damaged leg is decoupled and discarded — the AI immediately recalculates the optimal configuration for the remaining legs
 - A leg stuck in terrain can be deliberately decoupled to free the robot — no mechanical lockup propagates to the rest of the chassis
-- Future leg or head types can be introduced without redesigning the chassis
+- Future leg types can be introduced without redesigning the chassis
 
-The AI continuously monitors which coupling points are occupied, what type of component is attached, and what configuration is optimal for the current task. When a reconfiguration occurs — planned or due to failure — the AI updates its model within seconds and resumes operation.
+The AI continuously monitors which coupling points are occupied, what type of leg is attached, and what configuration is optimal for the current task. When a reconfiguration occurs — planned or due to failure — the AI updates its model within seconds and resumes operation.
 
-**Eight legs plus one head is considered the optimal baseline.** More coupling points would add mass and complexity without proportional benefit. Fewer would reduce redundancy. This number is a founder's recommendation, not a fixed constraint — engineers may reach a different conclusion.
+**Eight legs is considered the optimal baseline.** More coupling points would add mass and complexity without proportional benefit. Fewer would reduce redundancy. This number is a founder's recommendation, not a fixed constraint — engineers may reach a different conclusion.
 
----
-
-## Sensing & "Head" — Active Design Direction (Integrated, Head-less)
-
-> **This section is under active review and we are seeking engineering validation.**
-> We are taking the lead with an **integrated, head-less** concept and treating the earlier
-> **detachable-head** design as what it may supersede. We are explicitly asking engineers:
-> did we make the right call, or should we step back? The full trade-off and the validation
-> questions are in **`OPEN-DESIGN-INQUIRY-robot-head.md`** at the repo root.
-
-**The direction we are now taking (head-less, integrated):**
-
-We questioned a basic assumption — *does a machine need a "head" at all, or is that a human/
-animal image projected onto a robot?* A spider's head is fused with its body; a self-driving
-car has no head, only distributed sensors. So the current direction removes the separate head
-and integrates sensing into the **body and legs**:
-
-- **No separate head.** Body + legs as one unit (true to the *8 Legged Freaks* spider form).
-  This removes a coupling that can fail, a moving part, a dust-entry point, and a losable
-  component.
-- **Brain deep in the body.** The strategic compute (Jetson-class) sits in the protected
-  three-layer body core — never in an exposed, moving part. *Measuring is not seeing:* the
-  robot knows its limb positions from **joint encoders**, judges a sinter/melt from **thermal +
-  spectroscopic measurement**, and maps space from **LiDAR/ranging** — none of which needs a
-  human-style "eye."
-- **Targeted work-sensing between the front legs** — measurement sensors look directly at the
-  sinter/melt work zone where the arm-legs operate.
-- **360° awareness around the body** — distributed fixed sensors give all-round situational
-  coverage; better than any single moving head, which can never see 360° at once.
-- **A live camera feed for the human, not the robot.** Every robot must support **override by a
-  CMB engineer**, who needs a human-interpretable image. Each robot therefore carries work-zone
-  camera(s) **plus** surrounding cameras, so an engineer can assess the whole situation. Given
-  the ~2.6 s round-trip delay this is for **situation assessment and re-tasking, not real-time
-  control**.
-
-**Open sub-question (deliberately unsolved):** the work-zone sensor faces intense heat, laser
-glare, and spatter from the melt — how best to protect it (closable/replaceable window, oblique
-off-axis mounting, time-sharing while the laser is hot)? See the inquiry document.
+**Work tools are not swappable heads.** The sintering and annealing lasers sit in the palms of the two front arm-legs (either palm can take either role). Each arm-leg ends in a four-finger hand (N/E/S/W). The fingers can work as precise tweezers and, when the laser is active, close into a protective shroud around it. See `head-sintering.md` and `front-limbs-arm-mode.md`.
 
 ---
 
-### Previous concept (under review) — detachable front head
+## Sensing (Head-less, Integrated)
 
-> The earlier design gave each robot a **detachable head** at the **front** (spider position),
-> carrying the sensors and working-laser optics, attached through the **same universal EPM
-> coupling as the legs** — so it could be swapped or harvested from a dead unit like a leg, and
-> the nine-identical-interface idea (8 legs + 1 head) stayed intact. The brain stayed in the
-> body even in that version. We have **not deleted** this concept: it is the fallback if engineers
-> judge that an articulated/detachable sensor platform is genuinely needed for precise close-up
-> work. The `head-*.md` files describe this earlier model (each carries a superseded banner). The
-> validation question — *integrated vs. detachable head* — is open in
-> `OPEN-DESIGN-INQUIRY-robot-head.md`.
+A spider's head is fused with its body; a self-driving car has no head, only distributed sensors. The CMB8LF follows the same principle: sensing is integrated into the **body and legs**.
 
-Note: whichever way this resolves, the **tool head / front coupling point** (if used) shares the
-same electromagnetic locking mechanism as all other coupling points (see below), and the brain
-remains in the body in both designs.
+- **Brain deep in the body.** The strategic compute (Jetson-class) sits in the protected three-layer body core, never in an exposed, moving part. The robot knows its limb positions from **joint encoders**, judges a sinter/melt from **thermal and spectroscopic measurement**, and maps space from **LiDAR/ranging**.
+- **Targeted work-sensing between the front legs** — measurement sensors look directly at the work zone where the arm-legs operate.
+- **360° awareness around the body** — distributed fixed sensors give all-round coverage.
+- **Camera feed for the human engineer.** Every robot supports override by a CMB engineer, so each carries work-zone camera(s) plus surrounding cameras. With the ~2.6 s round-trip delay this is for situation assessment and re-tasking, not real-time control.
+
+**Open sub-question:** the work-zone sensor faces heat, laser glare and spatter. How to protect it (closable/replaceable window, oblique mounting, time-sharing while the laser is hot) is an engineering question.
+
+> The earlier detachable-head concept is archived (superseded). Files named `head-*.md` in this folder describe tool functions that now live in the arm-leg palms; they are being reworked one by one.
 
 ---
 
 ## Coupling Interface — Electromagnetic Lock with Regolith-Composite Protective Cover
 
-Every coupling point — for legs and for the tool head — uses the same interface mechanism:
+Every leg coupling point uses the same interface mechanism:
 
 **Electromagnetic locking:**
-The coupling is held by an electromagnet that requires current to release. When current is present and the release command is given, the magnet releases and the component can be decoupled. When current is absent or no release command is given, the component is locked in place. This is a fail-safe design: power loss means the leg or head stays attached, not that it falls off.
+The coupling is held by an electromagnet that requires current to release. When current is present and the release command is given, the magnet releases and the component can be decoupled. When current is absent or no release command is given, the component is locked in place. This is a fail-safe design: power loss means the leg stays attached, not that it falls off.
 
 **Regolith-composite protective cover:**
-Every unused or active coupling point is protected by a small sintered-regolith composite cover plate. When a leg or head is attached, the cover plate moves aside to expose the interface. When the leg or head is removed, the cover plate returns to protect the exposed interface from dust, temperature extremes, and micrometeorite impact.
+Every unused or active coupling point is protected by a small sintered-regolith composite cover plate. When a leg is attached, the cover plate moves aside to expose the interface. When the leg is removed, the cover plate returns to protect the exposed interface from dust, temperature extremes, and micrometeorite impact.
 
-The cover plate movement is frictionless where possible — the same electromagnetic principle used in the maglev transport system, applied at small scale. The cover requires power only to move, not to stay in position (held by mechanical detent when closed, held by the attached component when open).
+The cover plate movement is frictionless where possible — the same electromagnetic principle used in the maglev transport system, applied at small scale. The cover requires power only to move, not to stay in position (held by mechanical detent when closed, held by the attached leg when open).
 
 This means that at no point is any electrical or optical connector exposed to the lunar environment for longer than the brief moment of coupling or decoupling.
 
@@ -132,7 +91,7 @@ This means that at no point is any electrical or optical connector exposed to th
 
 ## Laser Power Receivers — Distributed Across Entire Body
 
-Rather than a single central laser power receiver that must track the mast BSM, the CMB8LF-L1 uses **distributed receivers across the entire upper chassis surface and potentially the upper leg segments**.
+Rather than a single central laser power receiver that must track the mast BSM, the CMB8LF uses **distributed receivers across the entire upper chassis surface and potentially the upper leg segments**.
 
 Many small GaAs photovoltaic cells — optimised for the laser wavelength — are distributed across all upper-facing surfaces. Each receiver has a small independent pointing adjustment, driven by voice coil actuators, allowing the AI to optimise the angle of each cell individually for maximum power capture.
 
@@ -150,7 +109,7 @@ All receiver adjustments are small — a few degrees at most. The cells do not t
 
 ## All-Laser Communication
 
-The CMB8LF-L1 communicates exclusively by laser — no radio systems are used.
+The CMB8LF communicates exclusively by laser — no radio systems are used.
 
 **Robot to mast:** Laser link to the nearest BSM on the mast. Power delivery and data communication share the same optical path — different wavelengths, separated by the onboard optics.
 
@@ -171,7 +130,7 @@ The mast communicates to Earth via Ka-band radio — laser-to-Earth links are no
 
 **Structural frame:** Non-ferromagnetic metal alloy — titanium or aluminium, or a combination. The specific alloy is an engineering decision based on mass budget, thermal properties, and manufacturability from lunar resources. No iron-containing alloys on exterior-facing or dust-exposed surfaces.
 
-**Electronics bay:** The central section of the **body** houses the main compute unit (the Jetson-class strategic AI on the prototype), power conditioning electronics, and communication optics — this is the robot's **brain**. It sits inside the body, distinct from the front-mounted head, which carries the senses (the AI does the thinking in the body; the head does the sensing at the front). Thermally coupled to the chassis wall for passive heat management.
+**Electronics bay:** The central section of the **body** houses the main compute unit (the Jetson-class strategic AI on the prototype), power conditioning electronics, and communication optics — this is the robot's **brain**. It sits inside the body; sensing is distributed over body and legs. Thermally coupled to the chassis wall for passive heat management.
 
 **Battery:** Solid-state battery cells distributed through the chassis structure. Total onboard energy storage is intended to provide on the order of a few hours of reduced-power autonomous operation during laser power interruptions — enough to survive shadow periods and communication outages. The exact figure is a concept estimate pending Phase 0 validation; real capacity depends on the final cell choice, robot mass, and how power-hungry the as-built systems turn out to be.
 
@@ -194,11 +153,10 @@ Peary rim surface temperatures range from approximately −50°C to +10°C — m
 
 | Configuration | Estimated mass |
 |---|---|
-| Chassis body only (no legs, no head) | 80–130 kg |
-| Full robot with 8 legs, no head | 260–380 kg |
-| Full robot with 8 legs and heaviest head | 290–430 kg |
+| Chassis body only (no legs) | 80–130 kg |
+| Full robot with 8 legs | ~250–350 kg |
 
-All figures are rough estimates. A real mass budget requires component-level engineering design that does not yet exist. These numbers are starting points for feasibility assessment only.
+These figures are rough estimates, **not design targets**. A real mass budget requires component-level engineering that does not yet exist. Robustness and reliability take priority over low mass. The only place mass matters indirectly is the launch budget: 16 robots at ~300 kg ≈ 4,800 kg, within the ~10,800 kg margin of the pod (see `../pod/overview.md`).
 
 ---
 
@@ -211,10 +169,10 @@ The following are explicitly left open for engineering expertise:
 - Detailed coupling interface mechanism design
 - Cover plate actuation method (electromagnetic, spring-loaded, or other)
 - Exact chassis dimensions and mass budget
-- Number of coupling points if 9 proves non-optimal
+- Number of coupling points if 8 proves non-optimal
 - Thermal control system specifics
 
-The founder's position: whatever works, works. The constraints are the principles — non-ferromagnetic exteriors, lunar-sourceable materials, universal coupling interfaces, distributed laser receivers, protected connections. How those principles are implemented is engineering.
+The founder's position: whatever works, works. The constraints are the principles — non-ferromagnetic exteriors, lunar-sourceable materials, universal leg coupling interfaces, distributed laser receivers, protected connections. How those principles are implemented is engineering.
 
 ---
 
@@ -222,7 +180,7 @@ The founder's position: whatever works, works. The constraints are the principle
 
 1. What non-ferromagnetic alloy provides the optimal combination of structural performance, mass, thermal stability, and eventual lunar manufacturability?
 2. How many distributed receiver cells are needed for reliable power reception across all expected robot orientations and distances from the mast?
-3. What is the minimum cover plate actuation time for the coupling interfaces — and does this create operational delays during head swapping?
+3. What is the minimum cover plate actuation time for the leg coupling interfaces — and does this create operational delays during leg swapping?
 4. Can the same optical surface serve both power reception and data communication simultaneously, or does this require optical separation?
 5. What is the actual mass of a flight-quality chassis at these specifications?
 
@@ -230,7 +188,7 @@ The founder's position: whatever works, works. The constraints are the principle
 
 ## Power Architecture — Distributed Solid-State Energy Storage
 
-The CMB8LF-L1 uses a fully distributed solid-state battery system. There is no single central battery. Instead, energy storage is distributed across every structural segment of the robot — chassis and all eight legs.
+The CMB8LF uses a fully distributed solid-state battery system. There is no single central battery. Instead, energy storage is distributed across every structural segment of the robot — chassis and all eight legs.
 
 **Why solid-state:**
 - No liquid electrolyte — no freezing risk at −150°C, no boiling risk at +130°C
@@ -246,7 +204,7 @@ The CMB8LF-L1 uses a fully distributed solid-state battery system. There is no s
 | Foot segment × 8 | 8 | Local sensor power, foot pad force sensing |
 | Lower leg segment × 8 | 8 | Knee actuator power, local electronics |
 | Upper leg segment × 8 | 8 | Hip actuator power, primary leg energy storage |
-| Chassis central | 1 | Main computer, AI, communication optics, head interface |
+| Chassis central | 1 | Main computer, AI, communication optics |
 | **Total** | **25** | Fully distributed across entire robot |
 
 **Why distributed:**
@@ -285,13 +243,13 @@ The hibernation heating draw is a small fraction of operational power — the di
 
 ## Full Layer Architecture — "Everything Inside the Bone"
 
-Every structural segment of the CMB8LF-L1 — all eight leg segments (foot, lower leg, upper leg) and the chassis body — follows identical layered construction from inside out:
+Every structural segment of the CMB8LF — all eight leg segments (foot, lower leg, upper leg) and the chassis body — follows identical layered construction from inside out:
 
 **Layer 1 — The Bone (structural core):**
 Non-ferromagnetic structural alloy — titanium, aluminium, or combination. Hollow tube or shell. Houses all electronics, solid-state battery cell, actuator controller, heater, and sensors for that segment. Everything electronic lives inside the structural material, protected from the outside by the structure itself.
 
 **Layer 2 — The Gel (protective surround):**
-Thermally conductive, mechanically damping gel completely surrounding the bone. Absorbs shock and vibration. Conducts heat from electronics to the outer shell for passive radiation. Must remain stable across the full lunar temperature range in vacuum — specific formulation is an open engineering question.
+Thermally conductive, mechanically damping gel completely surrounding the bone. Absorbs shock and vibration. Conducts heat from electronics to the outer shell for passive radiation. Must remain stable across the full lunar temperature range in vacuum — specific formulation is an open engineering question. **Materials flag:** most terrestrial gels are polymers (silicone etc.), which conflict with the no-plastics/rubber rule for parts that will be made on the Moon. The gel is Earth-supplied for now; a lunar-compatible alternative is [unverified] and open.
 
 **Layer 3 — The Armour (sintered-regolith composite exterior):**
 Sintered regolith composite outer shell. Non-magnetic. Thermally stable. Radiation resistant. Manufacturable from lunar resources in later phases. This is the surface that contacts the lunar environment — dust, temperature extremes, micrometeorite flux, radiation.
@@ -299,6 +257,6 @@ Sintered regolith composite outer shell. Non-magnetic. Thermally stable. Radiati
 **The principle:** nothing electronic or sensitive is ever exposed to the lunar environment. The bone protects the electronics. The gel protects the bone. The regolith composite protects the gel. Three layers between the electronics and the Moon.
 
 **Frictionless where possible:**
-All moving interfaces — leg joints, cover plates, coupling mechanisms — use electromagnetic principles to eliminate or minimise mechanical friction. No lubricants that could fail in vacuum or temperature extremes. No mechanical wear surfaces exposed to lunar dust. Where friction cannot be avoided, dry film coatings rated for vacuum and the full temperature range are used.
+All moving interfaces — leg joints, cover plates, coupling mechanisms — use electromagnetic principles to eliminate or minimise mechanical friction. No lubricants that could fail in vacuum or temperature extremes. No mechanical wear surfaces exposed to lunar dust. Where friction cannot be avoided, dry film coatings rated for vacuum and the full temperature range are used. Note: unlubricated metals can cold-weld in vacuum (ESA), and most dry lubricants (MoS₂, PTFE, graphite, silver) are not lunar-sourced — see `../MATERIALS-POLICY.md`.
 
 ---
