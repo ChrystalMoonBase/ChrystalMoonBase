@@ -50,6 +50,9 @@ The archive README explains the tradeoffs that led to the Rooted Hybrid selectio
 | `mast-anchor-rooted-hybrid.md` | **Canonical anchor design — use this** |
 | `mast-overview.md` | Mast and solar curtain system description |
 | `archive/` | Three evaluated-and-archived alternative anchor concepts |
+| `VERIFIED-DATA.md` | Sourced launcher, lander and material figures; mass re-check; material alternatives (7 Dec 2026) |
+| `pod-pathfinder.md` | Variant A — small pod for a Falcon 9 / small-lander class delivery |
+| `pod-full-starship.md` | Variant B — full pod for a Starship-class delivery |
 
 ---
 

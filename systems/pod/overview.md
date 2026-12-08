@@ -8,6 +8,9 @@
 
 > Every number in this document is an estimate based on publicly available data and physics. This is a concept sketch, not an engineering specification. If you find an error, please open an issue or submit a correction. That is the entire point of publishing this openly.
 
+
+> **Update 7 December 2026 — mass figures under review.** A source check found that the single-Falcon-Heavy mass budget in this document does not hold: landing propellant is far larger than the 600 kg listed, the 16 robots are not included in the 4,200 kg, and the solar film is heavier than 110 kg. The functions described here are unchanged. The corrected figures, sources and material alternatives are in [VERIFIED-DATA.md](./VERIFIED-DATA.md); the pod is now planned as two variants, [Pathfinder (Falcon 9 / small-lander class)](./pod-pathfinder.md) and [Full pod (Starship class)](./pod-full-starship.md). The original text below is kept unchanged for the record.
+
 ---
 
 ## What the Pod Is

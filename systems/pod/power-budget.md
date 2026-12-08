@@ -6,6 +6,8 @@
 
 > All figures are estimates based on published data and physics calculations. None have been validated experimentally. The power budget is the single most important uncertainty in the Pod concept.
 
+> **Update 7 December 2026:** the 110 kg for the 600 m² CIGS film below is too low. Array-level specific power of 150–500 W/kg gives about 210–690 kg; see [VERIFIED-DATA.md](./VERIFIED-DATA.md) (sections 5 and 6.3), which also lists triple-junction and roll-out-array alternatives. The original table is kept as written.
+
 ---
 
 ## Solar Energy System — Definitive Configuration
