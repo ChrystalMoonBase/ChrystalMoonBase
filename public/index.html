@@ -2117,9 +2117,44 @@
  <div class="form-g"><label class="form-lbl" for="r-country" data-i18n="reg2.country">Country (optional, published with your name)</label><input type="text" class="form-inp" id="r-country" maxlength="60" autocomplete="country-name" placeholder="Netherlands"></div>
  <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="r-website">Website</label><input type="text" id="r-website" tabindex="-1" autocomplete="off"></div>
  <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0.4rem 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="r-consent" style="margin-top:0.25rem"><span data-i18n="reg2.consent">I agree that my name (and country, if I filled it in) is published in the public Pioneer Registry after approval, and that my email address is stored to process this application. I can withdraw this at any time by email.</span></label>
+ <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="r-age" style="margin-top:0.25rem"><span data-i18n="reg2.age">I am 16 years or older.</span></label>
  <button class="btn-primary" style="width:100%;justify-content:center;margin-top:0.4rem" onclick="doRegister()" data-i18n="acc.reg.btn">Register as Pioneer</button>
  <div class="form-msg" id="form-msg"></div>
- <p style="font-size:0.7rem;color:var(--muted-2);line-height:1.6;margin-top:0.8rem" data-i18n="reg2.privacy">There is no password and no account. Data is stored with Cloudflare in an EU database. No confirmation email is sent, and the founder checks every application by hand. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a></p>
+ <p style="font-size:0.7rem;color:var(--muted-2);line-height:1.6;margin-top:0.8rem" data-i18n="reg2.privacy">There is no password. Data is stored with Cloudflare in an EU database. No confirmation email is sent, and the founder checks every application by hand. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a></p>
+ <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem">
+ <div class="sec-label" style="margin-bottom:0.8rem" data-i18n="log2.label">Already approved? Log in</div>
+ <p class="sec-desc" style="margin-bottom:1rem" data-i18n="log2.intro">Enter your email address. If you are an approved Pioneer, we send you a one-time login link (valid 15 minutes). There is no password.</p>
+ <div class="form-g"><label class="form-lbl" for="l-email" data-i18n="reg2.email">Email (not published)</label><input type="email" class="form-inp" id="l-email" maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+ <button class="btn-primary" style="width:100%;justify-content:center" onclick="doLogin()" data-i18n="log2.btn">Send me a login link</button>
+ <div class="form-msg" id="login-msg"></div>
+ </div>
+ </div>
+ <div id="accLogged" class="acc-logged" style="text-align:left">
+ <div class="sec-label" style="margin-bottom:0.6rem" data-i18n="acc2.label">// My Pioneer Account</div>
+ <div class="aname" id="acc-name" style="margin:0.2rem 0 1.2rem"></div>
+ <div class="sec-label" style="margin-bottom:0.6rem" data-i18n="acc2.contrib">// Send a contribution</div>
+ <p class="sec-desc" style="margin-bottom:1rem" data-i18n="acc2.contribintro">Your text goes to the founder by email. Nothing is published automatically. If it is used, you are credited as you choose below, and ChrystalMoonBase never presents it as its own generated content.</p>
+ <div class="form-g"><label class="form-lbl" for="c-title" data-i18n="acc2.title">Title</label><input type="text" class="form-inp" id="c-title" maxlength="120"></div>
+ <div class="form-g"><label class="form-lbl" for="c-body" data-i18n="acc2.text">Your text (20 to 5000 characters)</label><textarea class="form-inp" id="c-body" maxlength="5000" style="min-height:9rem;resize:vertical"></textarea></div>
+ <div class="form-g" style="font-size:0.8rem;color:var(--muted)">
+  <label style="display:block;cursor:pointer"><input type="radio" name="c-credit" value="named" checked> <span data-i18n="acc2.named">Credit me by name</span></label>
+  <label style="display:block;cursor:pointer"><input type="radio" name="c-credit" value="anonymous"> <span data-i18n="acc2.anon">Keep me anonymous</span></label>
+ </div>
+ <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0.4rem 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="c-license" style="margin-top:0.25rem"><span data-i18n="acc2.license">This text is my own. I allow ChrystalMoonBase to use it in its documentation under the same open licence as the rest of the documentation. I understand that a text that has been used cannot be withdrawn automatically.</span></label>
+ <button class="btn-primary" style="width:100%;justify-content:center" onclick="doContribute()" data-i18n="acc2.send">Send contribution</button>
+ <div class="sec-label" style="margin:2rem 0 0.6rem" data-i18n="acc2.bday">// Birthday message (optional)</div>
+ <p class="sec-desc" style="margin-bottom:1rem" data-i18n="acc2.bdayintro">Only day and month are stored, never the year. You get one short message on that day. You can switch it off at any time.</p>
+ <div style="display:flex;gap:0.6rem;margin-bottom:0.8rem">
+  <input type="number" class="form-inp" id="b-day" min="1" max="31" placeholder="DD" style="width:6rem" aria-label="Day">
+  <input type="number" class="form-inp" id="b-month" min="1" max="12" placeholder="MM" style="width:6rem" aria-label="Month">
+ </div>
+ <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="b-ok" style="margin-top:0.25rem"><span data-i18n="acc2.bdayok">Yes, I want a birthday message from ChrystalMoonBase.</span></label>
+ <button class="btn-primary" style="width:100%;justify-content:center" onclick="doSaveBirthday()" data-i18n="acc2.save">Save</button>
+ <div class="form-msg" id="acc-msg"></div>
+ <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+  <button class="btn-primary" onclick="doLogout()" data-i18n="acc2.logout">Log out</button>
+  <button class="btn-primary" onclick="doDeleteMe()" style="opacity:.8" data-i18n="acc2.delete">Delete my data</button>
+ </div>
  </div>
  <div style="margin-top:2.2rem">
  <div class="sec-label" style="margin-bottom:0.8rem" data-i18n="reg2.listlabel">// Registered Pioneers</div>
@@ -2469,24 +2504,32 @@ function showChapter(id,btn){
   if(btn)btn.classList.add('active');
 }
 var PIONEER_API='https://cmb-pioneer-api.chrystalmoonbase.workers.dev';
+var BOOT_HASH=location.hash; // keep: goTo() rewrites the address bar on load
+var SESSKEY='cmb_session';
 try{localStorage.removeItem('cmb_u');localStorage.removeItem('cmb_s');}catch(e){} // remove old browser-only sign-up data
-function setMsg(msg,ok){var el=document.getElementById('form-msg');el.textContent=msg;el.style.color=ok?'var(--cyan)':'rgba(255,100,100,0.8)'}
+function setMsg(msg,ok,id){var el=document.getElementById(id||'form-msg');if(!el)return;el.textContent=msg;el.style.color=ok?'var(--cyan)':'rgba(255,100,100,0.8)'}
+function getSession(){try{return localStorage.getItem(SESSKEY)}catch(e){return null}}
+function setSession(s){try{if(s)localStorage.setItem(SESSKEY,s);else localStorage.removeItem(SESSKEY)}catch(e){}}
+function apiCall(path,method,body,auth){
+  var h={'Content-Type':'application/json'};var s=getSession();if(auth&&s)h['Authorization']='Bearer '+s;
+  return fetch(PIONEER_API+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{status:r.status,ok:r.ok,d:d}})});
+}
 function doRegister(){
   var name=document.getElementById('r-name').value.trim(),email=document.getElementById('r-email').value.trim(),
       country=document.getElementById('r-country').value.trim(),consent=document.getElementById('r-consent').checked,
-      trap=document.getElementById('r-website').value;
+      age=document.getElementById('r-age').checked,trap=document.getElementById('r-website').value;
   if(name.length<2){setMsg(T('reg2.err.name'),false);return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){setMsg(T('reg2.err.email'),false);return}
   if(!consent){setMsg(T('reg2.err.consent'),false);return}
+  if(!age){setMsg(T('reg2.err.age'),false);return}
   setMsg(T('reg2.sending'),true);
-  fetch(PIONEER_API+'/register',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name:name,email:email,country:country,consent:consent,website:trap})})
-  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+  apiCall('/register','POST',{name:name,email:email,country:country,consent:true,age_ok:true,website:trap})
   .then(function(x){
-    if(x.ok&&x.d.ok){setMsg(T('reg2.ok'),true);document.getElementById('r-name').value='';document.getElementById('r-email').value='';document.getElementById('r-country').value='';document.getElementById('r-consent').checked=false}
+    if(x.ok&&x.d.ok){setMsg(T('reg2.ok'),true);['r-name','r-email','r-country'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('r-consent').checked=false;document.getElementById('r-age').checked=false}
+    else if(x.status===429){setMsg(T('err.many'),false)}
     else{setMsg(T('reg2.err.server'),false)}
-  })
-  .catch(function(){setMsg(T('reg2.err.server'),false)});
+  }).catch(function(){setMsg(T('reg2.err.server'),false)});
 }
 function loadPioneers(){
   var ul=document.getElementById('pioneer-list');if(!ul)return;
@@ -2494,21 +2537,123 @@ function loadPioneers(){
     ul.textContent='';
     var list=(d&&d.pioneers)||[];
     if(!list.length){var li=document.createElement('li');li.textContent=T('reg2.empty');ul.appendChild(li);return}
-    list.forEach(function(p){var li=document.createElement('li');li.textContent=p.display_name+(p.country?' \u00b7 '+p.country:'');ul.appendChild(li)});
+    list.forEach(function(p){var li=document.createElement('li');li.textContent=p.display_name+(p.country?' · '+p.country:'');ul.appendChild(li)});
   }).catch(function(){ul.textContent='';var li=document.createElement('li');li.textContent=T('reg2.empty');ul.appendChild(li)});
 }
+function doLogin(){
+  var email=document.getElementById('l-email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){setMsg(T('reg2.err.email'),false,'login-msg');return}
+  setMsg(T('reg2.sending'),true,'login-msg');
+  apiCall('/login','POST',{email:email}).then(function(x){
+    if(x.ok)setMsg(T('log2.sent'),true,'login-msg');
+    else if(x.status===429)setMsg(T('err.many'),false,'login-msg');
+    else setMsg(T('reg2.err.server'),false,'login-msg');
+  }).catch(function(){setMsg(T('reg2.err.server'),false,'login-msg')});
+}
+function showAccount(){
+  var forms=document.getElementById('accForms'),panel=document.getElementById('accLogged');
+  if(!getSession()){forms.style.display='';panel.style.display='none';return Promise.resolve()}
+  return apiCall('/me','GET',null,true).then(function(x){
+    if(x.status===401||!x.ok){setSession(null);forms.style.display='';panel.style.display='none';return}
+    document.getElementById('acc-name').textContent=x.d.name;
+    if(x.d.birthday_md){var p=x.d.birthday_md.split('-');document.getElementById('b-month').value=parseInt(p[0],10);document.getElementById('b-day').value=parseInt(p[1],10)}
+    document.getElementById('b-ok').checked=!!x.d.birthday_ok;
+    forms.style.display='none';panel.style.display='block';
+  }).catch(function(){});
+}
+function doSaveBirthday(){
+  var ok=document.getElementById('b-ok').checked,d=parseInt(document.getElementById('b-day').value,10),m=parseInt(document.getElementById('b-month').value,10);
+  var body={birthday_ok:ok};
+  if(ok){if(!(d>=1&&d<=31&&m>=1&&m<=12)){setMsg(T('acc2.err.date'),false,'acc-msg');return}body.birthday_md=('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
+  apiCall('/me','POST',body,true).then(function(x){
+    if(x.ok)setMsg(T('acc2.saved'),true,'acc-msg');
+    else if(x.status===400)setMsg(T('acc2.err.date'),false,'acc-msg');
+    else setMsg(T('reg2.err.server'),false,'acc-msg');
+  }).catch(function(){setMsg(T('reg2.err.server'),false,'acc-msg')});
+}
+function doContribute(){
+  var title=document.getElementById('c-title').value.trim(),text=document.getElementById('c-body').value.trim(),
+      lic=document.getElementById('c-license').checked,cr=document.querySelector('input[name="c-credit"]:checked').value;
+  if(title.length<3){setMsg(T('acc2.err.title'),false,'acc-msg');return}
+  if(text.length<20){setMsg(T('acc2.err.text'),false,'acc-msg');return}
+  if(!lic){setMsg(T('acc2.err.license'),false,'acc-msg');return}
+  setMsg(T('reg2.sending'),true,'acc-msg');
+  apiCall('/contribute','POST',{title:title,body:text,credit:cr,license_ok:true},true).then(function(x){
+    if(x.ok){setMsg(T('acc2.sent'),true,'acc-msg');document.getElementById('c-title').value='';document.getElementById('c-body').value='';document.getElementById('c-license').checked=false}
+    else if(x.status===429)setMsg(T('acc2.err.limit'),false,'acc-msg');
+    else if(x.status===401){setSession(null);showAccount()}
+    else setMsg(T('reg2.err.server'),false,'acc-msg');
+  }).catch(function(){setMsg(T('reg2.err.server'),false,'acc-msg')});
+}
+function doLogout(){setSession(null);showAccount();setMsg('',true,'acc-msg')}
+function doDeleteMe(){
+  if(!confirm(T('acc2.confirmdel')))return;
+  apiCall('/delete-me','POST',{},true).then(function(x){
+    if(x.ok){setSession(null);showAccount();setMsg(T('acc2.deleted'),true,'login-msg');loadPioneers()}
+    else setMsg(T('reg2.err.server'),false,'acc-msg');
+  }).catch(function(){setMsg(T('reg2.err.server'),false,'acc-msg')});
+}
+function handleBootHash(){
+  var m=/^#login=([0-9a-f]{64})$/.exec(BOOT_HASH||''),u=/^#unsub=(\d+)\.([0-9a-f]+)$/.exec(BOOT_HASH||'');
+  if(m){
+    goTo('account');
+    apiCall('/session','POST',{token:m[1]}).then(function(x){
+      if(x.ok&&x.d.session){setSession(x.d.session);if(history.replaceState)history.replaceState(null,'','#account');showAccount()}
+      else setMsg(T('log2.expired'),false,'login-msg');
+    }).catch(function(){setMsg(T('reg2.err.server'),false,'login-msg')});
+  }else if(u){
+    goTo('account');
+    apiCall('/unsubscribe','POST',{id:u[1],t:u[2]}).then(function(x){
+      setMsg(x.ok?T('acc2.unsub'):T('reg2.err.server'),x.ok,'login-msg');if(history.replaceState)history.replaceState(null,'','#account');
+    }).catch(function(){setMsg(T('reg2.err.server'),false,'login-msg')});
+  }else{showAccount()}
+}
 loadPioneers();
+window.addEventListener('DOMContentLoaded',function(){setTimeout(handleBootHash,0)});
 
 var LANGS=['EN','NL','DE','FR','ES','ZH','JA','AR','PT','RU','FIL','IT','PL','RO','SV','CS','HI','ID','TR','KO','VI','UK','FA','TH','HE','EL','UR','BN','SW'];
 var CL='EN';
 var I18={
 EN:{
+'reg2.age':'I am 16 years or older.',
+'reg2.err.age':'// Please confirm that you are 16 years or older',
+'err.many':'// Too many attempts. Please try again later.',
+'log2.label':'Already approved? Log in',
+'log2.intro':'Enter your email address. If you are an approved Pioneer, we send you a one-time login link (valid 15 minutes). There is no password.',
+'log2.btn':'Send me a login link',
+'log2.sent':'// If this address belongs to an approved Pioneer, a login link is on its way. Check your inbox (and spam folder).',
+'log2.expired':'// This login link has expired or was already used. Request a new one.',
+'acc2.label':'// My Pioneer Account',
+'acc2.contrib':'// Send a contribution',
+'acc2.contribintro':'Your text goes to the founder by email. Nothing is published automatically. If it is used, you are credited as you choose below, and ChrystalMoonBase never presents it as its own generated content.',
+'acc2.title':'Title',
+'acc2.text':'Your text (20 to 5000 characters)',
+'acc2.named':'Credit me by name',
+'acc2.anon':'Keep me anonymous',
+'acc2.license':'This text is my own. I allow ChrystalMoonBase to use it in its documentation under the same open licence as the rest of the documentation. I understand that a text that has been used cannot be withdrawn automatically.',
+'acc2.send':'Send contribution',
+'acc2.bday':'// Birthday message (optional)',
+'acc2.bdayintro':'Only day and month are stored, never the year. You get one short message on that day. You can switch it off at any time.',
+'acc2.bdayok':'Yes, I want a birthday message from ChrystalMoonBase.',
+'acc2.save':'Save',
+'acc2.logout':'Log out',
+'acc2.delete':'Delete my data',
+'acc2.confirmdel':'Delete your account and personal data permanently? This cannot be undone.',
+'acc2.deleted':'// Your data has been deleted.',
+'acc2.saved':'// Saved.',
+'acc2.sent':'// Thank you for your time and patience. Your contribution was sent, and a confirmation is on its way to your inbox.',
+'acc2.unsub':'// You will no longer receive birthday messages.',
+'acc2.err.date':'// Please enter a valid day and month',
+'acc2.err.title':'// Please enter a title (at least 3 characters)',
+'acc2.err.text':'// Your text is too short (at least 20 characters)',
+'acc2.err.license':'// Please tick the licence box to continue',
+'acc2.err.limit':'// Daily limit reached (3 contributions per day). Please try again tomorrow.',
 'reg2.intro':'Applications are reviewed by the founder. Your name appears on this page only after approval, and only if you give consent below.',
 'reg2.name':'Name as it may appear publicly',
 'reg2.email':'Email (not published)',
 'reg2.country':'Country (optional, published with your name)',
 'reg2.consent':'I agree that my name (and country, if I filled it in) is published in the public Pioneer Registry after approval, and that my email address is stored to process this application. I can withdraw this at any time by email.',
-'reg2.privacy':'There is no password and no account. Data is stored with Cloudflare in an EU database. No confirmation email is sent, and the founder checks every application by hand. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a>',
+'reg2.privacy':'There is no password. Data is stored with Cloudflare in an EU database. No confirmation email is sent, and the founder checks every application by hand. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a>',
 'reg2.listlabel':'// Registered Pioneers',
 'reg2.empty':'No approved Pioneers yet.',
 'reg2.sending':'// Sending...',
@@ -3028,12 +3173,45 @@ EN:{
 'loc.e.m4':'&bull; <strong>Laser Power Beaming:</strong> surface-to-surface distribution, no cables, no trenches'
 },
 NL:{
+'reg2.age':'Ik ben 16 jaar of ouder.',
+'reg2.err.age':'// Bevestig dat je 16 jaar of ouder bent',
+'err.many':'// Te veel pogingen. Probeer het later opnieuw.',
+'log2.label':'Al goedgekeurd? Log in',
+'log2.intro':'Vul je e-mailadres in. Als je een goedgekeurde Pioneer bent, sturen we je een eenmalige inloglink (15 minuten geldig). Er is geen wachtwoord.',
+'log2.btn':'Stuur me een inloglink',
+'log2.sent':'// Hoort dit adres bij een goedgekeurde Pioneer, dan is er een inloglink onderweg. Kijk in je inbox (en spammap).',
+'log2.expired':'// Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan.',
+'acc2.label':'// Mijn Pioneer-account',
+'acc2.contrib':'// Stuur een bijdrage',
+'acc2.contribintro':'Je tekst gaat per e-mail naar de oprichter. Er wordt niets automatisch gepubliceerd. Als de tekst wordt gebruikt, word je vermeld zoals je hieronder kiest, en ChrystalMoonBase presenteert het nooit als eigen gegenereerde inhoud.',
+'acc2.title':'Titel',
+'acc2.text':'Je tekst (20 tot 5000 tekens)',
+'acc2.named':'Vermeld mij met naam',
+'acc2.anon':'Houd mij anoniem',
+'acc2.license':'Deze tekst is van mijzelf. Ik geef ChrystalMoonBase toestemming om hem in de documentatie te gebruiken onder dezelfde open licentie als de rest van de documentatie. Ik begrijp dat een tekst die is gebruikt niet automatisch kan worden ingetrokken.',
+'acc2.send':'Bijdrage versturen',
+'acc2.bday':'// Verjaardagsbericht (optioneel)',
+'acc2.bdayintro':'Alleen dag en maand worden bewaard, nooit het jaar. Je krijgt op die dag één kort bericht. Je kunt het altijd uitzetten.',
+'acc2.bdayok':'Ja, ik wil een verjaardagsbericht van ChrystalMoonBase.',
+'acc2.save':'Opslaan',
+'acc2.logout':'Uitloggen',
+'acc2.delete':'Verwijder mijn gegevens',
+'acc2.confirmdel':'Je account en persoonlijke gegevens definitief verwijderen? Dit kan niet ongedaan worden gemaakt.',
+'acc2.deleted':'// Je gegevens zijn verwijderd.',
+'acc2.saved':'// Opgeslagen.',
+'acc2.sent':'// Bedankt voor je tijd en geduld. Je bijdrage is verstuurd en er komt een bevestiging in je inbox.',
+'acc2.unsub':'// Je ontvangt geen verjaardagsberichten meer.',
+'acc2.err.date':'// Vul een geldige dag en maand in',
+'acc2.err.title':'// Vul een titel in (minimaal 3 tekens)',
+'acc2.err.text':'// Je tekst is te kort (minimaal 20 tekens)',
+'acc2.err.license':'// Vink het licentievakje aan om door te gaan',
+'acc2.err.limit':'// Daglimiet bereikt (3 bijdragen per dag). Probeer het morgen opnieuw.',
 'reg2.intro':'Aanmeldingen worden door de oprichter beoordeeld. Je naam verschijnt pas op deze pagina na goedkeuring, en alleen als je hieronder toestemming geeft.',
 'reg2.name':'Naam zoals die openbaar mag worden getoond',
 'reg2.email':'E-mail (wordt niet gepubliceerd)',
 'reg2.country':'Land (optioneel, wordt met je naam getoond)',
 'reg2.consent':'Ik ga ermee akkoord dat mijn naam (en land, als ik dat invulde) na goedkeuring in het openbare Pioneer Registry wordt gepubliceerd, en dat mijn e-mailadres wordt bewaard om deze aanmelding te verwerken. Ik kan dit altijd per e-mail intrekken.',
-'reg2.privacy':'Er is geen wachtwoord en geen account. De gegevens staan bij Cloudflare in een database in de EU. Er wordt geen bevestigingsmail gestuurd en de oprichter controleert elke aanmelding handmatig. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacyverklaring</a>',
+'reg2.privacy':'Er is geen wachtwoord. De gegevens staan bij Cloudflare in een database in de EU. Er wordt geen bevestigingsmail gestuurd en de oprichter controleert elke aanmelding handmatig. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacyverklaring</a>',
 'reg2.listlabel':'// Geregistreerde Pioneers',
 'reg2.empty':'Nog geen goedgekeurde Pioneers.',
 'reg2.sending':'// Versturen...',
