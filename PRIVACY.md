@@ -1,6 +1,6 @@
-# Privacy statement – Pioneer Registry (DRAFT)
+# Privacy statement – Pioneer Registry
 
-> **Status: draft, not yet reviewed by a lawyer or the data protection authority. Not legal advice. Items marked [TO CONFIRM] must be checked by the founder before publication.**
+> Last updated: 11 December 2026. This statement was written by the founder with AI assistance and has not been reviewed by a lawyer. It is not legal advice.
 
 **Who is responsible (controller):** Berechja Kerkdijk, founder of ChrystalMoonBase, the Netherlands. Contact: info@chrystalmoonbase.com.
 
@@ -12,7 +12,7 @@
 
 **What is public:** only name and country of approved applications. Your email address is never published.
 
-**Who processes the data:** Cloudflare, Inc. hosts the form handler (Cloudflare Workers) and the database (Cloudflare D1). The database was created with the EU jurisdiction setting. [TO CONFIRM: check in the Cloudflare dashboard that the database shows the EU jurisdiction. Cloudflare is a US company, so its own terms and data-transfer safeguards apply.]
+**Who processes the data:** Cloudflare, Inc. hosts the form handler (Cloudflare Workers) and the database (Cloudflare D1). The database was created with the EU jurisdiction setting. This is the setting shown in the Cloudflare dashboard (checked 11 December 2026); we cannot verify it independently. Cloudflare is a US company, so its own terms and data-transfer safeguards apply.
 
 **How long:** until you withdraw your consent, or until the project closes the registry.
 
