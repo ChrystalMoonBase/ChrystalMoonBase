@@ -2111,20 +2111,22 @@
       <div>
         <div id="accForms">
  <div class="sec-label" style="margin-bottom:1.2rem" data-i18n="acc.reg.label">Register as Pioneer</div>
- <p class="sec-desc" style="margin-bottom:1.2rem" data-i18n="reg2.intro">Applications are reviewed by the founder. Your name appears on this page only after approval, and only if you give consent below.</p>
+ <p class="sec-desc" style="margin-bottom:1.2rem" data-i18n="reg2.intro">After you sign up, we send you a confirmation email. Your account is activated and your name appears on this page only after you click the link in that email, and only if you give consent below.</p>
  <div class="form-g"><label class="form-lbl" for="r-name" data-i18n="reg2.name">Name as it may appear publicly</label><input type="text" class="form-inp" id="r-name" maxlength="60" autocomplete="name" placeholder="Neil Armstrong"></div>
  <div class="form-g"><label class="form-lbl" for="r-email" data-i18n="reg2.email">Email (not published)</label><input type="email" class="form-inp" id="r-email" maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
  <div class="form-g"><label class="form-lbl" for="r-country" data-i18n="reg2.country">Country (optional, published with your name)</label><input type="text" class="form-inp" id="r-country" maxlength="60" autocomplete="country-name" placeholder="Netherlands"></div>
  <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="r-website">Website</label><input type="text" id="r-website" tabindex="-1" autocomplete="off"></div>
- <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0.4rem 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="r-consent" style="margin-top:0.25rem"><span data-i18n="reg2.consent">I agree that my name (and country, if I filled it in) is published in the public Pioneer Registry after approval, and that my email address is stored to process this application. I can withdraw this at any time by email.</span></label>
+ <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0.4rem 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="r-consent" style="margin-top:0.25rem"><span data-i18n="reg2.consent">I agree that my name (and country, if I filled it in) is published in the public Pioneer Registry after I confirm my email address, and that my email address is stored to run my account. I can withdraw this at any time by email.</span></label>
  <label style="display:flex;gap:0.6rem;align-items:flex-start;margin:0 0 1rem;font-size:0.78rem;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="r-age" style="margin-top:0.25rem"><span data-i18n="reg2.age">I am 16 years or older.</span></label>
+ <div id="ts-reg" style="margin:0.6rem 0"></div>
  <button class="btn-primary" style="width:100%;justify-content:center;margin-top:0.4rem" onclick="doRegister()" data-i18n="acc.reg.btn">Register as Pioneer</button>
  <div class="form-msg" id="form-msg"></div>
- <p style="font-size:0.7rem;color:var(--muted-2);line-height:1.6;margin-top:0.8rem" data-i18n="reg2.privacy">There is no password. Data is stored with Cloudflare in an EU database. No confirmation email is sent, and the founder checks every application by hand. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a></p>
+ <p style="font-size:0.7rem;color:var(--muted-2);line-height:1.6;margin-top:0.8rem" data-i18n="reg2.privacy">There is no password. Data is stored with Cloudflare in an EU database. We send one confirmation email with a link; an account that is not confirmed within 7 days is deleted automatically. A Cloudflare Turnstile check protects this form against bots. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a></p>
  <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem">
  <div class="sec-label" style="margin-bottom:0.8rem" data-i18n="log2.label">Already approved? Log in</div>
  <p class="sec-desc" style="margin-bottom:1rem" data-i18n="log2.intro">Enter your email address. If you are an approved Pioneer, we send you a one-time login link (valid 15 minutes). There is no password.</p>
  <div class="form-g"><label class="form-lbl" for="l-email" data-i18n="reg2.email">Email (not published)</label><input type="email" class="form-inp" id="l-email" maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+ <div id="ts-log" style="margin:0.6rem 0"></div>
  <button class="btn-primary" style="width:100%;justify-content:center" onclick="doLogin()" data-i18n="log2.btn">Send me a login link</button>
  <div class="form-msg" id="login-msg"></div>
  </div>
@@ -2515,6 +2517,18 @@ function apiCall(path,method,body,auth){
   return fetch(PIONEER_API+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined})
     .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{status:r.status,ok:r.ok,d:d}})});
 }
+var TS={key:'',ids:{}};
+function initTurnstile(){
+  apiCall('/config','GET').then(function(x){
+    if(!x.ok||!x.d||!x.d.turnstile)return;
+    TS.key=x.d.turnstile;
+    var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.defer=true;
+    sc.onload=function(){['reg','log'].forEach(function(k){var el=document.getElementById('ts-'+k);if(el&&window.turnstile){try{TS.ids[k]=window.turnstile.render(el,{sitekey:TS.key,theme:'dark'})}catch(e){}}})};
+    document.head.appendChild(sc);
+  }).catch(function(){});
+}
+function tsToken(k){if(!TS.key)return'';try{return window.turnstile&&TS.ids[k]!==undefined?(window.turnstile.getResponse(TS.ids[k])||''):''}catch(e){return''}}
+function tsReset(k){try{if(window.turnstile&&TS.ids[k]!==undefined)window.turnstile.reset(TS.ids[k])}catch(e){}}
 function doRegister(){
   var name=document.getElementById('r-name').value.trim(),email=document.getElementById('r-email').value.trim(),
       country=document.getElementById('r-country').value.trim(),consent=document.getElementById('r-consent').checked,
@@ -2523,13 +2537,19 @@ function doRegister(){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){setMsg(T('reg2.err.email'),false);return}
   if(!consent){setMsg(T('reg2.err.consent'),false);return}
   if(!age){setMsg(T('reg2.err.age'),false);return}
+  var tok=tsToken('reg');
+  if(TS.key&&!tok){setMsg(T('err.bot'),false);return}
   setMsg(T('reg2.sending'),true);
-  apiCall('/register','POST',{name:name,email:email,country:country,consent:true,age_ok:true,website:trap})
+  apiCall('/register','POST',{name:name,email:email,country:country,consent:true,age_ok:true,website:trap,turnstile:tok})
   .then(function(x){
     if(x.ok&&x.d.ok){setMsg(T('reg2.ok'),true);['r-name','r-email','r-country'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('r-consent').checked=false;document.getElementById('r-age').checked=false}
     else if(x.status===429){setMsg(T('err.many'),false)}
+    else if(x.d&&x.d.error==='invalid name'){setMsg(T('reg2.err.name2'),false)}
+    else if(x.d&&x.d.error==='email not allowed'){setMsg(T('reg2.err.disposable'),false)}
+    else if(x.d&&x.d.error==='bot check failed'){setMsg(T('err.bot'),false)}
     else{setMsg(T('reg2.err.server'),false)}
-  }).catch(function(){setMsg(T('reg2.err.server'),false)});
+    tsReset('reg');
+  }).catch(function(){setMsg(T('reg2.err.server'),false);tsReset('reg')});
 }
 function loadPioneers(){
   var ul=document.getElementById('pioneer-list');if(!ul)return;
@@ -2543,12 +2563,16 @@ function loadPioneers(){
 function doLogin(){
   var email=document.getElementById('l-email').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){setMsg(T('reg2.err.email'),false,'login-msg');return}
+  var tok=tsToken('log');
+  if(TS.key&&!tok){setMsg(T('err.bot'),false,'login-msg');return}
   setMsg(T('reg2.sending'),true,'login-msg');
-  apiCall('/login','POST',{email:email}).then(function(x){
+  apiCall('/login','POST',{email:email,turnstile:tok}).then(function(x){
     if(x.ok)setMsg(T('log2.sent'),true,'login-msg');
     else if(x.status===429)setMsg(T('err.many'),false,'login-msg');
+    else if(x.d&&x.d.error==='bot check failed')setMsg(T('err.bot'),false,'login-msg');
     else setMsg(T('reg2.err.server'),false,'login-msg');
-  }).catch(function(){setMsg(T('reg2.err.server'),false,'login-msg')});
+    tsReset('log');
+  }).catch(function(){setMsg(T('reg2.err.server'),false,'login-msg');tsReset('log')});
 }
 function showAccount(){
   var forms=document.getElementById('accForms'),panel=document.getElementById('accLogged');
@@ -2609,6 +2633,7 @@ function handleBootHash(){
   }else{showAccount()}
 }
 loadPioneers();
+initTurnstile();
 window.addEventListener('DOMContentLoaded',function(){setTimeout(handleBootHash,0)});
 
 var LANGS=['EN','NL','DE','FR','ES','ZH','JA','AR','PT','RU','FIL','IT','PL','RO','SV','CS','HI','ID','TR','KO','VI','UK','FA','TH','HE','EL','UR','BN','SW'];
@@ -2618,6 +2643,9 @@ EN:{
 'reg2.age':'I am 16 years or older.',
 'reg2.err.age':'// Please confirm that you are 16 years or older',
 'err.many':'// Too many attempts. Please try again later.',
+'err.bot':'// Please complete the human check above first, then try again.',
+'reg2.err.name2':'// Please enter your real name without links, email addresses or long number strings.',
+'reg2.err.disposable':'// Please use a permanent email address. Temporary or disposable addresses are not accepted.',
 'log2.label':'Already approved? Log in',
 'log2.intro':'Enter your email address. If you are an approved Pioneer, we send you a one-time login link (valid 15 minutes). There is no password.',
 'log2.btn':'Send me a login link',
@@ -2648,16 +2676,16 @@ EN:{
 'acc2.err.text':'// Your text is too short (at least 20 characters)',
 'acc2.err.license':'// Please tick the licence box to continue',
 'acc2.err.limit':'// Daily limit reached (3 contributions per day). Please try again tomorrow.',
-'reg2.intro':'Applications are reviewed by the founder. Your name appears on this page only after approval, and only if you give consent below.',
+'reg2.intro':'After you sign up, we send you a confirmation email. Your account is activated and your name appears on this page only after you click the link in that email, and only if you give consent below.',
 'reg2.name':'Name as it may appear publicly',
 'reg2.email':'Email (not published)',
 'reg2.country':'Country (optional, published with your name)',
-'reg2.consent':'I agree that my name (and country, if I filled it in) is published in the public Pioneer Registry after approval, and that my email address is stored to process this application. I can withdraw this at any time by email.',
-'reg2.privacy':'There is no password. Data is stored with Cloudflare in an EU database. No confirmation email is sent, and the founder checks every application by hand. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a>',
+'reg2.consent':'I agree that my name (and country, if I filled it in) is published in the public Pioneer Registry after I confirm my email address, and that my email address is stored to run my account. I can withdraw this at any time by email.',
+'reg2.privacy':'There is no password. Data is stored with Cloudflare in an EU database. We send one confirmation email with a link; an account that is not confirmed within 7 days is deleted automatically. A Cloudflare Turnstile check protects this form against bots. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy statement</a>',
 'reg2.listlabel':'// Registered Pioneers',
-'reg2.empty':'No approved Pioneers yet.',
+'reg2.empty':'No confirmed Pioneers yet.',
 'reg2.sending':'// Sending...',
-'reg2.ok':'// Thank you. Your application has been received. Your name appears here after the founder has reviewed it.',
+'reg2.ok':'// Thank you. We sent you an email. Click the link in it to activate your account (check your spam folder if you do not see it).',
 'reg2.err.name':'// Please enter your name (at least 2 characters)',
 'reg2.err.email':'// Please enter a valid email address',
 'reg2.err.consent':'// Please tick the consent box to continue',
@@ -3176,10 +3204,13 @@ NL:{
 'reg2.age':'Ik ben 16 jaar of ouder.',
 'reg2.err.age':'// Bevestig dat je 16 jaar of ouder bent',
 'err.many':'// Te veel pogingen. Probeer het later opnieuw.',
+'err.bot':'// Doorloop eerst de menselijke controle hierboven en probeer het daarna opnieuw.',
+'reg2.err.name2':'// Vul je echte naam in, zonder links, e-mailadressen of lange cijferreeksen.',
+'reg2.err.disposable':'// Gebruik een vast e-mailadres. Tijdelijke of wegwerp-adressen worden niet geaccepteerd.',
 'log2.label':'Al goedgekeurd? Log in',
-'log2.intro':'Vul je e-mailadres in. Als je een goedgekeurde Pioneer bent, sturen we je een eenmalige inloglink (15 minuten geldig). Er is geen wachtwoord.',
+'log2.intro':'Vul je e-mailadres in. Als je een bevestigde Pioneer bent, sturen we je een eenmalige inloglink (15 minuten geldig). Er is geen wachtwoord.',
 'log2.btn':'Stuur me een inloglink',
-'log2.sent':'// Hoort dit adres bij een goedgekeurde Pioneer, dan is er een inloglink onderweg. Kijk in je inbox (en spammap).',
+'log2.sent':'// Hoort dit adres bij een bevestigde Pioneer, dan is er een inloglink onderweg. Kijk in je inbox (en spammap).',
 'log2.expired':'// Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan.',
 'acc2.label':'// Mijn Pioneer-account',
 'acc2.contrib':'// Stuur een bijdrage',
@@ -3206,16 +3237,16 @@ NL:{
 'acc2.err.text':'// Je tekst is te kort (minimaal 20 tekens)',
 'acc2.err.license':'// Vink het licentievakje aan om door te gaan',
 'acc2.err.limit':'// Daglimiet bereikt (3 bijdragen per dag). Probeer het morgen opnieuw.',
-'reg2.intro':'Aanmeldingen worden door de oprichter beoordeeld. Je naam verschijnt pas op deze pagina na goedkeuring, en alleen als je hieronder toestemming geeft.',
+'reg2.intro':'Na je aanmelding sturen we je een bevestigingsmail. Je account wordt pas actief en je naam verschijnt pas op deze pagina nadat je op de link in die mail hebt geklikt, en alleen als je hieronder toestemming geeft.',
 'reg2.name':'Naam zoals die openbaar mag worden getoond',
 'reg2.email':'E-mail (wordt niet gepubliceerd)',
 'reg2.country':'Land (optioneel, wordt met je naam getoond)',
-'reg2.consent':'Ik ga ermee akkoord dat mijn naam (en land, als ik dat invulde) na goedkeuring in het openbare Pioneer Registry wordt gepubliceerd, en dat mijn e-mailadres wordt bewaard om deze aanmelding te verwerken. Ik kan dit altijd per e-mail intrekken.',
-'reg2.privacy':'Er is geen wachtwoord. De gegevens staan bij Cloudflare in een database in de EU. Er wordt geen bevestigingsmail gestuurd en de oprichter controleert elke aanmelding handmatig. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacyverklaring</a>',
+'reg2.consent':'Ik ga ermee akkoord dat mijn naam (en land, als ik dat invulde) nadat ik mijn e-mailadres heb bevestigd in het openbare Pioneer Registry wordt gepubliceerd, en dat mijn e-mailadres wordt bewaard om mijn account te laten werken. Ik kan dit altijd per e-mail intrekken.',
+'reg2.privacy':'Er is geen wachtwoord. De gegevens staan bij Cloudflare in een database in de EU. We sturen één bevestigingsmail met een link; een account dat binnen 7 dagen niet is bevestigd, wordt automatisch verwijderd. Een Cloudflare Turnstile-controle beschermt dit formulier tegen bots. <a href="https://github.com/ChrystalMoonBase/ChrystalMoonBase/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:var(--cyan)">Privacyverklaring</a>',
 'reg2.listlabel':'// Geregistreerde Pioneers',
-'reg2.empty':'Nog geen goedgekeurde Pioneers.',
+'reg2.empty':'Nog geen bevestigde Pioneers.',
 'reg2.sending':'// Versturen...',
-'reg2.ok':'// Bedankt. Je aanmelding is ontvangen. Je naam verschijnt hier nadat de oprichter hem heeft beoordeeld.',
+'reg2.ok':'// Bedankt. We hebben je een e-mail gestuurd. Klik op de link erin om je account te activeren (kijk ook in je spam als je hem niet ziet).',
 'reg2.err.name':'// Vul je naam in (minimaal 2 tekens)',
 'reg2.err.email':'// Vul een geldig e-mailadres in',
 'reg2.err.consent':'// Vink het toestemmingsvakje aan om door te gaan',
