@@ -174,6 +174,8 @@ archive-head-variant/       ← superseded head module (kept for reference)
 
 ## Known inconsistencies still to resolve
 
+- The full-size CMB8LF design standard is a melt temperature of 1,800 °C (13 Dec 2026). Whether the prototype's 2 W class diode lasers can reach that on a test sample is untested; no CO₂ laser is used.
+
 - `software/config_v6.py`, `safety_pico.py`, `moteus_ctrl.py`, `rp2350_segment.py`, `pi5_main.py`, `web.py` and `CMB8LF_v1_BOM_v6.md` still contain head pan/tilt (nodes 91/92) and 9-coupling references; `config_headless.py` is the head-less override. These need a consolidating pass.
 - The prototype lasers (808 nm + 976 nm) are a prototype choice; the full-size wavelength decision (diode ~808–860 nm vs fibre ~1064–1070 nm) is in `systems/pod/laser-system.md`.
 - BOM v6 review done 6 Dec 2026 (module headers corrected; electronics findings at the end of the BOM). Open design points: E-stop must reach all segment packs, laser interlock must be hardware-in-series, BMS/cell current rating vs motor peaks, MOSFET type.

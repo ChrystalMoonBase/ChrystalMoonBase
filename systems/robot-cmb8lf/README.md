@@ -44,6 +44,7 @@ Leg couplings use the electromagnetic (EPM) interface described in `chassis.md`.
 Two arm-legs. Two lasers. One continuous motion. Details in `sintering-task.md`.
 
 - **Sinter laser** (one palm): heats the regolith to sintering or melting temperature. Reference temperatures: ~1,200 °C for mare basalt, ~1,550 °C for highland anorthosite (Peary). The anorthosite coupling to near-infrared light is uncertain and must be tested.
+  **Design standard (founder decision, 13 Dec 2026):** the sinter laser works at a target melt temperature of **1,800 °C**, independent of spot size and beam power. Reason: certainty of a full melt and good fusion between layers matters more than speed. This is a deliberate margin of about 250 K above the ~1,550 °C anorthite reference, not a material property. Its effect on energy use, evaporation of volatiles in vacuum, melt-pool flow and cooling stress has not been calculated or tested yet.
 - **Anneal laser** (other palm): follows closely behind the sinter spot and cools the material slowly, which reduces thermal-stress cracks and brittleness. The roles can be swapped at any time (either palm, either role).
 - A thermal camera watches the spot; the AI adjusts power and speed.
 - The robot builds **layer by layer**: a very thin layer is melted, then the next layer on top, up to a total thickness of ~25 cm.

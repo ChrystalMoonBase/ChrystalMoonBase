@@ -73,7 +73,7 @@ the regolith's (weak) microwave absorption.
   well above the ~100–200 kW/m² at which sintering has been demonstrated (900–1200 °C).
   A solar 3D-printed brick has been made from simulant. Limitation: sunlight varies, so
   steady output benefits from buffering or a controlled (e.g. xenon-lamp) source.
-- **Laser (CO₂ / fibre):** steady, controllable, and ~10× more efficient for melting.
+- **Laser (fibre / diode; CO₂ excluded, all-electric rule):** steady, controllable, and ~10× more efficient for melting.
   Fits the CMB robot's laser palm. Best for precise floor/wall layers.
 
 ### Conceptual schematic — robot laser-sintering a floor layer

@@ -41,7 +41,7 @@ On Earth, glassworkers call this problem annealing — and they solve it by cont
 **Thermal camera:** A high-resolution thermal camera continuously monitors the surface temperature of the sintered material. The thermal buddy AI uses this data to adjust annealing-laser power in real time — more heat when cooling is too fast, less when temperature is adequate.
 
 **Temperature targets (estimated):**
-- Freshly sintered regolith: ~1200°C at sintering point
+- Freshly sintered regolith: **~1,800 °C** at the sintering point (design standard since 13 Dec 2026; the cooling figures below were written for ~1,200 °C and must be re-derived)
 - Target cooling rate: < 50°C/minute (this figure needs experimental validation in Demonstrator 1)
 - Minimum temperature before the annealing power can be reduced: ~600°C (below which thermal stress risk is greatly reduced — requires experimental validation)
 - Final surface temperature: ambient lunar surface temperature

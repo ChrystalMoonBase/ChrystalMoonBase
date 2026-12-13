@@ -64,3 +64,8 @@ In dome construction (not floor sintering), deliberate narrow grooves in the sin
 ## Validation Required
 
 The effective cooling rate threshold, the required annealing-laser power and beam pattern, and the role of surface pre-heating must all be determined experimentally in Demonstrator 1. This cannot be reliably predicted from first principles alone — the specific composition and grain size distribution of the actual sintering material dominates the outcome.
+
+
+---
+
+**Note (13 Dec 2026):** the design standard melt temperature is now 1,800 °C (see `laser-sintering-physics.md`). The temperature drop and contraction figures above were written for ~1,550 °C (anorthosite) and ~1,200 °C (basalt) and must be recalculated.

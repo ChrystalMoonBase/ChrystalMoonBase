@@ -31,3 +31,9 @@ All robots of one type are identical, head-less, with every sensor and both lase
 - Other legacy "Gen-" robot names on the website (Gen-4 EBM robots, Gen-3D Cryo-Miner, Gen-4C engraver).
 - `[unverified]` items in `MATERIALS-POLICY.md` still need sources.
 - Technical claims in the Auger chapter (`horizon/`) and in the Excavator/Ferry documents were checked for naming and the materials rule only, not re-verified against sources.
+
+## Added later on 13 Dec 2026 (founder decisions)
+- **No CO2 laser:** the base is purely electronic; CO2 lasers are excluded (`sintering-task.md`, `m-build-sintering.md`).
+- **Design standard melt temperature 1,800 °C**, independent of spot size and power; reliability over speed (`robot-cmb8lf/README.md`, `laser-sintering-physics.md`, `thermal-buddy-task.md`, notes in `crack-prevention.md` and `energy-budget-per-m2.md`). Energy, evaporation in vacuum, melt flow and cooling stress at 1,800 °C are not yet calculated.
+- Website Demonstrator 1 card (all languages): "Gen-2 robot" -> CMB8LF, "CO2 laser" removed, 1,100–1,200 °C -> 1,800 °C. The compressive-strength figure on that card (>100 MPa) still conflicts with the roadmap (>=50 MPa) and is unchanged.
+- The CMB8LF Prototype's 2 W class diode lasers reaching 1,800 °C is untested (noted in its README).

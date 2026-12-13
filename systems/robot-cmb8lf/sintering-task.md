@@ -61,10 +61,10 @@ laser choice. Options and what the literature says (none tested by CMB):
 | **Fibre / diode laser around 1 µm** (e.g. 808, 976, 1064 nm) | Yes, compact | Coupling to light-coloured highland regolith (anorthosite) is uncertain: anorthosite contains little iron and absorbs near-infrared weakly. Absorption rises when the material heats up or forms glass. Needs a test on LHS-1. |
 | **Blue diode laser (~450 nm)** | Yes | Shorter wavelengths are often absorbed better by rock; kW-class sources exist. **Not yet verified for regolith.** |
 | **Microwave heating** | Yes (solid-state or magnetron) | Experiments in vacuum on a mare simulant (JSC-1A) and a highland simulant (OPRH3N); one study reports about 23 % of the energy of laser sintering. Coupling depends on iron and glass content, hotspots (thermal runaway) occur, and almost all tests use a closed cavity, not an open beam from a moving robot. ESA's MICROLITH project built a layer-by-layer microwave system. |
-| **CO2 laser (10.6 µm)** | Pumped electrically but needs gas | Used by ESA PAVER (12 kW, large spots). Gas-filled; only a sealed tube could be considered. Too large for a palm at the powers used there. |
+| **CO2 laser (10.6 µm)** | Pumped electrically but needs gas | **Excluded (decision 13 Dec 2026):** the base must be purely electronic, and the founder's reasoning is that a gas laser degrades over time. Used by ESA PAVER (12 kW, large spots), but gas-filled and too large for a palm at those powers. |
 | **Concentrated sunlight (mirror/lens)** | No electricity needed | Works in principle; at Peary the sun stands only a few degrees above the horizon, so use is limited. |
 
-**Decision status:** open. A bench test with LHS-1 and a diode laser is the cheapest next step.
+**Decision status:** CO2 is excluded; diode versus fibre (and the wavelength) stays open. A bench test with LHS-1 and a diode laser is the cheapest next step.
 
 ---
 
@@ -97,7 +97,7 @@ window is an open question.
 **Energy and time (design margin).** The base design uses 8,000 kWh per m³ of sintered
 regolith. This figure was **chosen deliberately high** as a design margin, so that any real-world
 improvement is a gain and not a disappointment. A rough thermodynamic minimum for heating
-regolith to sintering or melting temperature (~1,100 °C for mare simulant up to ~1,550 °C for anorthite, see `../sintering/laser-sintering-physics.md`) is roughly ten times lower; reality lies
+regolith to sintering or melting temperature (~1,100 °C for mare simulant up to ~1,550 °C for anorthite, see `../sintering/laser-sintering-physics.md`) is roughly ten times lower (the design working temperature is 1,800 °C, see `README.md`); reality lies
 between and must be measured. Build time scales roughly with the number of robots, limited by the
 available laser power.
 

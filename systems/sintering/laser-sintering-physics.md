@@ -54,6 +54,12 @@ Most numbers in this project's robot and forming documents are quoted for **mare
 | Dominant minerals | pyroxene-rich (mafic) | plagioclase/feldspar-rich (felsic) |
 | Simulants used in literature | JSC-1A, MMS-1 | few; mostly simplified analogues |
 
+### Design standard: 1,800 °C (13 Dec 2026)
+
+**Design standard (founder decision, 13 Dec 2026):** the sinter laser works at a target melt temperature of **1,800 °C**, independent of spot size and beam power. Reason: certainty of a full melt and good fusion between layers matters more than speed. This is a deliberate margin of about 250 K above the ~1,550 °C anorthite reference, not a material property. Its effect on energy use, evaporation of volatiles in vacuum, melt-pool flow and cooling stress has not been calculated or tested yet.
+
+Open checks (all **[unverified]**): energy per cubic metre at 1,800 °C versus the figures in `energy-budget-per-m2.md`; evaporation of volatile components from a melt in vacuum; lower melt viscosity and flow of the molten pool; larger temperature drop and contraction on cooling (see `crack-prevention.md`).
+
 **Consequences we are accounting for (not yet resolved):**
 
 1. **Laser power / energy budget.** Reaching ~1,550 °C instead of ~1,200 °C requires more energy per unit volume. Sintering-time and platform-build estimates derived from basalt numbers are therefore **optimistic** for true Peary feedstock; the real values are likely longer/higher until validated. The energy-budget timelines (`energy-budget-per-m2.md`) should be read as basalt-referenced lower bounds.

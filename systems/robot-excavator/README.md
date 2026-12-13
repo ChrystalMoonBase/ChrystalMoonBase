@@ -296,7 +296,7 @@ shear-strength data (which doesn't exist yet).
    and a prototype.
 4. How many Excavators per fleet — depends on total excavation workload, not yet modelled.
 5. Could the blade double as a light molten-regolith shaping tool if the cutting edge were
-   tungsten-alloy (melting point >3400°C vs. sintered regolith ~1,550°C for anorthosite)?
+   tungsten-alloy (melting point >3400°C vs. sintered regolith ~1,550°C for anorthosite; design standard melt temperature 1,800 °C)?
    Would hot material stick? Open materials-science question.
 6. Exact motor model, count, and torque budget per joint — candidates identified (Exlar/
    Tolomatic for the arm, CubeMars/MyActuator for wheels), final selection pending arm
