@@ -85,7 +85,7 @@ Earth visibility from the near-side rim appears continuous based on published or
 
 | # | Subsystem | Success Criteria |
 |---|---|---|
-| D1 | Laser sintering at scale | Crack-free 1 m² patch, depth ≥10 cm, compressive strength ≥50 MPa |
+| D1 | Laser sintering at scale | Crack-free 1 m² patch, depth ≥10 cm, compressive strength: target ≥50 MPa, to be measured |
 | D2 | Laser power beaming | ≥40% end-to-end efficiency at 100 m, tracking at robot walking speed |
 | D3 | CMB8LF locomotion | Stable gait on simulant, leg-loss recovery <60 s, leg-swap success ≥90% (target to be confirmed) |
 | D4 | 4-robot swarm coordination | Autonomous ring completion, fault recovery without human intervention |

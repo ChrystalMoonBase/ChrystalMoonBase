@@ -37,3 +37,20 @@ All robots of one type are identical, head-less, with every sensor and both lase
 - **Design standard melt temperature 1,800 °C**, independent of spot size and power; reliability over speed (`robot-cmb8lf/README.md`, `laser-sintering-physics.md`, `thermal-buddy-task.md`, notes in `crack-prevention.md` and `energy-budget-per-m2.md`). Energy, evaporation in vacuum, melt flow and cooling stress at 1,800 °C are not yet calculated.
 - Website Demonstrator 1 card (all languages): "Gen-2 robot" -> CMB8LF, "CO2 laser" removed, 1,100–1,200 °C -> 1,800 °C. The compressive-strength figure on that card (>100 MPa) still conflicts with the roadmap (>=50 MPa) and is unchanged.
 - The CMB8LF Prototype's 2 W class diode lasers reaching 1,800 °C is untested (noted in its README).
+
+- Compressive strength is an **open question**, not a claim: the ">100 MPa" sentence was removed from the website Demonstrator 1 card in all languages; the roadmap and one-pager now call the ≥50 MPa figure a target to be measured.
+
+## Website: questions instead of certainty (second round, 13 Dec 2026)
+
+- Rewrote as goals / open questions, in all 29 languages (31 language blocks): `p0.num`, `pc01x`, `pc02x`, `pc03x`, `pc05x`, `pc06x`, `pc07x`, `pc08x`, `pc09x`, `p11.desc`, `p11.sub`. No "proof", "demonstrated" or strength claims remain in these cards; prototype scale is now 1:3.5 (the site said 1:5), sixteen identical robots, 1,800 °C, no CO₂ laser.
+- Fixed: English `pc09x` contained Chinese text; Arabic block now contains real Arabic for these keys (it was transliterated Russian); Russian block uses Cyrillic.
+- Fixed: duplicate (later-wins) copies of the card keys inside the Chinese and Filipino blocks.
+- Fixed: Dutch fragment ("welke variant ingenieurs uiteindelijk ook kiezen") that had slipped into `ms.p.265` of 28 other languages.
+- Removed ~60 misaligned `ms.p.*` entries each from the ZH, JA, RU and FIL blocks (old text sitting under the wrong IDs, incl. old CO₂ laser / 1,100–1,200 °C claims). The site falls back to English for these until proper translations are made.
+- Repo: LICENSE.md links fixed (stray space), missing `peary-deployment-map.svg` reference marked "to be added", `gait.py` comment, Filipino "bulldozer" → CMB Excavator.
+
+### Still open after this scan
+- ~60 `ms.p.*` texts per language (ZH, JA, RU, FIL) need real translation.
+- Legacy robot names in later-phase cards (Gen-3D Cryo-Miner `pc12x`, Gen-4C Laser Engraver `pc17l`, Gen-6A-Hot/Cold `pc27t/x`) and "Gen-2" in a few `ms.p.*` texts: decide whether these still exist.
+- `loc.e.p2` / `loc.e.m3`: the words "battery backup" are left in English in most languages.
+- Other certainty wording in later cards and Falcon Heavy payload figure (15 t vs 20 t) still to be checked against sources.

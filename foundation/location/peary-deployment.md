@@ -17,7 +17,7 @@ Each pod sits on a PEL, harvesting solar power and relaying communications. Sint
 
 ## Deployment Schematic
 
-![Peary Crater Pod Deployment Map](peary-deployment-map.svg)
+*(Schematic deployment map: the static SVG export is not yet in the repository. To be added.)*
 
 *Deployment schematic — four candidate peaks on the crater rim (pods deployed sequentially, one proven before the next), sintered regolith road network, central ⌀ 505 m convergence zone.*  
 *Hosted interactive version: [chrystalmoonbase.com/peary-deployment](https://chrystalmoonbase.com/peary-deployment)*
@@ -127,7 +127,7 @@ The central communications and coordination platform is a circular zone of 505 m
 |------|-------------|
 | `peary-deployment.md` | This document |
 | `peary-deployment.html` | Interactive web page (CMB site) |
-| `peary-deployment-map.svg` | Schematic map (static export) |
+| `peary-deployment-map.svg` | Schematic map (static export) — not yet added |
 | `peary_blueprint.jsx` | React component (animated, CMB-styled) |
 
 ---

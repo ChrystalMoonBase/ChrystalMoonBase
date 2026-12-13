@@ -143,7 +143,7 @@ class GaitController:
             self.legs['AR'].set_angles(rot=0, pitch=60, knee=80, ankle=0)
 
     def blade_pose(self):
-        """Beide voorste armen omlaag voor bulldozerblad."""
+        """Beide voorste armen omlaag voor het schuiven van regoliet."""
         for arm in ['AR', 'AL']:
             if arm in self.legs and arm not in self._disabled_legs:
                 self.legs[arm].set_angles(rot=0, pitch=45, knee=60, ankle=0)

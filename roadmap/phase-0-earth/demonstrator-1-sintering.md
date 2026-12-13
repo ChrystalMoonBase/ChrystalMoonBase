@@ -50,7 +50,7 @@ Demonstrator 1 scales up from laboratory samples to construction-relevant patche
 
 - Crack-free sintered patches at 1 m² scale
 - Sintered depth ≥ 10 cm under achievable energy density
-- Compressive strength ≥ 50 MPa (comparable to concrete; natural basalt is typically 100–300 MPa)
+- Compressive strength ≥ 50 MPa (comparable to concrete; natural basalt is typically 100–300 MPa) — a **target to be measured, not a prediction**: the real value is an open question until tested
 - Sample survival through 100 thermal cycles without crack initiation
 
 ---
