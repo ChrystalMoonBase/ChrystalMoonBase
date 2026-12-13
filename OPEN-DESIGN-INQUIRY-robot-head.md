@@ -29,7 +29,7 @@ body + legs?
 The earlier design gave each robot a **head**: a front-mounted unit (spider position),
 carrying the sensors and the working-laser optics, attached through the same universal EPM
 coupling as the legs — so it could be swapped or harvested like a leg. (See the "Previous
-concept" note in `systems/robot-cmb8lf-l1/chassis.md` and the `head-*.md` files.)
+concept" note in `systems/robot-cmb8lf/chassis.md` and the files that were called `head-*.md` before 13 Dec 2026, now `*-task.md`.)
 
 While reviewing the design we questioned a basic assumption: *is a "head" a real
 engineering need, or is it a human/animal image we projected onto a machine?* A spider's
@@ -123,8 +123,8 @@ docs under CC0.
 
 *This document records the adopted design direction. As of 2026-07-20 it is fully
 propagated into the build documents: `chassis.md` and `overview.md` lead with the
-integrated concept, and the older `head-*.md` files are retained (with superseded banners)
+integrated concept, and the older head documents are retained, renamed `*-task.md` (with superseded banners)
 so the full history of the decision stays visible. The older physical head-swap mechanism
-document has been moved to `systems/robot-cmb8lf-l1/archive/`. Engineering correction is
+document has been moved to `systems/robot-cmb8lf/archive/`. Engineering correction is
 still welcome — this stays open for review even though it is now the working assumption
 everywhere else in the repository.*

@@ -32,10 +32,10 @@ Earth visibility from the near-side rim appears continuous based on published or
 - AI selects optimal BSM per robot based on position; robot receiver panels tilt to optimise angle
 - Estimated operational robot radius: **2+ km** from mast base in vacuum (no atmospheric losses)
 
-**2. Robotic Execution Layer — CMB8LF-L1 (concept only)**
-- 16 octopod robots (CMB8LF-L1), 2 per garage, ~250–350 kg each (rough estimate)
-- Four interchangeable tool heads: sintering, thermal buddy, bulldozer, watcher
-- Front two limbs intended as dual-function: legs in transit, arms for head swapping and cargo handling
+**2. Robotic Execution Layer — CMB8LF (concept only)**
+- 16 octopod robots (CMB8LF), 2 per garage, ~250–350 kg each (rough estimate)
+- Identical head-less robots: two lasers (one sinters, one anneals, one per palm) and a fully integrated sensor suite; sintering, annealing and watching are software tasks, not hardware variants
+- Front two limbs intended as dual-function: legs in transit, arms carrying the two palm lasers (four-finger hands) and handling cargo
 - Leg-loss fault tolerance proposed: damaged leg discarded, AI recalculates gait for remaining legs
 - Multiple robot teams working simultaneously on concentric sintering rings
 - Three-level AI proposed: onboard (locomotion), mast-based (swarm coordination), Earth-uplinked (strategic oversight)
@@ -87,7 +87,7 @@ Earth visibility from the near-side rim appears continuous based on published or
 |---|---|---|
 | D1 | Laser sintering at scale | Crack-free 1 m² patch, depth ≥10 cm, compressive strength ≥50 MPa |
 | D2 | Laser power beaming | ≥40% end-to-end efficiency at 100 m, tracking at robot walking speed |
-| D3 | CMB8LF-L1 locomotion | Stable gait on simulant, leg-loss recovery <60 s, head swap success ≥90% |
+| D3 | CMB8LF locomotion | Stable gait on simulant, leg-loss recovery <60 s, leg-swap success ≥90% (target to be confirmed) |
 | D4 | 4-robot swarm coordination | Autonomous ring completion, fault recovery without human intervention |
 | D5 | Full integration, 72-hour run | Measurable sintered area produced, no human intervention required |
 

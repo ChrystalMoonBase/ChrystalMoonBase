@@ -62,7 +62,7 @@ are dropped. Robotics is a division *inside* Nexus Ignis B.V.
 
 The following are open source under the CERN Open Hardware Licence Version 2 — Strongly Reciprocal:
 
-- CMB8LF robot chassis (CMB8LF Prototype scale and CMB8LF lunar) — mechanical design, leg architecture, tool head interfaces
+- CMB8LF robot chassis (CMB8LF Prototype scale and CMB8LF lunar) — mechanical design, leg architecture, palm-laser and four-finger-hand interfaces
 - The mast structure — segments, deployment mechanism, anchoring variants
 - The pod structure — bloom deployment, leaf design, storage chambers
 - All dome architecture designs

@@ -151,7 +151,7 @@ The Peary crater rim has four candidate illumination peaks — locations where h
 - Construction rate scales with every additional Pod
 
 **Pod 2 is also a resupply mission:**
-If and when subsequent Pods fly, each can bring spare legs and components, and potentially new robot chassis. But the fleet is **not designed to depend on this**. Because resupply timing cannot be guaranteed, the fleet must be able to operate independently for the full component-wear lifetime (5–10 years) using only what it already has, with in-field repair via arm-module and leg swap (sensors are permanently integrated into the body, not swappable — see `OPEN-DESIGN-INQUIRY-robot-head.md` — repair relies on `systems/robot-cmb8lf-l1/failure-modes-and-degradation.md`). Any resupply that does arrive is a bonus, not a requirement.
+If and when subsequent Pods fly, each can bring spare legs and components, and potentially new robot chassis. But the fleet is **not designed to depend on this**. Because resupply timing cannot be guaranteed, the fleet must be able to operate independently for the full component-wear lifetime (5–10 years) using only what it already has, with in-field repair via arm-module and leg swap (sensors are permanently integrated into the body, not swappable — see `OPEN-DESIGN-INQUIRY-robot-head.md` — repair relies on `systems/robot-cmb8lf/failure-modes-and-degradation.md`). Any resupply that does arrive is a bonus, not a requirement.
 
 **The sequence (expansion scenario — if it works and the project continues):**
 

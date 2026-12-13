@@ -81,7 +81,7 @@ systems/
     docs/             BOM, assembly, shopping list
     diagrams/         Wiring, system overview
     (software is proprietary and kept in a separate private repository)
-  robot-cmb8lf-l1/       Lunar robot concept specification
+  robot-cmb8lf/       Lunar robot concept specification
   sintering/          Laser sintering physics
   pod/                MAST-POD — mast, solar, laser, anchoring
   processing-modules/ All 13 resource extraction modules

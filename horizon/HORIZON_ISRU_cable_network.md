@@ -39,7 +39,7 @@ letter = class, number = generation, optional role suffix.
 | Class | Meaning | Example | Status |
 |---|---|---|---|
 | **S** | Scale (test prototype) | CMB8LF Prototype (1:3.5 scale) | hard pillar |
-| **L** | Lunar (full-size surface robot) | CMB8LF, role variants L1-Sinter / L1-Dozer / L1-Watcher | hard pillar |
+| **L** | Lunar (full-size surface robot) | CMB8LF (identical units; sinter / anneal / watch are software tasks) | hard pillar |
 | **B** | **Bore / Burrow (this chapter)** | **CMB Auger** — melt-boring tunnel-mole | **HORIZON (speculative)** |
 
 > The **CMB Auger** is introduced here as a *new* class. It is a horizontal,

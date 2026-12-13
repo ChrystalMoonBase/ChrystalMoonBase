@@ -10,7 +10,7 @@
 2. **Every part that is expected to be replaced later, and therefore eventually made on the
    Moon (in-situ resource utilisation, ISRU), must be designed so that it can be made without
    rubber, plastics or other imported organic material.** This applies to wear parts, seals,
-   cables, wheels, forming tips, bearings and similar items.
+   cables, wheels, finger contact surfaces, bearings and similar items.
 3. If a replaceable part currently needs a non-ISRU material, the document must say so and name the
    open question, instead of hiding it.
 
@@ -25,7 +25,7 @@
   Source: https://www.knowledgedoor.com/2/elements_handbook/element_abundances_in_the_moon.html
   **Consequence:** at a highland site, **aluminium and silicon are the main structural ISRU materials**;
   iron and especially titanium are scarce. Ti-6Al-4V parts (used in the CMB8LF arms) are therefore
-  **Earth-supplied**, not ISRU. [design note, to be reflected in `robot-cmb8lf-l1/` documents]
+  **Earth-supplied**, not ISRU. [design note, to be reflected in `robot-cmb8lf/` documents]
 - **Carbon is nearly absent:** lunar soils contain 4–280 ppm carbon, average 115 ppm (178 soils).
   Source: https://ntrs.nasa.gov/api/citations/19930009359/downloads/19930009359.pdf
 - **Nickel is scarce:** lunar metal grains contain a few percent Ni and are of meteoritic origin
@@ -80,7 +80,7 @@ the four provinces — and over what distances (thousands of km between province
 | Seals | Rubber O-ring | Metal bellows, labyrinth seals, ceramic or metal seals, magnetic couplings **[unverified]** |
 | Cable insulation | PVC, PTFE | Aluminium conductors with oxide, glass or mineral insulation **[unverified]**; see `../horizon/HORIZON_ISRU_cable_network.md` |
 | Bearings and lubrication | Grease, plastic cages | See problem 1 below |
-| Forming tip (CMB8LF) | W-Re with HfC coating | Earth-supplied wear part (tungsten and rhenium not available); open question: ceramic or aluminium-based tip |
+| Finger contact surface (CMB8LF; formerly "forming tip") | W-Re with HfC coating | Earth-supplied wear part (tungsten and rhenium not available); open question: ceramic or aluminium-based surface |
 | Excavator blade | Al-Mg-Sc alloy | Scandium is not an ISRU material **[unverified: scandium on the Moon not checked]**; open: aluminium- or ferrosilicon-based blade |
 | Mast tubes, fabric | PEEK-CF, Vectran, Dyneema | Launched structure (rule 1); replacement tubes could be metal |
 

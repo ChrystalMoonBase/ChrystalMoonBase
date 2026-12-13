@@ -75,6 +75,6 @@ The head-less change is *only* about where the **sensors and cameras** live — 
 ## Relationship to the L1 concept
 
 This is the **scale prototype** expression of the head-less direction discussed for the
-full-size L1 robot in `../robot-cmb8lf-l1/chassis.md` and `OPEN-DESIGN-INQUIRY-robot-head.md`.
+full-size L1 robot in `../robot-cmb8lf/chassis.md` and `OPEN-DESIGN-INQUIRY-robot-head.md`.
 Building it at prototype scale is how we test whether body-integrated sensing actually works
 for precise close-up sinter/melt work before committing the lunar design.

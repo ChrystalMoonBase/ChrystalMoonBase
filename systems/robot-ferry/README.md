@@ -115,7 +115,7 @@ over sintered paths**, the **canister standard as the core idea**, **fleet fit**
 2. Range: with an onboard battery the haul distance is limited by battery capacity and the return trip to the garage. Are swappable battery packs or path-side charging points worth their complexity?
 3. How does the Ferry load itself? The mechanism (scoop, conveyor, arm, or lifting the canister onto itself) is not defined; the Excavator only loosens and pushes.
 4. Wheel type and materials: the Excavator's NiTi mesh wheel has an open cold-embrittlement question (see `../robot-excavator/README.md`); the Ferry should not inherit that choice without the same check. Materials rules: `../MATERIALS-POLICY.md` (Earth-built now; replaceable parts later without rubber/plastic).
-5. How does an octopod (four-finger hand, tweezers/scoop) grip a canister? The canister coupling must be compatible with that hand (`../robot-cmb8lf-l1/front-limbs-arm-mode.md`).
+5. How does an octopod (four-finger hand, tweezers/scoop) grip a canister? The canister coupling must be compatible with that hand (`../robot-cmb8lf/front-limbs-arm-mode.md`).
 
 *Engineers and mission planners are invited to review and improve this document.*
 

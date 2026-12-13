@@ -57,7 +57,7 @@ and lays the cable during production. One feedstock, three functions.
 | Class | Meaning | Example | Status |
 |---|---|---|---|
 | S | Scale prototype | CMB8LF Prototype (1:3.5) | hard pillar |
-| L | Lunar surface robot | CMB8LF (+ L1-Sinter/Dozer/Watcher) | hard pillar |
+| L | Lunar surface robot | CMB8LF (identical units; tasks assigned by software) | hard pillar |
 | **B** | **Bore / Burrow** | **CMB Auger** (melt-boring tunnel-mole) | **HORIZON (speculative)** |
 
 ## Honesty note

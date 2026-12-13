@@ -8,7 +8,7 @@
 
 ## Objective
 
-Demonstrate that a CMB8LF prototype chassis can walk reliably on simulated lunar regolith terrain under representative thermal and dust conditions, including fault-tolerance scenarios (leg loss, head swap).
+Demonstrate that a CMB8LF prototype chassis can walk reliably on simulated lunar regolith terrain under representative thermal and dust conditions, including fault-tolerance scenarios (leg loss, leg swap).
 
 ---
 
@@ -26,11 +26,11 @@ Demonstrate that a CMB8LF prototype chassis can walk reliably on simulated lunar
 
 2. **Variable ride height** — transition between high and low configurations on flat and sloped terrain. Measure stability during transition.
 
-3. **Front limb arm mode** — lower to arm configuration, use front limbs to pick up and place a weighted object (simulating arm-module handling). Measure success rate over 20 repetitions.
+3. **Front limb arm mode** — lower to arm configuration, use front limbs to pick up and place a weighted object (simulating handling of cargo and material). Measure success rate over 20 repetitions.
 
 4. **Leg loss simulation** — disable one leg electronically, trigger gait recalculation, and measure time to stable resumed locomotion. Repeat for 2-leg loss scenarios.
 
-5. **Arm-module swap** — robot approaches a simulated Pod tool rack, detaches its current arm module (e.g. sintering laser) via the EPM interface, retrieves and attaches a different module (e.g. W-Re forming tip). Measure time and success rate. (Sensors are permanently integrated into the body and are not part of this test — see `OPEN-DESIGN-INQUIRY-robot-head.md`.)
+5. **Leg swap** — decouple one leg through its EPM coupling and fit a replacement leg, with help from a second robot (as planned for the CMB8LF Prototype). Measure time and success rate. Sensors and lasers are permanently integrated and are not part of this test (see `OPEN-DESIGN-INQUIRY-robot-head.md`).
 
 6. **Dust exposure** — operate robot in environment with active dust suspension for 24 hours. Inspect joint seals, optical sensors, and electronics for dust ingress.
 
@@ -41,4 +41,5 @@ Demonstrate that a CMB8LF prototype chassis can walk reliably on simulated lunar
 - Stable locomotion on simulant terrain in all tested configurations
 - Front limb arm mode achieves object pick-and-place with ≥ 90% success rate
 - Gait recalculation after single-leg loss completes in < 60 seconds
+- Leg swap completes successfully in ≥ 90% of attempts [target, to be confirmed]
 - Robot functional after 24-hour dust exposure
