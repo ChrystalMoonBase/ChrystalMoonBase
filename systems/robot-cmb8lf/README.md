@@ -7,11 +7,11 @@
 
 ---
 
-## Design philosophy: sixteen identical, fully capable
+## Design philosophy: identical sinters, fully capable
 
-There are no specialists. There is no dependency between robots. Every CMB8LF is identical to every other CMB8LF, and every CMB8LF can do everything.
+There are no specialists. There is no dependency between robots. Every CMB8LF is identical to every other CMB8LF, and every CMB8LF can do everything. (Since 13 Dec 2026 the fleet also includes an Excavator and Ferries with their own bodies; all robots share identical electronics, but only the CMB8LF carries laser receivers. See [`../robot-fleet/README.md`](../robot-fleet/README.md).)
 
-This is not a choice driven by elegance. It is driven by reliability. On the Moon there is no repair crew. With sixteen identical chassis, loss of one robot means loss of one-sixteenth of capacity — nothing more. The other fifteen continue unchanged.
+This is not a choice driven by elegance. It is driven by reliability. On the Moon there is no repair crew. With many identical sinter chassis, loss of one robot means loss of one robot's share of capacity — nothing more. The others continue unchanged.
 
 ---
 

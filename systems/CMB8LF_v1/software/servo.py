@@ -1,5 +1,5 @@
 # CMB-R1 Scale Model — servo.py  (PREMIUM BUILD)
-# Servo abstractie — ondersteunt DS3240, MG996R, SG90
+# Servo abstraction — supports DS3240, MG996R, SG90
 # MicroPython · CC0
 
 from config import SERVO_MIN_US, SERVO_MAX_US, SERVO_MID_US, SG90_MIN_US, SG90_MAX_US
@@ -7,16 +7,16 @@ from config import SERVO_MIN_US, SERVO_MAX_US, SERVO_MID_US, SG90_MIN_US, SG90_M
 # Servo-type presets
 SERVO_TYPES = {
     'DS3240': {'min_us': 500,  'max_us': 2500, 'mid_us': 1500},  # 35 kg/cm heupservo
-    'MG996R': {'min_us': 500,  'max_us': 2500, 'mid_us': 1500},  # 10 kg/cm knie/pitch
-    'SG90':   {'min_us': 500,  'max_us': 2400, 'mid_us': 1500},  # 1.2 kg/cm enkel
+    'MG996R': {'min_us': 500,  'max_us': 2500, 'mid_us': 1500},  # 10 kg/cm knee/pitch
+    'SG90':   {'min_us': 500,  'max_us': 2400, 'mid_us': 1500},  # 1.2 kg/cm ankle
 }
 
 class Servo:
     """
-    Servo abstractie voor DS3240, MG996R of SG90.
-    angle=0   → neutraal (middenpuls)
-    angle=90  → maximaal positief
-    angle=-90 → maximaal negatief
+    Servo abstraction for DS3240, MG996R or SG90.
+    angle=0   → neutral (mid pulse)
+    angle=90  → maximum positive
+    angle=-90 → maximum negative
     """
     def __init__(self, driver, channel: int,
                  servo_type: str = 'MG996R',
@@ -59,7 +59,7 @@ class Servo:
         self.move(0)
 
     def relax(self):
-        """Stroom naar servo onderbreken (houdt positie door wrijving)."""
+        """Cut current to servo (holds position through friction)."""
         self.drv.set_channel(self.ch, 0, 0)
 
     @property

@@ -54,7 +54,7 @@ Emergency shelters (near maglev terminal)
  ↓ (when rescue arrives)
 Maglev to decontamination
  ↓
-Decontamination sluis
+Decontamination airlock
  ↓
 Launch platform
  ↓

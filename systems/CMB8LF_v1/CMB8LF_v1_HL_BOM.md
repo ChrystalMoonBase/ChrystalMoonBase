@@ -14,25 +14,25 @@ laser-palm is unchanged and stays in the front leg.
 
 ### REMOVED (vs standard head)
 
-| Onderdeel | Aantal | Prijs/st | Totaal | Reden |
+| Component | Qty | Unit price | Total | Reason |
 |---|---|---|---|---|
-| WS2812B "RGB ogen" | 2 | €1 | −€2 | Cosmetic eyes — human affectation, no function |
-| Pan-as servo (kop) | 1 | €12 | −€12 | No head to pan |
-| Tilt-as servo (kop) | 1 | €12 | −€12 | No head to tilt |
+| WS2812B "RGB eyes" | 2 | €1 | −€2 | Cosmetic eyes — human affectation, no function |
+| Pan-axis servo (head) | 1 | €12 | −€12 | No head to pan |
+| Tilt-axis servo (head) | 1 | €12 | −€12 | No head to tilt |
 | Pan/tilt lager + as | 1 | €8 | −€8 | Mechanism deleted |
-| **Verwijderd subtotaal** | | | **−€34** | |
+| **Removed subtotal** | | | **−€34** | |
 
 ### ADDED (body-integrated sensing)
 
-| Onderdeel | Aantal | Prijs/st | Totaal | Bus | Positie |
+| Component | Qty | Unit price | Total | Bus | Position |
 |---|---|---|---|---|---|
 | Surround override camera (wide-angle, OV5647 module) | 4 | €12 | €48 | CSI/USB → Jetson | Body 0°/90°/180°/270° |
 | CSI multiplexer (Arducam 4-ch) | 1 | €45 | €45 | → Jetson | Combine cameras |
 | Sacrificial optical window (sapphire ⌀30mm) | 4 | €9 | €36 | — | Work + spare set (replaceable) |
-| Window clip frame (geprint PEEK-CF) | 2 | — | — | — | CAD `sensor_mounts` |
-| Work-sensor pod (geprint PEEK-CF) | 1 | — | — | — | CAD `sensor_mounts` |
-| LiDAR top riser + cap (geprint) | 1 | — | — | — | CAD `body_chassis` HL |
-| **Toegevoegd subtotaal** | | | **€129** | | |
+| Window clip frame (printed PEEK-CF) | 2 | — | — | — | CAD `sensor_mounts` |
+| Work-sensor pod (printed PEEK-CF) | 1 | — | — | — | CAD `sensor_mounts` |
+| LiDAR top riser + cap (printed) | 1 | — | — | — | CAD `body_chassis` HL |
+| **Added subtotal** | | | **€129** | | |
 
 ### RELOCATED (same parts, new place — no cost change)
 
@@ -50,7 +50,7 @@ head. They are **not re-ordered** — they move:
 
 ## Net cost effect
 
-The corrected calculation (which also removes the two head moteus controllers, two head motors and the 9th coupling that this file originally forgot) is in `CMB8LF_v1_BUDGET.md`: **≈ €6.700 robot, ≈ €8.000 including a 20 % margin, at price level 6 Dec 2026, subject to price fluctuations.**
+The corrected calculation (which also removes the two head moteus controllers, two head motors and the 9th coupling that this file originally forgot) is in `CMB8LF_v1_BUDGET.md`: **≈ €6,700 robot, ≈ €8,000 including a 20 % margin, at price level 6 Dec 2026, subject to price fluctuations.**
 
 ---
 
@@ -58,5 +58,5 @@ The corrected calculation (which also removes the two head moteus controllers, t
 
 Order the **entire standard BOM** (`CMB8LF_v1_BOM_v6.md`) **except** the pan/tilt
 servos and the WS2812B eyes, then add the four "ADDED" line items above. All sensor parts that
-the standard BOM lists as "Hoofd" (head) position are kept — they simply mount in the body per
+the standard BOM lists as "Head" position are kept — they simply mount in the body per
 `docs/HEADLESS_DESIGN.md`.

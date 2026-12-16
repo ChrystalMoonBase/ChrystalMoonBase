@@ -36,7 +36,7 @@ It was selected as the kinematic reference because:
 | 2 front legs = legs | 2 front legs = arm-legs (EPM tool mount) | Tool carrying without dedicated manipulator arms |
 | Battery pack in body | Solid-state LiPON cells per leg segment | Local power — leg operates independently if body power fails |
 | WiFi / Bluetooth control | Autonomous AI with TMR, no uplink required | Light-speed delay from Earth makes teleoperation impossible |
-| ~1 kg total | ~300 kg total | Scale for 35-metre mast and 16-robot fleet |
+| ~1 kg total | ~300 kg total | Scale for 35-metre mast and a fleet of up to 16 robots |
 
 ---
 

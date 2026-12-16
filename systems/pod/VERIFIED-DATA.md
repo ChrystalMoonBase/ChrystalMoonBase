@@ -117,7 +117,7 @@ Baseline Al-Li 2099 (2.63–2.81 g/cm³). A carbon-fibre sandwich would be light
 | Launcher envelope | fairing 5.2 × 13.2 m outside; usable envelope about 4.6 × 11 m (2020 guide) | 8 m wide, up to 22 m high |
 | Surface mass available | with own lander: at least ~1.6 t including lander hardware [our lower bound]; with a third-party lander: that lander's payload (Nova-C ~130 kg is too small; Blue Moon MK1 ~3 t) | up to 100+ t claimed, needs orbital refuelling; the design uses a small fraction |
 | Indicative pod mass | **about 900–1,400 kg** [calculated; see `pod-pathfinder.md`] | **about 7,700–9,800 kg, 10,000–12,700 kg with 30 % margin** [calculated; see `pod-full-starship.md`] |
-| Purpose | prove sintering, annealing, vertical solar and laser link with 2 robots | the full system: 16 robots, 35 m mast |
+| Purpose | prove sintering, annealing, vertical solar and laser link with 2 robots | the full system: up to 16 robots, 35 m mast |
 
 ## 8. Corrections made in this second pass
 

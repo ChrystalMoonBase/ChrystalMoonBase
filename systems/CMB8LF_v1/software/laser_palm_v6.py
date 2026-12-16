@@ -9,11 +9,11 @@
 import time
 from machine import Pin, PWM, I2C
 
-PALM_ID      = 1      # 1 = linker grijper · 2 = rechter
-L1_PIN       = 16     # GPIO voor L1 808nm enable
-L2_PIN       = 17     # GPIO voor L2 976nm PWM
+PALM_ID      = 1      # 1 = left gripper · 2 = right
+L1_PIN       = 16     # GPIO for L1 808nm enable
+L2_PIN       = 17     # GPIO for L2 976nm PWM
 EN_PIN       = 18     # Hardware interlock (HIGH = enabled)
-INTERLOCK_IN = 19     # Van grijper encoder (HIGH = gesloten)
+INTERLOCK_IN = 19     # From gripper encoder (HIGH = closed)
 PWM_FREQ     = 1000   # Hz
 
 l1_pin       = Pin(L1_PIN, Pin.OUT, value=0)
@@ -42,13 +42,13 @@ def emergency_stop():
     l1_pin.value(0)
     l2_set(0.0)
     en_pin.value(0)
-    print(f"[PALM-{PALM_ID}] NOODSTOP")
+    print(f"[PALM-{PALM_ID}] EMERGENCY STOP")
 
-# UART luisteren naar Pi5 commando's
+# UART listening for Pi5 commands
 from machine import UART
 uart = UART(0, baudrate=115200, tx=Pin(0), rx=Pin(1))
 
-print(f"[PALM-{PALM_ID}] Laser palm RP2350 gereed")
+print(f"[PALM-{PALM_ID}] Laser palm RP2350 ready")
 print(f"[PALM-{PALM_ID}] PROTOCOL: Peary Highland Anorthosite")
 
 buf = ""
@@ -74,7 +74,7 @@ while True:
                         l1_pin.value(0)
                 elif laser_num == "2":
                     duty = float(parts.get("duty", "0"))
-                    if interlock_ok() or duty < 0.3:  # voet modus laag OK
+                    if interlock_ok() or duty < 0.3:  # foot mode low duty OK
                         l2_set(duty)
                         uart.write(f"ACK:palm={PALM_ID},l2={duty:.2f}\n")
             elif line == f"CHECK:interlock={PALM_ID}":

@@ -39,25 +39,25 @@ class CMBCANBus:
             print(f"[CAN] Connected · {self.CHANNEL} · 1 Mbit/s")
             return True
         except Exception as e:
-            print(f"[CAN] FOUT: {e}")
-            print("[CAN] Probeer: sudo ip link set can0 up type can bitrate 1000000")
+            print(f"[CAN] ERROR: {e}")
+            print("[CAN] Try: sudo ip link set can0 up type can bitrate 1000000")
             return False
 
     def disconnect(self):
         self._running = False
         if self.bus:
             self.bus.shutdown()
-        print("[CAN] Verbinding gesloten")
+        print("[CAN] Connection closed")
 
-    # ── VERZENDEN ────────────────────────────────────────────
+    # ── SENDING ────────────────────────────────────────────
 
     def send_position(self, node: int, pos_deg: float,
                       vel_dps: float = 0.0, tor_nm: float = 0.0,
                       kp: float = 5.0, kd: float = 0.1) -> bool:
-        """Stuur positieopdracht naar moteus node."""
+        """Send position command to moteus node."""
         if not self.bus:
             return False
-        # moteus protocol: positie in rotaties
+        # moteus protocol: position in rotations
         pos_rot = pos_deg / 360.0
         vel_rot = vel_dps / 360.0
         data = struct.pack('<ffff', pos_rot, vel_rot, tor_nm, kp)
@@ -67,11 +67,11 @@ class CMBCANBus:
             self.bus.send(msg)
             return True
         except can.CanError as e:
-            print(f"[CAN] Verzend fout node {node}: {e}")
+            print(f"[CAN] Send error node {node}: {e}")
             return False
 
     def send_stop(self, node: int) -> bool:
-        """Stop één moteus node."""
+        """Stop one moteus node."""
         if not self.bus:
             return False
         msg = can.Message(arbitration_id=0x8000 | node,
@@ -83,21 +83,21 @@ class CMBCANBus:
             return False
 
     def estop_all(self):
-        """Noodstop alle nodes op de bus."""
+        """Emergency stop all nodes on the bus."""
         for node in range(1, 94):
             self.send_stop(node)
-        print("[CAN] NOODSTOP — alle nodes gestopt")
+        print("[CAN] EMERGENCY STOP — all nodes stopped")
 
     def lock_joint(self, node: int) -> bool:
         """
-        Geef bistabiele magneet vrijgavepuls.
-        Eigenlijke hardware puls via Pico W #2 GPIO.
-        Dit stuurt het commando naar Pico #2 via shared state.
+        Give the bistable magnet a release pulse.
+        The actual hardware pulse goes via Pico W #2 GPIO.
+        This sends the command to Pico #2 via shared state.
         """
         print(f"[CAN] Lock joint node {node}")
-        return True  # Pico W #2 beheert de magneet hardware
+        return True  # Pico W #2 manages the magnet hardware
 
-    # ── ONTVANGEN ────────────────────────────────────────────
+    # ── RECEIVING ────────────────────────────────────────────
 
     def register_callback(self, node: int, fn: Callable):
         if node not in self._callbacks:
@@ -105,7 +105,7 @@ class CMBCANBus:
         self._callbacks[node].append(fn)
 
     def get_status(self, node: int) -> dict:
-        """Haal laatste bekende status op van node."""
+        """Get last known status of node."""
         return self._status.get(node, {
             "pos_deg": 0.0, "vel_dps": 0.0,
             "tor_nm": 0.0,  "temp_c": 0.0,
@@ -135,8 +135,8 @@ class CMBCANBus:
                 pass
 
     def scan_nodes(self, timeout: float = 2.0) -> list:
-        """Scan welke moteus nodes online zijn."""
-        print(f"[CAN] Scannen ({timeout}s)...")
+        """Scan which moteus nodes are online."""
+        print(f"[CAN] Scanning ({timeout}s)...")
         found = []
         deadline = time.time() + timeout
         while time.time() < deadline:
@@ -144,5 +144,5 @@ class CMBCANBus:
                 if node not in found:
                     found.append(node)
                     print(f"[CAN] Node {node} online")
-        print(f"[CAN] {len(found)} nodes gevonden")
+        print(f"[CAN] {len(found)} nodes found")
         return sorted(found)

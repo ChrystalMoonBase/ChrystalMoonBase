@@ -160,7 +160,7 @@
 <rect x="881" y="400" width="8" height="32" rx="2" fill="#060c14" stroke="#111820" stroke-width="0.8"/>
 <rect x="881" y="400" width="8" height="32" rx="2" fill="#cc0000" opacity="0.08"/>
 <line x1="931" y1="425" x2="1021" y2="425" stroke="#cc0000" stroke-width="1" opacity="0.6"/>
-<text x="1026" y="420" class="zone" style="fill:#ff2200">ZONE 1 — OGEN</text>
+<text x="1026" y="420" class="zone" style="fill:#ff2200">ZONE 1 — EYES</text>
 <text x="1026" y="434" class="note">2× WS2812B · index 0-1</text>
 <text x="1026" y="446" class="note">Deepest red · ROG breathing</text>
 <line x1="916" y1="585" x2="1021" y2="585" stroke="#cc0000" stroke-width="1" opacity="0.6"/>
@@ -170,34 +170,34 @@
 <line x1="970.6656309488172" y1="711.6220525143771" x2="1271" y2="711.6220525143771" stroke="#cc0000" stroke-width="1" opacity="0.6"/>
 <text x="1276" y="705.6220525143771" class="zone" style="fill:#ff4400">ZONE 5 — HEUPGEWRICHTEN</text>
 <text x="1276" y="719.6220525143771" class="note">8× WS2812B · index 46-53</text>
-<text x="1276" y="731.6220525143771" class="note">1 LED per hip · sijpelt door armor</text>
+<text x="1276" y="731.6220525143771" class="note">1 LED per hip · seeps through armor</text>
 <line x1="1166.6969085440273" y1="637.4832405348347" x2="1271" y2="637.4832405348347" stroke="#cc0000" stroke-width="1" opacity="0.6"/>
-<text x="1276" y="631.4832405348347" class="zone" style="fill:#ff4400">ZONE 2 — BEEN ARMOR VENTS</text>
+<text x="1276" y="631.4832405348347" class="zone" style="fill:#ff4400">ZONE 2 — LEG ARMOR VENTS</text>
 <text x="1276" y="645.4832405348347" class="note">8×3=24× WS2812B · index 2-25</text>
-<text x="1276" y="657.4832405348347" class="note">PEBA diffuser · gloeit door slots</text>
+<text x="1276" y="657.4832405348347" class="note">PEBA diffuser · glows through slots</text>
 <line x1="696" y1="860" x2="501" y2="900" stroke="#cc0000" stroke-width="1" opacity="0.6"/>
-<text x="281" y="888" class="zone" style="fill:#ff4400">ZONE 3 — BODY ONDERKANT</text>
+<text x="281" y="888" class="zone" style="fill:#ff4400">ZONE 3 — BODY UNDERSIDE</text>
 <text x="281" y="902" class="note">12× WS2812B · index 26-37</text>
-<text x="281" y="916" class="note">Ring · schijnt naar de vloer</text>
+<text x="281" y="916" class="note">Ring · shines toward the floor</text>
 
 <rect x="290" y="1140" width="1100" height="280" rx="8" fill="#080e18" stroke="#330000" stroke-width="1.5"/>
 <rect x="290" y="1140" width="1100" height="6" rx="4" fill="#660000"/>
 <text x="841" y="1170" text-anchor="middle" class="lbl" style="fill:#ff2200;font-size:13px">❤ ROG STRIX BREATHING EFFECT</text>
 <line x1="310" y1="1180" x2="1370" y2="1180" stroke="#220000" stroke-width="0.8"/>
 
-<text x="360" y="1202" class="lbl" style="fill:#cc6655">KLEUR</text>
-<text x="360" y="1218" class="sm">RGB(180, 0, 0) — diep rood</text>
-<text x="360" y="1232" class="sm">Nooit wit · nooit blauw · nooit oranje</text>
+<text x="360" y="1202" class="lbl" style="fill:#cc6655">COLOUR</text>
+<text x="360" y="1218" class="sm">RGB(180, 0, 0) — deep red</text>
+<text x="360" y="1232" class="sm">Never white · never blue · never orange</text>
 
-<text x="560" y="1202" class="lbl" style="fill:#cc6655">HELDERHEID</text>
-<text x="560" y="1218" class="sm">Basis:  3%  (nooit volledig uit)</text>
-<text x="560" y="1232" class="sm">Piek:  18%  (niet feller)</text>
-<text x="560" y="1246" class="sm">Periode: 5 seconden per ademhaling</text>
+<text x="560" y="1202" class="lbl" style="fill:#cc6655">BRIGHTNESS</text>
+<text x="560" y="1218" class="sm">Basis:  3%  (never fully off)</text>
+<text x="560" y="1232" class="sm">Peak:  18%  (not brighter)</text>
+<text x="560" y="1246" class="sm">Period: 5 seconds per breath</text>
 
 <text x="800" y="1202" class="lbl" style="fill:#cc6655">DIFFUSER</text>
-<text x="800" y="1218" class="sm">PEBA Shore 85 naturel/translucent</text>
-<text x="800" y="1232" class="sm">Achter bestaande armor ventslots</text>
-<text x="800" y="1246" class="sm">Geen harde LED-punten zichtbaar</text>
+<text x="800" y="1218" class="sm">PEBA Shore 85 natural/translucent</text>
+<text x="800" y="1232" class="sm">Behind existing armor vent slots</text>
+<text x="800" y="1246" class="sm">No hard LED points visible</text>
 
 <text x="1050" y="1202" class="lbl" style="fill:#cc6655">CHAIN</text>
 <text x="1050" y="1218" class="sm">54× WS2812B op 1 datakabel</text>
@@ -220,5 +220,5 @@
 <rect x="0" y="2340" width="1682" height="38" fill="#030810"/>
 <rect x="0" y="2340" width="10" height="38" fill="#660000"/>
 <text x="841" y="2356" text-anchor="middle" style="font-size:9px;font-family:Courier New;fill:#331111;letter-spacing:2px">CMB8LF v1 · AMBIENT LIGHTING · ROG STRIX BREATHING EFFECT · CC0 2026 · CHRYSTAL MOON BASE</text>
-<text x="841" y="2370" text-anchor="middle" style="font-size:8px;font-family:Courier New;fill:#220a0a">Alle zones op 1 WS2812B chain · PEBA Shore 85 diffusers · RGB(180,0,0) · nooit volledig uit</text>
+<text x="841" y="2370" text-anchor="middle" style="font-size:8px;font-family:Courier New;fill:#220a0a">All zones on 1 WS2812B chain · PEBA Shore 85 diffusers · RGB(180,0,0) · never fully off</text>
 </svg>

@@ -61,7 +61,7 @@ Placing the arms on segment 1 (lowest) rather than the top offers significant ad
 - **No complex folding at height** — arms deploy near ground level where access is straightforward
 - **Film unrolls upward** as mast extends — the mast deployment mechanism itself pulls the film out
 - **Lower centre of mass** for the arm/film system during deployment
-- **Simpler mechanism** — the katrol (pulley) system guides the film upward via cables through precision pulleys on the top segment
+- **Simpler mechanism** — the pulley system guides the film upward via cables through precision pulleys on the top segment
 
 The top segment (segment 5) is reserved exclusively for the Ka-band antenna and BSM 5 — no arms, no moving parts beyond the sensor and beamer.
 

@@ -149,9 +149,9 @@ existing honest "speculative / poor-yield" caveats.**
 
 ---
 
-## 5. How To Use This File (for the 5-eenheid)
+## 5. How To Use This File (for the five-unit set)
 
-When any AI is asked to "check" a module, interne consistentie alone is **not**
+When any AI is asked to "check" a module, internal consistency alone is **not**
 verification. Check every material claim against Section 2–4 of this file. If a
 claim has no source here and none can be found, mark it **[unverified]** rather
 than affirming it. Plausible ≠ correct.

@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal (the working sequence for the first base)
 **Licence:** CC0
-**Guiding principle:** *Slow but sure — op naar de volwassenheid.*
+**Guiding principle:** *Slow but sure — on the way to maturity.*
 
 ---
 

@@ -2,6 +2,14 @@
 
 **Chrystal Moon Base — speculative / far-future chapter**
 
+> **Revision note (15 Dec 2026):** the cable is now specified as **DC power + communication + earth**
+> (not communication only), designed once for the end state. The new starting points are
+> `HORIZON_cable_design_basis.md` (cable), `../systems/robot-auger/README.md` (Auger) and
+> `HORIZON_north_pole_resources.md` (place and feedstock). Where this chapter disagrees with
+> them — §1.2 (communication only), §5.4 (cable thickness), Fig. 3 panel C, §7.2–7.3
+> (two zones, 3–5 cm diameter) — those documents win. The passages below are kept for
+> history and are flagged where outdated.
+>
 > **Status: HORIZON (speculative).** This chapter is deliberately separated from the
 > hard CMB pillars (CMB8LF robots, MAST-POD, MRE chain, sequential gated-growth model).
 > It describes a *far-future* extension. The physics and the sources are stated as
@@ -26,7 +34,7 @@
 *Fig. 2 — CMB Auger melt-boring tunnel-mole, two-zone cross-section.*
 
 ![Electrical / build-up schematic](figures/electrical_schematic.svg)
-*Fig. 3 — Cable build-up (ISRU), voltage-vs-thickness, Pod-to-Pod communication line.*
+*Fig. 3 — Cable build-up (ISRU), voltage-vs-thickness, Pod-to-Pod communication line. Panel C (communication-only line) is outdated; see `HORIZON_cable_design_basis.md`.*
 
 ![Regolith-to-cable factory chain](figures/factory_chain.svg)
 *Fig. 4 — Factory chain: existing MRE + four new modules (F1-F4) + field deployment.*
@@ -102,6 +110,7 @@ the network).
   others keep running. No single Pod is indispensable.
 
 ### 1.2 Why link only communication, not energy
+> **Superseded (15 Dec 2026):** the cable now also carries high-power DC (design goal 20 MW, ±75 to ±150 kV; see `HORIZON_cable_design_basis.md`). The argument below applies to *laser* transmission and to uncontrolled cable loss, not to an engineered HVDC cable. How 20 MW is generated remains an open question.
 
 - Transporting energy over tens of km = lossy (cable: I²R loss) or physically impossible
   (laser, §4). Communication is a **signal**, not amperes → the cable can be very thin,
@@ -255,6 +264,7 @@ network. Never one 100 km jump.
 > but a real design tension. (arxiv 2408.05823.)
 
 ### 5.4 How thick must a 500 kW cable be? (voltage decides everything)
+> **Outdated (15 Dec 2026):** the silver figures below and the "a few mm to ~1 cm" conclusion are superseded. The current design is an aluminium, glass-insulated bipolar DC cable of about 80–160 mm outer diameter for 20 MW; see `HORIZON_cable_design_basis.md`.
 Power P = U · I. It is the **current (I)** that melts, not the power. Hence high voltage
 → low current → thin wire.
 
@@ -324,6 +334,8 @@ radiation.
 | **Spoil removal** (clogs a long thin tunnel) | digging produces soil with nowhere to go | **melting** instead of digging → melt pushed aside, solidifies into the wall. No removal. |
 | **Force/precision** | brute force unavailable | go **slow** → little force per step. "Slow is a feature." |
 
+> **Revision (15 Dec 2026):** §7.2 and §7.3 describe an earlier concept (a thin worm, ~3–5 cm, with a rough grip zone). The current design basis is in `../systems/robot-auger/README.md`: the worm is sized around the cable (conduit about 120–200 mm), melts straight through rock, and stays at the route end as a network node. The 3–5 cm guess no longer holds.
+
 ### 7.2 Two zones (an important design correction)
 The CMB Auger treats the wall in **two physically separate zones**:
 - **FRONT (work zone):** melt head + grip. May be **rough** — here you actually want
@@ -341,7 +353,7 @@ spike debris is **re-melted** into the wall by the melt head.
   long do not fight; they point the same way.
 - **Lower bound on diameter** = not the melt physics, but the **internal packing**:
   cable + feed-through + melt head + heat shield + grip + control must fit side by side.
-  Rough estimate **~3–5 cm** (an informed guess, not a calculated fact).
+  Earlier rough estimate **~3–5 cm** (an informed guess); **superseded** — see the revision note above.
 
 ### 7.4 Locomotion — options and trade-off
 | Method | Advantage | Drawback | Fits CMB? |

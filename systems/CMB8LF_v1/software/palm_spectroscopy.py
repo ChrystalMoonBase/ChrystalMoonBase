@@ -1,37 +1,37 @@
 # ============================================================
 # CMB8LF v1 — palm_spectroscopy.py
-# Tactiele Spectroscopie in de Laser Palm
-# Layer 2: SWIR MEMS-FPI (Hamamatsu C15713 of trinamiX)
+# Tactile Spectroscopy in the Laser Palm
+# Layer 2: SWIR MEMS-FPI (Hamamatsu C15713 or trinamiX)
 # Layer 3: Micro-LIBS (Hamamatsu C12880MA)
 #
 # Platform: Palm RP2350 (MicroPython)
-# CAN output: alleen gecomprimeerde mineraalarray
-# NOOIT ruwe spectraaldata over CAN bus
+# CAN output: only compressed mineral array
+# NEVER raw spectral data over CAN bus
 #
 # CC0 · Chrystal Moon Base · 2026
 # ============================================================
-# LIBS TECHNISCHE NOOT:
-#   Micro-LIBS vereist hoge piekvermogens (>100 kW, ns pulsen)
-#   De bestaande 808nm 2W CW diode laser is niet direct geschikt
-#   Aanpassing: korte pulsdrivers (IXYS IXDD614 of gelijkwaardig)
-#   kunnen microseconde pulsen genereren van ~50-500 mA burst
-#   Alternatief: dedicated LIBS laser module (apart component)
-#   In vacuüm is plasmadrempel lager → meer kans op succes
-#   Status: experimenteel — validatie vereist in fase 2
+# LIBS TECHNICAL NOTE:
+#   Micro-LIBS requires high peak powers (>100 kW, ns pulses)
+#   The existing 808nm 2W CW diode laser is not directly suitable
+#   Adaptation: short pulse drivers (IXYS IXDD614 or equivalent)
+#   can generate microsecond pulses of ~50-500 mA burst
+#   Alternative: dedicated LIBS laser module (separate component)
+#   In vacuum the plasma threshold is lower → higher chance of success
+#   Status: experimental — validation required in phase 2
 # ============================================================
 
 import time
 from machine import Pin, SPI, I2C, ADC
 
 # ── HARDWARE PINS (Palm RP2350) ───────────────────────────────
-SPI_SCK   = 10   # SPI klok
-SPI_MOSI  = 11   # SPI data naar sensor
-SPI_MISO  = 12   # SPI data van sensor
+SPI_SCK   = 10   # SPI clock
+SPI_MOSI  = 11   # SPI data to sensor
+SPI_MISO  = 12   # SPI data from sensor
 SPI_CS_SWIR  = 13  # Chip select SWIR (C15713)
 SPI_CS_LIBS  = 14  # Chip select LIBS (C12880MA)
 I2C_SDA   = 4    # I2C data
-I2C_SCL   = 5    # I2C klok
-LIBS_TRIGGER = 6 # GPIO trigger voor LIBS meting
+I2C_SCL   = 5    # I2C clock
+LIBS_TRIGGER = 6 # GPIO trigger for LIBS measurement
 LIBS_PULSE   = 7 # Puls driver trigger (laser Q-switch)
 
 spi = SPI(1, baudrate=5_000_000,
@@ -45,21 +45,21 @@ libs_pulse   = Pin(LIBS_PULSE,   Pin.OUT, value=0)
 swir_cs      = Pin(SPI_CS_SWIR,  Pin.OUT, value=1)
 libs_cs      = Pin(SPI_CS_LIBS,  Pin.OUT, value=1)
 
-# Referentie emissiegolflengten voor LIBS (nm)
+# Reference emission wavelengths for LIBS (nm)
 LIBS_EMISSION_LINES = {
-    "Si":  [212.4, 251.6, 288.2],  # Silicium
+    "Si":  [212.4, 251.6, 288.2],  # Silicon
     "Al":  [308.2, 309.3, 394.4],  # Aluminium
     "Ca":  [393.4, 396.8, 422.7],  # Calcium
-    "Fe":  [374.5, 438.4, 526.9],  # IJzer
+    "Fe":  [374.5, 438.4, 526.9],  # Iron
     "Mg":  [279.6, 280.3, 285.2],  # Magnesium
     "Ti":  [334.2, 336.1, 337.3],  # Titanium
 }
 
-# SWIR absorptiebanden voor materiaalidentificatie (nm)
+# SWIR absorption bands for material identification (nm)
 SWIR_ABSORPTION_BANDS = {
-    "H2O_ice":     [1490, 1520, 1820],   # Water-ijs absorptie
-    "OH_hydroxyl": [1380, 1410],          # OH-groepen in mineralen
-    "feldspar":    [1550, 1750],          # Feldspaat textuur
+    "H2O_ice":     [1490, 1520, 1820],   # Water-ice absorption
+    "OH_hydroxyl": [1380, 1410],          # OH groups in minerals
+    "feldspar":    [1550, 1750],          # Feldspar texture
     "pyroxene":    [1650, 1900],          # Pyroxeen
 }
 
@@ -67,53 +67,53 @@ SWIR_ABSORPTION_BANDS = {
 class SWIRSpectrometer:
     """
     Hamamatsu C15713 MEMS Fabry-Perot Interferometer
-    Bereik: 1150-2150nm (instelbaar via FPI spanning)
-    Interface: SPI + I2C controle
+    Range: 1150-2150nm (adjustable via FPI voltage)
+    Interface: SPI + I2C control
 
-    Gebruik: pre-sinter check
-    - Detecteert H2O ijs aanwezigheid
-    - Identificeert feldspar textuur
-    - Bepaalt vochtgehalte regoliet
-    Massa: ~20 gram
+    Use: pre-sinter check
+    - Detects the presence of H2O ice
+    - Identifies feldspar texture
+    - Determines the moisture content of regolith
+    Mass: ~20 grams
     """
 
-    C15713_ADDR = 0x18  # I2C voor controle registers
+    C15713_ADDR = 0x18  # I2C for control registers
 
     def __init__(self):
         self._calibrated = False
-        self._scan_range = (1500, 1850)  # nm — relevant bereik
+        self._scan_range = (1500, 1850)  # nm — relevant range
 
     def begin_scan(self, start_nm: int = 1500,
                    end_nm: int = 1850) -> bool:
-        """Start spectrale scan over opgegeven golflengtebereik."""
+        """Start a spectral scan over the given wavelength range."""
         try:
-            # Stel FPI spanning in via I2C
+            # Set FPI voltage via I2C
             ctrl_byte = int((start_nm - 1150) / 1000 * 255)
             i2c.writeto_mem(self.C15713_ADDR, 0x01,
                             bytes([ctrl_byte]))
-            time.sleep_ms(50)  # Stabilisatie FPI
+            time.sleep_ms(50)  # FPI stabilisation
             return True
         except OSError:
-            print("[SWIR] Sensor niet bereikbaar")
+            print("[SWIR] Sensor not reachable")
             return False
 
     def read_spectrum(self) -> list:
         """
-        Lees spectrum uit als lijst van intensiteitswaarden.
-        Elke waarde correspondeert met één FPI stap (~5nm/stap).
-        Return: lijst van 70 floats (1500-1850nm @ 5nm stap)
+        Read out spectrum as list of intensity values.
+        Each value corresponds to one FPI step (~5nm/step).
+        Return: list of 70 floats (1500-1850nm @ 5nm step)
         """
         spectrum = []
         try:
             swir_cs.value(0)
             n_steps = 70
             for step in range(n_steps):
-                # Stel golflengte in
+                # Set wavelength
                 lam = self.SWIR_ABSORPTION_BANDS  # only used as ref
                 ctrl = int(step * 255 / n_steps)
                 i2c.writeto_mem(self.C15713_ADDR, 0x01, bytes([ctrl]))
                 time.sleep_ms(5)
-                # Lees ADC waarde
+                # Read ADC value
                 raw = spi.read(2)
                 val = (raw[0] << 8 | raw[1]) / 65535.0
                 spectrum.append(val)
@@ -125,31 +125,31 @@ class SWIRSpectrometer:
 
     def analyse(self) -> dict:
         """
-        Volledige SWIR analyse pipeline.
-        Return: gecomprimeerde materiaalinfo voor CAN bus.
-        Ruwe spectrum blijft lokaal op RP2350.
+        Full SWIR analysis pipeline.
+        Return: compressed material info for CAN bus.
+        Raw spectrum stays local on RP2350.
         """
         if not self.begin_scan():
             return {}
 
         spectrum = self.read_spectrum()
 
-        # Detecteer H2O ijs via absorptiediepte
-        # IJsabsorptie bij ~1490nm en ~1820nm
+        # Detect H2O ice via absorption depth
+        # Ice absorption at ~1490nm en ~1820nm
         low_idx  = 0    # ~1500nm
         ice_idx1 = -2   # ~1820nm
-        baseline = spectrum[35]  # ~1675nm (geen absorptie verwacht)
+        baseline = spectrum[35]  # ~1675nm (no absorption expected)
 
         ice_depth = baseline - spectrum[ice_idx1]
-        ice_detected = ice_depth > 0.08  # drempel na kalibratie
+        ice_detected = ice_depth > 0.08  # threshold after calibration
 
-        # Feldspar check via absorptie ~1550nm
+        # Feldspar check via absorption at ~1550nm
         feldspar_idx = 10  # ~1550nm
         feldspar_depth = baseline - spectrum[feldspar_idx]
         feldspar_detected = feldspar_depth > 0.05
 
         # OH check ~1410nm
-        oh_idx = 2  # ~1510nm (benadering)
+        oh_idx = 2  # ~1510nm (approximation)
         oh_present = baseline - spectrum[oh_idx] > 0.06
 
         result = {
@@ -157,45 +157,45 @@ class SWIRSpectrometer:
             "ice_depth":          round(ice_depth, 3),
             "feldspar_detected":  feldspar_detected,
             "oh_present":         oh_present,
-            "safe_to_sinter":     not ice_detected,  # ijs vereist ander protocol
+            "safe_to_sinter":     not ice_detected,  # ice requires a different protocol
             "sensor":             "SWIR-C15713",
         }
-        print(f"[SWIR] Ijs: {'JA ⚠' if ice_detected else 'nee'} | "
-              f"Feldspaat: {'ja' if feldspar_detected else 'nee'} | "
-              f"Veilig sinteren: {'ja' if result['safe_to_sinter'] else 'NEE'}")
+        print(f"[SWIR] Ice: {'YES ⚠' if ice_detected else 'no'} | "
+              f"Feldspar: {'yes' if feldspar_detected else 'no'} | "
+              f"Safe to sinter: {'yes' if result['safe_to_sinter'] else 'NO'}")
         return result
 
 
 # ── MICRO-LIBS SPECTROMETER ───────────────────────────────────
 class MicroLIBS:
     """
-    Hamamatsu C12880MA micro-spectrometer voor LIBS
-    Bereik: 340-850nm · Massa: 5 gram · Interface: SPI
+    Hamamatsu C12880MA micro-spectrometer for LIBS
+    Range: 340-850nm · Mass: 5 grams · Interface: SPI
 
-    LIBS principe:
-    1. Korte laserpuls (µs) op monster → plasma
-    2. C12880MA leest atomaire emissielijnen
-    3. RP2350 berekent oxidesamenstelling
-    4. Stuurt alleen resultaat via CAN (niet ruwe spectrum)
+    LIBS principle:
+    1. Short laser pulse (µs) on sample → plasma
+    2. C12880MA reads atomic emission lines
+    3. RP2350 calculates the oxide composition
+    4. Sends only the result via CAN (not the raw spectrum)
 
-    TECHNISCHE NOOT:
-    De bestaande 808nm CW diodeLaser vereist een pulsdriver
-    voor LIBS. Korte stroompieken (10-500µs, hoge stroomdichtheid)
-    genereren voldoende energie voor plasma bij 1mm afstand.
-    In vacuüm is de plasmadrempel lager → hogere kans op succes.
-    Validatie vereist in experimentele fase.
+    TECHNICAL NOTE:
+    The existing 808nm CW diode laser requires a pulse driver
+    for LIBS. Short current spikes (10-500µs, high current density)
+    generate enough energy for plasma at 1mm distance.
+    In vacuum the plasma threshold is lower → higher chance of success.
+    Validation required in the experimental phase.
 
-    Massa: 5 gram
+    Mass: 5 grams
     """
 
-    # C12880MA pixel-golflengte tabel (vereenvoudigd)
-    # 288 pixels van 340nm tot 850nm
+    # C12880MA pixel-wavelength table (simplified)
+    # 288 pixels from 340nm to 850nm
     N_PIXELS = 288
     WL_START  = 340.0  # nm
     WL_END    = 850.0  # nm
     WL_STEP   = (WL_END - WL_START) / N_PIXELS  # ~1.77 nm/pixel
 
-    # Referentie emissiepieken per element (nm) + pixel index
+    # Reference emission peaks per element (nm) + pixel index
     EMISSION_PIXELS = {
         "Si":  [int((288.2 - WL_START) / WL_STEP),
                 int((251.6 - WL_START) / WL_STEP)],
@@ -209,7 +209,7 @@ class MicroLIBS:
         "Ti":  [int((337.3 - WL_START) / WL_STEP)],
     }
 
-    # Oxide-element conversie (stoichiometrisch)
+    # Oxide-element conversion (stoichiometric)
     OXIDE_FACTORS = {
         "SiO2":  ("Si",  2.139),
         "Al2O3": ("Al",  1.890),
@@ -221,30 +221,30 @@ class MicroLIBS:
 
     def __init__(self, palm_id: int = 1):
         self.palm_id    = palm_id
-        self._n_shots   = 3     # aantal LIBS pulsen voor gemiddelde
-        self._delay_ms  = 2     # ms tussen pulsen (koeling)
+        self._n_shots   = 3     # number of LIBS pulses for average
+        self._delay_ms  = 2     # ms between pulses (cooling)
 
     def _trigger_laser_pulse(self):
         """
-        Activeer korte laserpuls voor LIBS plasma.
-        Pulsdriver stuurt hoog-stroom µs puls naar L1 diode.
-        TECHNISCHE NOOT: dit is experimenteel — zie module docstring.
+        Activate short laser pulse for LIBS plasma.
+        Pulse driver sends a high-current µs pulse to the L1 diode.
+        TECHNICAL NOTE: this is experimental — see module docstring.
         """
         libs_pulse.value(1)
         time.sleep_us(50)    # 50µs puls
         libs_pulse.value(0)
-        time.sleep_us(500)   # Wacht op plasma emissie
+        time.sleep_us(500)   # Wait for plasma emission
 
     def _read_spectrum(self) -> list:
         """
-        Lees C12880MA spectrum uit via SPI.
-        Return: lijst van 288 floats (ADC intensiteiten).
+        Read out C12880MA spectrum via SPI.
+        Return: list of 288 floats (ADC intensities).
         """
-        libs_trigger.value(1)   # Start integratie
+        libs_trigger.value(1)   # Start integration
         time.sleep_us(100)      # Integratietijd 100µs
         libs_trigger.value(0)
 
-        # Klok 288 pixels uit via SPI
+        # Clock out 288 pixels via SPI
         libs_cs.value(0)
         raw = spi.read(self.N_PIXELS * 2)  # 2 bytes per pixel
         libs_cs.value(1)
@@ -257,16 +257,16 @@ class MicroLIBS:
 
     def _extract_element_intensities(self, spectrum: list) -> dict:
         """
-        Extraheer emissie-intensiteit per element uit spectrum.
-        Gebruikt piekselectie op bekende emissiegolflengten.
+        Extract emission intensity per element from spectrum.
+        Uses peak selection at known emission wavelengths.
         """
         intensities = {}
         for element, pixels in self.EMISSION_PIXELS.items():
-            # Neem maximum van bekende emissiepieken
+            # Take maximum of known emission peaks
             vals = []
             for px in pixels:
                 if 0 <= px < len(spectrum):
-                    # Lokaal maximum rondom piekpixel
+                    # Local maximum around peak pixel
                     window = spectrum[max(0, px-2):min(len(spectrum), px+3)]
                     vals.append(max(window) if window else 0.0)
             intensities[element] = max(vals) if vals else 0.0
@@ -274,23 +274,23 @@ class MicroLIBS:
 
     def _calibrate_to_oxides(self, intensities: dict) -> dict:
         """
-        Converteer elementintensiteiten naar oxide gewichtspercentages.
-        Vereenvoudigd model — nauwkeurige kalibratie met
-        referentiestandaarden vereist na eerste build.
+        Convert element intensities to oxide weight percentages.
+        Simplified model — accurate calibration with
+        reference standards required after the first build.
         """
-        # Totale intensiteit als normalisatiefactor
+        # Total intensity as normalisation factor
         total = sum(intensities.values()) or 1.0
 
-        # Elementfracties (genormaliseerd)
+        # Element fractions (normalised)
         fractions = {el: val / total for el, val in intensities.items()}
 
-        # Converteer naar oxides
+        # Convert to oxides
         oxides = {}
         for oxide, (element, factor) in self.OXIDE_FACTORS.items():
             fraction = fractions.get(element, 0.0)
             oxides[oxide] = round(fraction * factor * 100, 1)
 
-        # Normaliseer naar 100%
+        # Normalize to 100%
         total_oxide = sum(oxides.values()) or 1.0
         oxides = {k: round(v / total_oxide * 100, 1)
                   for k, v in oxides.items()}
@@ -298,13 +298,13 @@ class MicroLIBS:
 
     def measure(self) -> dict:
         """
-        Volledige LIBS meting pipeline.
-        Meerdere schoten → gemiddeld spectrum → oxidesamenstelling.
+        Full LIBS measurement pipeline.
+        Multiple shots → average spectrum → oxide composition.
 
-        Return: gecomprimeerde oxide-array voor CAN bus.
-        Ruwe spectra blijven lokaal.
+        Return: compressed oxide array for CAN bus.
+        Raw spectra stay local.
         """
-        print(f"[LIBS] Start meting ({self._n_shots} schoten)...")
+        print(f"[LIBS] Start measurement ({self._n_shots} shots)...")
         all_spectra = []
 
         for shot in range(self._n_shots):
@@ -313,11 +313,11 @@ class MicroLIBS:
             all_spectra.append(spectrum)
             time.sleep_ms(self._delay_ms)
 
-        # Gemiddeld spectrum
+        # Average spectrum
         avg = [sum(s[i] for s in all_spectra) / len(all_spectra)
                for i in range(self.N_PIXELS)]
 
-        # Extractie en berekening
+        # Extraction and calculation
         intensities = self._extract_element_intensities(avg)
         oxides      = self._calibrate_to_oxides(intensities)
 
@@ -342,60 +342,60 @@ class MicroLIBS:
 
     def adapt_sinter_protocol(self, oxides: dict) -> dict:
         """
-        Pas sinterprotocol real-time aan op basis van LIBS resultaat.
-        Hogere Al2O3 = hoger smeltpunt = langere L1 puls nodig.
-        Meer FeO = meer NIR absorptie = kortere L1 puls kan volstaan.
+        Adapt sinter protocol in real time based on LIBS result.
+        Higher Al2O3 = higher melting point = longer L1 pulse needed.
+        More FeO = more NIR absorption = a shorter L1 pulse suffices.
         """
         al2o3 = oxides.get("Al2O3", 24)   # Peary default
         feo   = oxides.get("FeO",   5)
 
-        # Basis puls 300ms (Peary highland default)
+        # Base pulse 300ms (Peary highland default)
         l1_pulse_ms = 300
 
-        # Hogere Al2O3 = hoger smeltpunt
+        # Higher Al2O3 = higher melting point
         if al2o3 > 30:
-            l1_pulse_ms += 80   # Extra tijd nodig
+            l1_pulse_ms += 80   # Extra time needed
         elif al2o3 < 15:
-            l1_pulse_ms -= 50   # Lager smeltpunt
+            l1_pulse_ms -= 50   # Lower melting point
 
-        # Meer FeO = meer NIR absorptie = minder puls nodig
+        # More FeO = more NIR absorption = less pulse needed
         if feo > 10:
             l1_pulse_ms -= 60
         elif feo < 3:
             l1_pulse_ms += 40
 
-        l1_pulse_ms = max(100, min(600, l1_pulse_ms))  # Limieten
+        l1_pulse_ms = max(100, min(600, l1_pulse_ms))  # Limits
 
-        # Anneal ramp aanpassen
-        # Hogere Al2O3 = meer thermische stress = langzamere afkoeling
+        # Adjust anneal ramp
+        # Higher Al2O3 = more thermal stress = slower cooling
         anneal_ramp = 0.012  # default duty/s
         if al2o3 > 30:
-            anneal_ramp = 0.008   # langzamer
+            anneal_ramp = 0.008   # slower
         elif feo > 10:
-            anneal_ramp = 0.015   # sneller mag
+            anneal_ramp = 0.015   # can be faster
 
         protocol = {
             "l1_pulse_ms":   l1_pulse_ms,
             "anneal_ramp":   anneal_ramp,
             "adapted_for":   oxides,
         }
-        print(f"[LIBS] Protocol aangepast: L1={l1_pulse_ms}ms "
+        print(f"[LIBS] Protocol adjusted: L1={l1_pulse_ms}ms "
               f"ramp={anneal_ramp:.3f}")
         return protocol
 
 
-# ── GEÏNTEGREERDE PALM SENSOR SUITE ──────────────────────────
+# ── INTEGRATED PALM SENSOR SUITE ──────────────────────────
 class PalmSensorSuite:
     """
-    Beheert alle sensoren in één palm:
+    Manages all sensors in one palm:
     - SWIR spectrometer (pre-sinter check)
-    - Micro-LIBS (oxide compositie)
-    - MLX90614 (thermisch, al aanwezig)
+    - Micro-LIBS (oxide composition)
+    - MLX90614 (thermal, already present)
 
     Dataflow:
-    1. SWIR → ijs en vocht check → go/no-go sinter
-    2. LIBS → oxidesamenstelling → protocol aanpassing
-    3. Resultaten → CAN bus naar Pi5 (gecomprimeerd)
+    1. SWIR → ice and moisture check → go/no-go sinter
+    2. LIBS → oxide composition → protocol adaptation
+    3. Results → CAN bus to Pi5 (compressed)
     """
 
     def __init__(self, palm_id: int, can_uart):
@@ -406,24 +406,24 @@ class PalmSensorSuite:
 
     def pre_sinter_check(self) -> dict:
         """
-        Voer volledige pre-sinter analyse uit.
-        Return: samengevat go/no-go met protocol parameters.
+        Run full pre-sinter analysis.
+        Return: summarized go/no-go with protocol parameters.
         """
-        print(f"\n[PALM-{self.palm_id}] Pre-sinter spectroscopische check")
+        print(f"\n[PALM-{self.palm_id}] Pre-sinter spectroscopic check")
         print(f"[PALM-{self.palm_id}] SWIR scan...")
         swir_result = self.swir.analyse()
 
         if not swir_result.get("safe_to_sinter", True):
-            print(f"[PALM-{self.palm_id}] ⚠ SWIR: ijs aanwezig — sinter aangepast")
+            print(f"[PALM-{self.palm_id}] ⚠ SWIR: ice present — sinter adjusted")
 
-        print(f"[PALM-{self.palm_id}] LIBS meting...")
+        print(f"[PALM-{self.palm_id}] LIBS measurement...")
         libs_result = self.libs.measure()
 
-        # Pas protocol aan op LIBS data
+        # Adapt protocol to LIBS data
         protocol = self.libs.adapt_sinter_protocol(
             libs_result.get("oxides_pct", {}))
 
-        # Samenvatting voor CAN bus
+        # Summary for CAN bus
         summary = {
             "palm":        self.palm_id,
             "ice":         swir_result.get("ice_detected", False),
@@ -433,8 +433,8 @@ class PalmSensorSuite:
             "anneal_ramp": protocol["anneal_ramp"],
         }
 
-        # Stuur gecomprimeerde data naar Pi5 via UART → CAN
+        # Send compressed data to Pi5 via UART → CAN
         import json
         self.uart.write(f"SPEC:{json.dumps(summary)}\n")
-        print(f"[PALM-{self.palm_id}] Spectro naar Pi5 gestuurd")
+        print(f"[PALM-{self.palm_id}] Spectro sent to Pi5")
         return summary

@@ -15,7 +15,7 @@ No flags. No patents. For all of humanity.
 
 Chrystal Moon Base is an open-source concept for building a permanent human settlement on the lunar north pole (Peary Crater rim, 88.63°N) using:
 
-- **Autonomous octopod robots** (CMB8LF) — 16 robots powered by laser beamed from a ~35-metre solar mast
+- **Autonomous octopod robots** (CMB8LF) — identical sinter robots powered by laser beamed from a ~35-metre solar mast, working together with an Excavator and Ferries (garage capacity 16 robots; the mix is a wish, see [`systems/robot-fleet/README.md`](systems/robot-fleet/README.md))
 - **In-situ laser sintering** — fusing Peary highland regolith (anorthosite) into structural sintered glass-ceramic floors, walls, and dome foundations
 - **600 m² roll-out CIGS solar system** — ~104–143 kW continuous power
 - **Local material processing** — ~20 processing modules extracting glass, aluminium, oxygen, silicon, and (pending confirmed ice) water from the Moon

@@ -9,7 +9,7 @@
 > **Supersedes an earlier "head depot" model.** An older version of this document
 > described the Pod storing **32 interchangeable role-heads** (sintering / thermal-buddy
 > / bulldozer / watcher), 8 per robot, where a robot changed role by swapping its head.
-> That model is **superseded**. In the current design the 16 robots are **identical with
+> That model is **superseded**. In the current design the sinter robots are **identical with
 > everything integrated** (all sensors + sintering laser + annealing laser), and role
 > is set by **software task assignment**, not by swapping heads (see `swarm-logic.md` and
 > `overview.md`). The Pod is therefore **not** a head depot. It is a **spare-parts and
@@ -25,7 +25,7 @@ the lunar surface for the entire operational life of the Pod.
 
 Because every robot already carries its full sensing/sintering/annealing capability
 built in, there are no role-heads to store. What the depot holds instead is what the
-fleet genuinely needs to keep 16 robots working for years with no resupply:
+fleet genuinely needs to keep its robots (up to 16) working for years with no resupply:
 
 **What the depot stores:**
 - **Spare legs** — complete 3-segment leg assemblies, so a robot that loses a leg can be
@@ -44,8 +44,8 @@ engineering decision for a later phase, once real failure rates are known.
 
 ## Why a Spare Depot at All
 
-On the Moon there is no repair crew and no parts shop. With 16 identical robots, the
-fleet can absorb the loss of a robot (it is one-sixteenth of capacity), but it is far
+On the Moon there is no repair crew and no parts shop. With many identical sinter robots, the
+fleet can absorb the loss of a robot (it is one robot's share of capacity), but it is far
 cheaper to **repair** a robot than to lose it. A stocked depot means:
 
 - A lost leg is replaced, not permanently lost — the robot returns to full capability.

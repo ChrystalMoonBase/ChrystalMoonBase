@@ -52,10 +52,10 @@ head. They are **not re-ordered** — they move:
 
 | | Bedrag |
 |---|---|
-| Standard prototype EINDTOTAAL (excl. printer) | ~€7.497 |
+| Standard prototype EINDTOTAAL (excl. printer) | ~€7,497 |
 | − removed (eyes, pan/tilt) | −€34 |
 | + added (surround cams, mux, windows) | +€129 |
-| **Head-less EINDTOTAAL (excl. printer)** | **~€7.592** |
+| **Head-less EINDTOTAAL (excl. printer)** | **~€7,592** |
 
 The head-less variant is **~€95 more** than the standard build — the cost of four surround
 cameras + multiplexer + replaceable windows, minus the deleted pan/tilt and cosmetic eyes. In

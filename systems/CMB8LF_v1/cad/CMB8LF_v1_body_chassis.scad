@@ -1,7 +1,7 @@
 // ============================================================
 // CMB8LF v1 — body_chassis.scad
 // Body Chassis — Spin Geometrie · 9 Koppelingspunten
-// PEEK-CF · Twee helften (te groot voor 1 print)
+// PEEK-CF · Two halves (too large for 1 print)
 // CC0 · Chrystal Moon Base · 2026
 // ============================================================
 
@@ -10,23 +10,23 @@ include <CMB8LF_v1_vacuum_config.scad>
 // RENDER_PART = "top_half" / "bottom_half" / "full_preview"
 RENDER_PART = "full_preview";
 
-// Spin-vormige body: elliptisch, breedst in midden
+// Spider-shaped body: elliptical, widest in the middle
 module body_outline(h) {
-    // Complexe spin-vorm via hull van ellipsen
+    // Complex spider shape via hull of ellipses
     hull() {
-        // Midden (breedste)
+        // Middle (widest)
         translate([0, 0, 0])
         linear_extrude(h)
         scale([BODY_W_MAX/2, BODY_W_MAX/2.5])
         circle(d=1);
 
-        // Voor (smaller — hoofd positie)
+        // Front (narrower — head position)
         translate([BODY_L*0.35, 0, 0])
         linear_extrude(h)
         scale([BODY_W_FRONT/2, BODY_W_FRONT/3])
         circle(d=1);
 
-        // Achter (smaller)
+        // Rear (narrower)
         translate([-BODY_L*0.35, 0, 0])
         linear_extrude(h)
         scale([BODY_W_REAR/2, BODY_W_REAR/3])
@@ -39,7 +39,7 @@ module body_full() {
         // Buitenvorm
         body_outline(BODY_H);
 
-        // Holle binnenkern (electronics bay)
+        // Hollow inner core (electronics bay)
         translate([0, 0, PEEK_WALL])
         hull() {
             translate([0, 0, 0])
@@ -61,43 +61,43 @@ module body_full() {
             circle(d=1);
         }
 
-        // 8 been koppelingspunten (rondom)
-        // Positie bepaald door LEG_ANGLES
+        // 8 leg coupling points (around)
+        // Position determined by LEG_ANGLES
         leg_positions = [
-            // [x_offset, y_offset, angle] voor elk been
-            [BODY_L*0.30,  BODY_W_MAX*0.38, 0],   // been 1 voor-links
-            [BODY_L*0.30, -BODY_W_MAX*0.38, 0],   // been 2 voor-rechts
-            [BODY_L*0.12,  BODY_W_MAX*0.48, 0],   // been 3 midden-voor-links
-            [BODY_L*0.12, -BODY_W_MAX*0.48, 0],   // been 4 midden-voor-rechts
-            [-BODY_L*0.12, BODY_W_MAX*0.48, 0],   // been 5 midden-achter-links
-            [-BODY_L*0.12,-BODY_W_MAX*0.48, 0],   // been 6 midden-achter-rechts
-            [-BODY_L*0.30, BODY_W_MAX*0.38, 0],   // been 7 achter-links
-            [-BODY_L*0.30,-BODY_W_MAX*0.38, 0],   // been 8 achter-rechts
+            // [x_offset, y_offset, angle] for each leg
+            [BODY_L*0.30,  BODY_W_MAX*0.38, 0],   // leg 1 front-left
+            [BODY_L*0.30, -BODY_W_MAX*0.38, 0],   // leg 2 front-right
+            [BODY_L*0.12,  BODY_W_MAX*0.48, 0],   // leg 3 mid-front-left
+            [BODY_L*0.12, -BODY_W_MAX*0.48, 0],   // leg 4 mid-front-right
+            [-BODY_L*0.12, BODY_W_MAX*0.48, 0],   // leg 5 mid-rear-left
+            [-BODY_L*0.12,-BODY_W_MAX*0.48, 0],   // leg 6 mid-rear-right
+            [-BODY_L*0.30, BODY_W_MAX*0.38, 0],   // leg 7 rear-left
+            [-BODY_L*0.30,-BODY_W_MAX*0.38, 0],   // leg 8 rear-right
         ];
 
         for (pos = leg_positions)
         translate([pos[0], pos[1], 0])
         cylinder(d=COUPLING_DIA + 2, h=BODY_H + 2);
 
-        // Hoofd koppeling (voor-midden, laag)
+        // Head coupling (front-middle, low)
         translate([BODY_L*0.42, 0, BODY_H/2 - 10])
         rotate([0, 90, 0])
         cylinder(d=COUPLING_DIA + 2, h=30);
 
-        // Pi5 uitsparing (centraal bovenin)
+        // Pi5 recess (central, at the top)
         translate([-15, -20, PEEK_WALL + 2])
         cube([90, 40, 20]);
 
-        // Batterij bay (midden)
+        // Battery bay (middle)
         translate([-60, -40, PEEK_WALL + 2])
         cube([120, 80, BODY_H - PEEK_WALL - 4]);
 
-        // Middenlijn voor 2-delige print
+        // Center line for 2-part print
         translate([-BODY_L*0.5 - 1, -5, -1])
         cube([BODY_L + 2, 10, BODY_H + 2]);
     }
 
-    // Interne verstijvingsribben
+    // Internal stiffening ribs
     for (y = [-30, 0, 30])
     translate([-BODY_L*0.3, y, PEEK_WALL])
     cube([BODY_L*0.6, PEEK_WALL, BODY_H - 2*PEEK_WALL]);

@@ -47,7 +47,7 @@
 | Bearing type | Si₃N₄ ceramic (vacuum-proof) |
 | Lubrication | MoS₂ dry film only |
 | Printer required | CreatBot PEEK-300 (primary) · Voron 2.4 + Rapido UHF or Intamsys FUNMAT HT (DIY alternatives) |
-| Total cost estimate | ≈ €6.700, ≈ €8.000 incl. 20 % margin, excl. printer (price level 6 Dec 2026, see `CMB8LF_v1_BUDGET.md`) |
+| Total cost estimate | ≈ €6,700, ≈ €8,000 incl. 20 % margin, excl. printer (price level 6 Dec 2026, see `CMB8LF_v1_BUDGET.md`) |
 | Build time | 10–14 months (one leg/month) |
 
 ---

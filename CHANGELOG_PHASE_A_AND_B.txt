@@ -1,0 +1,121 @@
+CHANGELOG — Phase A consistency + cleanup
+Date: 2026-06-13
+
+## DUPLICATES REMOVED
+- REMOVED systems/pod/pod-overview.md (identical to systems/pod/overview.md)
+- REMOVED systems/robot-cmb-r1/robot-cmb-r1-overview.md (identical to systems/robot-cmb-r1/overview.md)
+
+## FULLY REWRITTEN (outdated configuration)
+- roadmap/phase-0.2-the-pod.md: 100m→35m mast, GaAs→CIGS, 880→600m², 280→104-143kW, 8→16 robots, PEEK→M55J CFRP, 10→5 segments, TRN map with LOLA/altimetry added
+
+## MEDIA ONE-PAGERS CORRECTED
+- media/technical-one-pager.md: 55m→35m, GaAs→CIGS, 880→600m², 280→104-143kW, laser 67.5→10-15kW, BSM heights, 8→16 robots, dome gold thermal, basalt→regolith/anorthosite, reference Speyerer&Robinson(2005)→Bussey(2005)
+- media/vision-one-pager.md: 55m→35m, 8→16 robots, GaAs→CIGS, 880→600m², 280→104-143kW, 'solid basalt'→glass-ceramic floor
+
+## POWER + LOCATION CORRECTED
+- systems/pod/mast-overview.md: power 129-177→104-143 kW, solar constant 1361→1370
+- foundation/location/peary-deployment.md: crater diameter 73.1→79 km; illumination >90%→~89% (best peak, range 86-94%, honest nuance 'not 100%'); reference Speyerer&Robinson(2005) corrected to the right Bussey et al.(2005)+Noda(2008); 'sintered basalt roads'→sintered regolith (highland anorthosite)
+
+## GOLD FUNCTION CORRECTED
+- systems/domes/dome-layer-architecture.md: Layer 3 function 'Radiation reflection'→'Thermal/optical control'; honest note added that gold is NOT a GCR shield (can even produce secondary particles). Other gold mentions were already correct (heat filtering/optical).
+
+## BASALT → ANORTHOSITE / REGOLITH (geological correction; Peary = highland)
+- 'sintered basalt' → 'sintered regolith' globally across 34 files (structural product, always correct)
+- README, dome-layer Layer 1, peary-deployment roads, radiation shield, thermal buffers
+- m-basalt.md: honest feedstock note — basalt fibre requires mare basalt; Peary highland is anorthosite (~1550°C melt). Local option = anorthosite/mineral fibre. FLAGGED as a question.
+
+## FLAGGED AS QUESTIONS (real engineering, not auto-corrected)
+- Robot shape/sintering physics parameterized on basalt (~1200°C); anorthosite melts ~1550°C → affects laser power, shaping-tip material (W-Re/HfC), cooling window. Must NOT be replaced cosmetically.
+- 'basalt composite' robot chassis armor: material choice with highland feedstock
+- feasibility-analysis: the 'Hawaiian basalt ~ highland regolith' analogy is chemically questionable (basalt mafic vs anorthosite felsic)
+
+## MAST/POWER REMAINING POINTS
+- foundation/location/landing-zone-criteria.md: 100m mast → ~35m
+- systems/sintering/energy-budget-per-m2.md: 880m²/67.5kW/13.5kW → ~600m²/~104-143kW system, ~10-15kW optical laser (timelines adjusted proportionally)
+
+## LEGAL FULLY REWRITTEN
+- LEGAL-STRUCTURE.md: CMB = open-source non-profit initiative, NOT a separate legal entity, carried by Nexus Ignis B.V. (+ future robotics entity). Honest caveat: openness = company policy, not an irreversible lock; already published open licenses ARE irrevocable. ANBI note. No profit on CMB; profit sits in the B.V.s.
+- LICENSE.md, LICENSE-HARDWARE.md, LICENSE-SOFTWARE.md: 'Stichting Chrystal Base' → 'Nexus Ignis B.V.' in attribution and IP holder
+- foundation/governance/overview.md: zero-tolerance statutes → 'founding principles'; Supervisory Board → company supervisory arrangement
+- roadmap/phase-2-the-city/export-and-revenue.md + social-structure.md: revenue flow foundation → commercial entity/open initiative
+
+## NET RESULT PHASE A
+- 2 duplicates removed (194→192 files)
+- Mast everywhere ~35m, power everywhere 104-143kW, solar everywhere CIGS/600m², robots everywhere 16
+- Crater diameter 79km, illumination ~89% honest, Bussey reference corrected
+- Gold = thermal/optical (not a GCR shield)
+- 'sintered basalt' → 'sintered regolith' (34 files); anorthosite correction
+- Legal fully on the Nexus Ignis B.V. structure
+- 3 real engineering points FLAGGED as questions (melt physics basalt 1200 vs anorthosite 1550°C; chassis armor; analogy)
+
+==================================================
+## PHASE B — CONTENT ENRICHMENT
+==================================================
+1. systems/life-support/radiation-protection.md
+   - NEW section "Phased Shielding Depth": 5m gen-1 (adults, ≤1yr, informed consent, no children) vs 10m+/lava tube for permanent generations; table; GCR determines depth, micrometeorite+SEP covered for free
+   - ISRU constraint added: hydrogen layer = water/ice from the PSR (NOT imported PE/LiH); linked to the no-plastic rule; own water circuit
+   - NEW paragraph BNNT: inorganic (no plastic), boron captures neutrons, TRL 3-4, for critical thin sections/import, not bulk
+
+2. foundation/location/landing-and-precision-targeting.md (NEW FILE, 80 lines)
+   - Map-first-then-match strategy: laser altimetry (LOLA + own survey) → TRN during descent
+   - Independent verification flybys as deliberate redundancy (1 source = 1 failure point; fresh data; cost negligible at this budget)
+   - Sequence, open questions, references (Bussey, Noda, LOLA, Mars2020 TRN)
+
+3. foundation/location/landing-zone-criteria.md
+   - NEW section "Foundation — From Bearing to Levelling": bearing capacity ≠ evenness; tilt/settlement with a 35m mast; eroded rim = variable bearing capacity; sintered foundation plate (ISRU) as the solution
+
+## CLEANUP
+- 2 exact duplicates removed (pod-overview.md, robot-cmb-r1-overview.md)
+- systems/pod/archive/ DELIBERATELY kept (documents rejected anchor designs — open science)
+- No junk/empty/outdated files found
+- Count: 143 markdown files; total 194 (started 194, −2 duplicates, +1 new landing doc, +1 changelog)
+
+==================================================
+## QUESTION ROUND — UPDATES Q1-Q13 (session of 13 June)
+==================================================
+Q1  sintering/laser-sintering-physics.md: melt basalt(~1200°C) vs anorthosite(~1550°C) table + consequences (laser/tip/cooling); pointer notes in robot README + thermal-buddy
+Q1  +Open Questions laser-power adequacy (longer time vs upgrade vs pre-heating; fleet-wide coupling)
+Q2  chassis.md: 'basalt composite' → mineral-fibre composite with feedstock note; stray Dutch 'gevoelige'→sensitive fixed
+Q3  feasibility-analysis.md: Hawaiian-basalt~highland claim CORRECTED (self-flagged) + real highland simulants NU-LHT-2M/3M, EAC-1A
+Q4  radiation-protection.md: Dose Target → compliance-with-all-standards framework (NASA/ESA/ICRP/ALARA, 'meet or beat', strictest where they differ)
+Q5  radiation-protection.md: extended SEP storm response (4-layer warning chain, graded levels Watch/Warning/Evacuate/All-clear, evacuation architecture, 6 open questions)
+Q6  mast-overview.md: lower-dust protection tied to bloom-skirt+garages (3 layers) + honest open points
+Q7  laser-system.md: BSM line-of-sight strategy — height variation + robot-relay/prism concept + occlusion limit (viewshed Phase 0)
+Q8  NEW failure-modes-and-degradation.md: failure matrix (laser/power/legs/getting stuck/head/sensor/comms/thermal/battery/total), 3 recovery layers, relay=nice-to-have
+Q9  phase-0.2 + failure-modes: resupply SOBER ('possible, not assumed'; fleet 5-10yr self-sufficient)
+Q10 crack-prevention.md: dual-laser annealing (melt+anneal per robot) + Thermal Buddy coupling + long-term floor cycles as a separate open point; BSM heights robot overview 11/22/33/44/55→7/14/21/28/35
+Q12 NEW ai-and-monitoring/cybersecurity.md: 4 layers (physical/command-auth/hardware-binding/whitelist-default-deny), update key as crown jewel, open questions
+Q13 phase-0.2: scale-up 16→32→48→64 as a sober scenario (not baseline), 'promises only the floor'
+
+## OVERSTATEMENT SCAN: clean — strong words appear in honest/negated context
+## Final count after Q round: 145 markdown files (+2 new: failure-modes, cybersecurity)
+
+## DEEP DIVE — CMB8LF_v1 printer/version cleanup (session of 13 June)
+- REMOVED CMB8LF-v1-PRINT_SETTINGS.md (orphan, QIDI printer, conflicted with v6)
+- REMOVED BOM_v5.md (replaced by CMB8LF_v1_BOM_v6.md)
+- REMOVED SUPPLIER_MAILS_v5.md (replaced by SUPPLIER_MAILS_v6.md)
+- PRINT_SETTINGS.md: printer → CreatBot PEEK-300 primary; calibration marked to-be-revalidated (QIDI/Voron-specific values dropped)
+- README.md spec table + klipper-config note → CreatBot primary, Voron/Intamsys DIY alternative
+- BOM_v6 + BOM_vacuum: printer options → CreatBot primary, Voron/Intamsys as DIY alternative
+- repo CHANGELOG.md: QIDI target → CreatBot PEEK-300
+- shopping_list: CreatBot named as primary
+
+## DEEP DIVE — VERIFICATION (all clean)
+- No broken markdown links
+- No references to removed files
+- Mast (~35m), power (104-143kW), solar (CIGS 600m²), robots (16) fully consistent
+- Remaining 55m/280kW correctly labeled as 'earlier concept'; 10m mast = NASA VSAT reference (external)
+- Resident count 500 consistent (40 = maglev ring capacity, legitimate)
+- Overstatement scan clean (strong words in honest/negated context)
+- Dust on panels, mental health, hibernation, gravity countermeasures: all covered
+
+## FINAL COUNT
+- 142 markdown files (3 removed: orphan QIDI print settings, BOM_v5, SUPPLIER_MAILS_v5)
+
+## PRINTER CORRECTION (continued) — CreatBot PEEK-300 placed correctly
+- ERROR FIXED: CreatBot was mistakenly listed as a €699 'cannot print PEEK' option. Now correct: primary printer ~€14,999, prints PEEK-CF directly
+- Built-in annealing added: heated chamber does in-situ annealing, no separate oven needed (honest nuance: highest crystallinity may still need a longer anneal)
+- Dual rationale: Nexus Ignis revenue machine + prototype-bot printer; no separate oven = simpler/cheaper production workflow
+- 'Why not cheaper': budget machines can technically do PEEK but not sensibly; a failed print costs more than a reliable machine
+- Alternatives (Intamsys/Voron/budget non-PEEK) kept as DIY options for contributors
+- BOM_v6 + BOM_vacuum both consistent

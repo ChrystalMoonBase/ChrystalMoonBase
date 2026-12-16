@@ -61,7 +61,7 @@ GaAs (Gallium Arsenide) offers higher efficiency (~30%) but is crystalline and b
 | Mast rotation drive | ~0.2 kW | ~0.5°/hour — very slow |
 | Magnetic bearing (AMB) | ~0.5 kW | Active stabilisation |
 | Mast thermal management | ~1 kW | Heaters during shadow |
-| Robot charging (16 units, staggered) | ~15 kW | Max 4–6 charging simultaneously |
+| Robot charging (up to 16 units; only the sinters use the laser, the Excavator and Ferries charge at a charging point; staggered) | ~15 kW | Max 4–6 charging simultaneously |
 | **Total estimated draw** | **~40 kW** | |
 | **Available (conservative)** | **~104 kW** | |
 | **Reserve / battery charging** | **~64 kW** | Substantial surplus |

@@ -4,7 +4,7 @@
 **Status:** Concept. Every number is an estimate; sources and labels are in [VERIFIED-DATA.md](./VERIFIED-DATA.md).
 **Licence:** CC0
 
-> This is the pod described in [overview.md](./overview.md): 16 robots, a 35 m mast, 600 m² of solar film. What changes here is the delivery assumption and the mass budget. The functions are unchanged.
+> This is the pod described in [overview.md](./overview.md): up to 16 robots, a 35 m mast, 600 m² of solar film. What changes here is the delivery assumption and the mass budget. The functions are unchanged.
 
 ---
 
@@ -28,7 +28,7 @@ The pod is light compared with 100 t. The constraint is volume and folding: 35 m
 |---|---|---|
 | Structure and systems from `overview.md`, without landing fuel and without solar film | 3,490 | 4,200 − 600 fuel − 110 film |
 | Solar film and arms, 600 m² | 210–690 | array-level 150–500 W/kg at ~104 kW (see VERIFIED-DATA.md, section 5); the old 110 kg is replaced |
-| 16 robots | 4,000–5,600 | 250–350 kg each, owner estimate |
+| up to 16 robots | 4,000–5,600 | 250–350 kg each, owner estimate |
 | **Subtotal** | **7,700–9,800** | |
 | With 30 % margin | **10,000–12,700** | |
 | Share of the claimed 100 t capacity | about 10–13 % | |

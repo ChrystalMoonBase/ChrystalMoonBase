@@ -1,12 +1,12 @@
 # CMB-R1 Scale Model — leg.py  (PREMIUM BUILD)
-# Enkelbeen besturing met IK — DS3240 heup, MG996R knie/pitch, SG90 enkel
+# Single-leg control with IK — DS3240 hip, MG996R knee/pitch, SG90 ankle
 # MicroPython · CC0
 
 import math
 from servo import Servo
 from config import LIMITS, CALIBRATION
 
-# Pootsegment lengtes (mm, schaalmodel 1:3.5)
+# Leg segment lengths (mm, scale model 1:3.5)
 L_COXA  = 45
 L_FEMUR = 80
 L_TIBIA = 70
@@ -14,13 +14,13 @@ L_FOOT  = 20
 
 class Leg:
     """
-    4-DOF poot: hip_rot (DS3240), hip_pitch (MG996R),
+    4-DOF leg: hip_rot (DS3240), hip_pitch (MG996R),
                 knee (MG996R), ankle (SG90).
 
-    Coördinatenstelsel (per poot):
-      x = voorwaarts
-      y = naar buiten (van chassismidden)
-      z = omhoog (positief = omhoog)
+    Coordinate system (per leg):
+      x = forward
+      y = outward (from chassis center)
+      z = up (positive = up)
     """
     def __init__(self, name: str, drv_a, drv_b,
                  cfg: dict, side: str = 'R', leg_type: str = 'stance'):
@@ -34,23 +34,23 @@ class Leg:
         _, ch_rot, ch_pitch, ch_knee, ch_ankle = cfg[:5]
 
         lim = LIMITS
-        # DS3240 voor heup-rotatie (meer koppel, ruimer bereik)
+        # DS3240 for hip rotation (more torque, wider range)
         self.hip_rot = Servo(board, ch_rot,
                              servo_type='DS3240',
                              limit=lim['hip_rot'],
                              offset=cal[0],
                              invert=self.invert)
-        # MG996R voor heup-pitch
+        # MG996R for hip pitch
         self.hip_pitch = Servo(board, ch_pitch,
                                servo_type='MG996R',
                                limit=lim['hip_pitch'],
                                offset=cal[1])
-        # MG996R voor knie
+        # MG996R for knee
         self.knee = Servo(board, ch_knee,
                           servo_type='MG996R',
                           limit=lim['knee'],
                           offset=cal[2])
-        # SG90 voor enkel
+        # SG90 for ankle
         self.ankle = Servo(board, ch_ankle,
                            servo_type='SG90',
                            limit=lim['ankle'],
@@ -59,7 +59,7 @@ class Leg:
         self._target_x = 0.0
         self._target_z = -(L_FEMUR + L_TIBIA) * 0.6
 
-    # ── Directe hoekcontrole ─────────────────────────────────────────────────
+    # ── Direct angle control ─────────────────────────────────────────────────
 
     def set_angles(self, rot: float, pitch: float,
                    knee: float, ankle: float = 0.0):
@@ -76,7 +76,7 @@ class Leg:
         for s in (self.hip_rot, self.hip_pitch, self.knee, self.ankle):
             s.relax()
 
-    # ── 2D inverse kinematica (verticaal vlak) ────────────────────────────────
+    # ── 2D inverse kinematics (vertical plane) ────────────────────────────────
 
     def _ik_vertical(self, reach: float, height: float):
         d = math.sqrt(reach**2 + height**2)

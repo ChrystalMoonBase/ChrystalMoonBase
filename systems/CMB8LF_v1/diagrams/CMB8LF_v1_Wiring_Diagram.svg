@@ -176,8 +176,8 @@
 <text x="278" y="642" class="bs">I2C0: 400kHz · both PCAs shared</text>
 <text x="278" y="661" class="bw">Ferrite on I2C · &lt;15cm to PCAs</text>
 <text x="278" y="674" class="bw">OE low=enabled · high=tristate</text>
-<text x="278" y="703" class="bw">Lasers: RED=smelten · GROEN=temp OK</text>
-<text x="278" y="714" class="bw">PWM knipperen via Pico · 3.3V direct</text>
+<text x="278" y="703" class="bw">Lasers: RED=melting · GREEN=temp OK</text>
+<text x="278" y="714" class="bw">PWM blinking via Pico · 3.3V direct</text>
 <text x="278" y="687" class="bw">I2C0: PCA boards have 10kΩ pull-ups onboard.</text>
 <text x="278" y="698" class="bw">If I2C errors: add 2.2kΩ on Pico W #1 SDA/SCL</text>
 <text x="278" y="687" class="bw">PWM freq: 50Hz (20ms period)</text>
@@ -637,8 +637,8 @@
 <text x="860" y="1744" class="lgd" style="fill:#dd7744">   Quick-release connector: ≥15A/pin rating required — standard servo JST melts at peak!</text>
 <text x="860" y="1759" class="lgd" style="fill:#cc66ff">9. ARM MODE walking: Legs 1+2 deployed → robot walks on Legs 3–8 (6-pod mode).</text>
 <text x="860" y="1774" class="lgd" style="fill:#dd7744">10. MODE SWITCH SAFETY: Lock Legs 3–8 tripod stance before deploying arms.</text>
-<text x="860" y="1789" class="lgd" style="fill:#dd7744">11. ARM LASERS: Class 3R · nooit direct in oog · 33Ω weerstand verplicht op elke lijn.</text>
-<text x="860" y="1804" class="lgd">    RED=smelten actief · GREEN=temp OK · beide uit in veilige stand (OE hoog).</text>
+<text x="860" y="1789" class="lgd" style="fill:#dd7744">11. ARM LASERS: Class 3R · never directly in the eye · 33Ω resistor mandatory on every line.</text>
+<text x="860" y="1804" class="lgd">    RED=melting active · GREEN=temp OK · both off in safe state (OE high).</text>
 <text x="860" y="1789" class="lgd">    Verify INA226 current &lt;5A per leg before arm release. Software fault = fall risk.</text>
 <text x="860" y="1744" class="lgd">   DS3240 hip on Legs 3–8 carries full weight — check torque margin at 1:3.5 scale.</text>
 <text x="860" y="1759" class="lgd">   Gripper servo Ch12/Ch13 on PCA-A: 50Hz PWM same as leg servos.</text>
@@ -704,7 +704,7 @@
 <text x="36" y="2318" class="bs">24 · JST-SM 3-pin pairs · one per servo</text>
 <text x="36" y="2331" class="bs"> 1 · 30A relay NC · E-Stop circuit</text>
 <text x="36" y="2344" class="bs"> 2 · Gripper servo DS3225/MG996R · Ch12+13 · Leg1+2 arm end-effector</text>
-<text x="36" y="2357" class="bs"> 2 · Quick-release connector · bajonet/magnetic + mechanical lock · ≥15A/pin · 3-pole min · test ≥20N pull</text>
+<text x="36" y="2357" class="bs"> 2 · Quick-release connector · bayonet/magnetic + mechanical lock · ≥15A/pin · 3-pole min · test ≥20N pull</text>
 <text x="36" y="2370" class="bs"> 2 · Modified foot plate · walk mode + docking receiver for peer robot</text>
 <text x="36" y="2383" class="bs"> 4 · Laser module 6mm RED 650nm 5mW 3V · GP17+GP19 · amazon.nl B0982CYKYV</text>
 <text x="36" y="2396" class="bs"> 4 · Laser module 6mm GREEN 520nm 5mW 3V · GP18+GP20 · ebay 203590420513</text>
@@ -726,9 +726,9 @@
 <text x="858" y="2194" class="bs"> 1 · 3W white LED + heatsink · front light</text>
 <text x="858" y="2207" class="bs"> 1 · 10W spotlight + Al heatsink · 7.4V</text>
 <text x="858" y="2220" class="bs"> 1 · LiPo balance charger · 1C max/pack</text>
-<text x="36" y="2357" class="bs">26 · DS18B20 sensor · 1-Wire per servo · thermische cutoff 70°C</text>
-<text x="36" y="2370" class="bs"> 1 · Aeroglaze Z306 · matte zwart · ε=0.95 · radiatieve koeling</text>
-<text x="36" y="2383" class="bs"> 1 · Master Bond EP21TDCHT · vac-rated lijm · -196°C tot +177°C</text>
+<text x="36" y="2357" class="bs">26 · DS18B20 sensor · 1-Wire per servo · thermal cutoff 70°C</text>
+<text x="36" y="2370" class="bs"> 1 · Aeroglaze Z306 · matte black · ε=0.95 · radiative cooling</text>
+<text x="36" y="2383" class="bs"> 1 · Master Bond EP21TDCHT · vac-rated adhesive · -196°C to +177°C</text>
 <text x="858" y="2233" class="bs"> 1 · Multimeter · verify voltages first!</text>
 <text x="858" y="2260" class="bw">★ All servo PWM: 50Hz · 500µs–2500µs</text>
 <text x="858" y="2273" class="bw">★ Servo center position: 1500µs pulse</text>
@@ -736,14 +736,14 @@
 <text x="858" y="2299" class="bw">★ RPLIDAR motor speed: setMotorPWM(255)</text>
 <text x="858" y="2312" class="bw">★ VL53L1X XSHUT: boot low, then high for addr assign</text>
 <text x="858" y="2325" class="bw">★ Pi5 I2C speed: dtparam=i2c_arm=on,i2c_arm_baudrate=400000</text>
-<text x="858" y="2338" class="bm" style="fill:#cc66ff">★ FASE 1: Earth demo · 50+ swap cycli · film · funding pitch</text>
-<text x="858" y="2351" class="bm" style="fill:#cc66ff">★ FASE 2: Vacuum test 10⁻⁵ mbar · zelfde hardware · geen rebuild</text>
-<text x="858" y="2364" class="bm" style="fill:#cc66ff">★ FASE 3: TRL 5-6 · pitch ESA · DLR · private space</text>
+<text x="858" y="2338" class="bm" style="fill:#cc66ff">★ PHASE 1: Earth demo · 50+ swap cycles · film · funding pitch</text>
+<text x="858" y="2351" class="bm" style="fill:#cc66ff">★ PHASE 2: Vacuum test 10⁻⁵ mbar · same hardware · no rebuild</text>
+<text x="858" y="2364" class="bm" style="fill:#cc66ff">★ PHASE 3: TRL 5-6 · pitch ESA · DLR · private space</text>
 <text x="858" y="2338" class="bw">★ PWM fan-out: 24× 22AWG individual wires per servo · keep &lt;20cm each</text>
 <text x="858" y="2351" class="bw">★ GND return: 18AWG black per servo to star-point · NEVER use chassis as GND</text>
-<text x="858" y="2377" class="bw" style="fill:#cc44ff">★ VACUUM: Prusament PC Space Grade · MoS₂ droog · EP21TDCHT · GAP PADs · Z306</text>
+<text x="858" y="2377" class="bw" style="fill:#cc44ff">★ VACUUM: Prusament PC Space Grade · MoS₂ dry · EP21TDCHT · GAP PADs · Z306</text>
 <text x="858" y="2364" class="bw" style="fill:#cc66ff">★ ARM MODE: Legs 1+2 = dual-function · walking foot OR robot arm/gripper</text>
-<text x="858" y="2377" class="bw" style="fill:#cc66ff">★ Docking protocol: Robot A holds still · Robot B arm-poot grijpt + verwisselt been</text>
+<text x="858" y="2377" class="bw" style="fill:#cc66ff">★ Docking protocol: Robot A holds still · Robot B arm-leg grips + swaps leg</text>
 
 <!-- FOOTER -->
 <line x1="0" y1="2356" x2="1682" y2="2356" stroke="#1a3060" stroke-width="1.5"/>

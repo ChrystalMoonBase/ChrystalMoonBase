@@ -1,0 +1,17 @@
+output,input,low,high,out_at_low,out_at_high,base_output,swing,swing_over_base
+"battery for night heating, kg",eps,0.005,0.1,46.0,926.0,185.0,880.0,4.75
+"battery for night heating, kg",A,9.0,20.0,125.0,279.0,185.0,153.0,0.827
+"battery for night heating, kg",Wh_kg,90.0,200.0,239.0,107.0,185.0,131.0,0.709
+"battery for night heating, kg",T_hold,233.15,263.15,132.0,217.0,185.0,85.0,0.457
+"battery for night heating, kg",T_env,40.0,140.0,189.0,171.0,185.0,18.0,0.095
+"blade depth at 1000 kg, cm",mass,500.0,3000.0,5.705,23.85,10.282,18.145,1.765
+"blade depth at 1000 kg, cm",c,100.0,1000.0,18.506,6.094,10.282,12.412,1.207
+"blade depth at 1000 kg, cm",mu,0.15,0.5,7.766,20.169,10.282,12.403,1.206
+"blade depth at 1000 kg, cm",w,0.8,2.0,14.214,6.689,10.282,7.526,0.732
+"blade depth at 1000 kg, cm",phi,30.0,50.0,12.73,8.025,10.282,4.705,0.458
+"blade depth at 1000 kg, cm",rho,1300.0,1920.0,10.656,9.931,10.282,0.725,0.071
+"flat tilt angle, deg",h,0.3,0.7,74.745,57.529,70.017,17.216,0.246
+"flat tilt angle, deg",B,1.6,3.0,63.435,75.069,70.017,11.634,0.166
+"machine mass to push 1 t heap, kg",m_heap,500.0,2000.0,1190.476,4761.905,2380.952,3571.429,1.5
+"machine mass to push 1 t heap, kg",f,0.3,0.8,1428.571,3809.524,2380.952,2380.952,1.0
+"machine mass to push 1 t heap, kg",mu,0.15,0.5,3333.333,1000.0,2380.952,2333.333,0.98

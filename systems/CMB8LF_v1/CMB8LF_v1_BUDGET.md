@@ -11,7 +11,7 @@ Prices change almost daily (component shortages, tariffs, exchange rate, stock).
 
 | Step | Amount |
 |---|---|
-| BOM v6 robot total (sum of 12 modules, arithmetic re-checked) | €6.815 |
+| BOM v6 robot total (sum of 12 modules, arithmetic re-checked) | €6,815 |
 | − head parts that no longer exist: 2 moteus controllers (2 × €85) | −€170 |
 | − 2 surplus motors (BOM lists 2 × GM4108H too many; 8/8/8 needed) | −€44 |
 | − 1 RP2350 head module | −€4 |
@@ -19,11 +19,11 @@ Prices change almost daily (component shortages, tariffs, exchange rate, stock).
 | − RGB eyes, pan/tilt servos and bearing (`CMB8LF_v1_HL_BOM.md`) | −€34 |
 | + head-less sensing layer (4 surround cameras, multiplexer, windows) | +€129 |
 | + allowance for a Lepton thermal-camera breakout/socket board (missing in v6) | +€60 |
-| **Head-less robot total (excl. printer)** | **≈ €6.700** |
-| Safety margin 20 % (prices, shipping, import duty/VAT on US parts, forgotten small parts) | +€1.340 |
-| **Planning figure incl. margin (excl. printer)** | **≈ €8.000** |
+| **Head-less robot total (excl. printer)** | **≈ €6,700** |
+| Safety margin 20 % (prices, shipping, import duty/VAT on US parts, forgotten small parts) | +€1,340 |
+| **Planning figure incl. margin (excl. printer)** | **≈ €8,000** |
 
-The earlier v6 buffer was 10 % (€7.497). We now use 20 % because several items are bought outside the EU and prices move.
+The earlier v6 buffer was 10 % (€7,497). We now use 20 % because several items are bought outside the EU and prices move.
 
 Printer is a separate, one-time cost (see BOM v6, printer section).
 
@@ -46,7 +46,7 @@ All other lines (motors, cells, bearings, filament, ...) keep the unit prices of
 
 ## 4. Known BOM errors still to fix (found while checking)
 
-- Section headers in BOM v6 show old module totals (e.g. "Motoren — €2.180" while the lines add up to €2.842). The overview table at the bottom is arithmetically correct (sums to €6.815); the headers are stale.
-- BOM v5 total (€3.601) does not match its line items (€3.711).
+- Section headers in BOM v6 show old module totals (e.g. "Motors — €2,180" while the lines add up to €2,842). The overview table at the bottom is arithmetically correct (sums to €6,815); the headers are stale.
+- BOM v5 total (€3,601) does not match its line items (€3,711).
 - The motor table listed 10 × GM4108H and 8 × GM3506; 24 leg joints need 8/8/8 (surplus removed above).
 - Electronics review (E-stop does not reach the 25 segment packs, laser interlock depends on software, 5 A BMS vs motor peaks, non-logic-level MOSFET): see the end of `CMB8LF_v1_BOM_v6.md`.

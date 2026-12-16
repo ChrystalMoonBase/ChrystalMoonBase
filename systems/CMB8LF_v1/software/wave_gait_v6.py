@@ -1,7 +1,7 @@
 # ============================================================
 # CMB8LF v1 — wave_gait_v6.py
-# Wave Gait Controller — 1 been tegelijk · 7 altijd grond
-# Maximale stabiliteit · Spin-patroon
+# Wave Gait Controller — 1 leg at a time · 7 always on the ground
+# Maximum stability · Spider pattern
 # CC0 · Chrystal Moon Base · 2026
 # ============================================================
 
@@ -13,13 +13,13 @@ from config_v6 import (WAVE_ORDER, WORK_POSITIONS, LIFT_HEIGHT,
 
 class WaveGait:
     """
-    Wave Gait controller voor CMB8LF v1.
+    Wave Gait controller for CMB8LF v1.
     
-    Stuurt Pi5 aan via UART met bewegingsopdrachten.
-    Pi5 vertaalt naar moteus CAN commando's.
+    Drives Pi5 via UART with motion commands.
+    Pi5 translates to moteus CAN commands.
     
-    Altijd 7 benen op de grond — 1 tegelijk in de lucht.
-    Nooit lopen terwijl lasers actief zijn.
+    Always 7 legs on the ground — 1 at a time in the air.
+    Never walk while lasers are active.
     """
 
     def __init__(self, pi5_uart, nodes, wave_order,
@@ -31,178 +31,178 @@ class WaveGait:
         self.step_mm    = step_mm
         self._running   = False
         self._in_work   = False
-        self._disabled  = set()   # uitgevallen benen
+        self._disabled  = set()   # failed legs
 
-    # ── INTERNE COMMUNICATIE MET PI5 ─────────────────────────
+    # ── INTERNAL COMMUNICATION WITH PI5 ─────────────────────────
 
     def _send(self, cmd: str):
-        """Stuur commando naar Pi5 (die stuurt naar moteus)."""
+        """Send command to Pi5 (which sends it to moteus)."""
         self.uart.write(f"{cmd}\n")
 
-    def _move_joint(self, been: int, joint: str, degrees: float,
+    def _move_joint(self, leg: int, joint: str, degrees: float,
                     torque_nm: float = None):
-        """Stuur één gewricht naar een hoek."""
+        """Send one joint to an angle."""
         if torque_nm is None:
             torque_nm = TORQUE_LIMITS.get(joint, 1.0)
-        # Controleer limieten
+        # Check limits
         lo, hi = JOINT_LIMITS.get(joint, (-90, 90))
         degrees = max(lo, min(hi, degrees))
-        node_id = been * 10 + ["coxa","femur","tibia"].index(joint) + 1
+        node_id = leg * 10 + ["coxa","femur","tibia"].index(joint) + 1
         self._send(f"MOTEUS:node={node_id},pos={degrees:.1f},tor={torque_nm:.2f}")
 
-    def _lock_joint(self, been: int, joint: str):
-        """Vergrendel gewricht (bistabiele magneet puls)."""
-        node_id = been * 10 + ["coxa","femur","tibia"].index(joint) + 1
+    def _lock_joint(self, leg: int, joint: str):
+        """Lock joint (bistable magnet pulse)."""
+        node_id = leg * 10 + ["coxa","femur","tibia"].index(joint) + 1
         self._send(f"LOCK:node={node_id}")
 
-    def _relax_joint(self, been: int, joint: str):
-        """Ontspan gewricht na vergrendeling (servo spanningsloos)."""
-        node_id = been * 10 + ["coxa","femur","tibia"].index(joint) + 1
+    def _relax_joint(self, leg: int, joint: str):
+        """Relax joint after locking (servo unpowered)."""
+        node_id = leg * 10 + ["coxa","femur","tibia"].index(joint) + 1
         self._send(f"RELAX:node={node_id}")
 
     # ── BASISPOSITIES ────────────────────────────────────────
 
     async def stand(self):
         """
-        Stabiele staande positie.
-        Alle benen in standaard spin-houding.
+        Stable standing position.
+        All legs in standard spider posture.
         """
         print("[GAIT] Stand...")
-        for been, pos in WORK_POSITIONS.items():
-            been_nr = int(been.replace("been", ""))
-            if been_nr not in self._disabled:
-                self._move_joint(been_nr, "coxa",  pos["coxa"])
-                self._move_joint(been_nr, "femur", pos["femur"])
-                self._move_joint(been_nr, "tibia", pos["tibia"])
+        for leg, pos in WORK_POSITIONS.items():
+            leg_nr = int(leg.replace("leg", ""))
+            if leg_nr not in self._disabled:
+                self._move_joint(leg_nr, "coxa",  pos["coxa"])
+                self._move_joint(leg_nr, "femur", pos["femur"])
+                self._move_joint(leg_nr, "tibia", pos["tibia"])
         await asyncio.sleep_ms(500)
         print("[GAIT] Stand OK")
 
     async def work_stance(self) -> bool:
         """
-        Werkstand: alle gewrichten vergrendeld.
-        Robot staat als een statief — maximale stabiliteit.
-        Servo's kunnen ontspannen na vergrendeling.
+        Work mode: all joints locked.
+        Robot stands like a tripod — maximum stability.
+        Servos can relax after locking.
         """
-        print("[GAIT] Werkstand activeren...")
+        print("[GAIT] Activating work mode...")
         await self.stand()
         await asyncio.sleep_ms(300)
 
-        # Vergrendel alle gewrichten
-        for been in range(1, 9):
-            if been not in self._disabled:
+        # Lock all joints
+        for leg in range(1, 9):
+            if leg not in self._disabled:
                 for joint in ["coxa", "femur", "tibia"]:
-                    self._lock_joint(been, joint)
+                    self._lock_joint(leg, joint)
 
         await asyncio.sleep_ms(200)
 
-        # Ontspan servo's — magneet houdt positie
-        for been in range(1, 9):
-            if been not in self._disabled:
+        # Relax servos — magnet holds position
+        for leg in range(1, 9):
+            if leg not in self._disabled:
                 for joint in ["coxa", "femur", "tibia"]:
-                    self._relax_joint(been, joint)
+                    self._relax_joint(leg, joint)
 
         self._in_work = True
-        print("[GAIT] Werkstand ACTIEF — robot vergrendeld")
+        print("[GAIT] Work mode ACTIVE — robot locked")
         return True
 
     async def leave_work_stance(self):
-        """Verlaat werkstand — benen weer actief."""
-        # Activeer servo's voor we magneet ontgrendelen
-        for been in range(1, 9):
-            if been not in self._disabled:
+        """Leave work mode — legs active again."""
+        # Activate servos before we unlock the magnet
+        for leg in range(1, 9):
+            if leg not in self._disabled:
                 for joint in ["coxa", "femur", "tibia"]:
-                    pos = WORK_POSITIONS[f"been{been}"]
-                    self._move_joint(been, joint, pos[joint])
+                    pos = WORK_POSITIONS[f"leg{leg}"]
+                    self._move_joint(leg, joint, pos[joint])
         await asyncio.sleep_ms(200)
         self._send("UNLOCK:all")
         self._in_work = False
-        print("[GAIT] Werkstand verlaten")
+        print("[GAIT] Leaving work mode")
 
     # ── WAVE GAIT ────────────────────────────────────────────
 
     async def walk(self, direction: float = 1.0):
         """
-        Wave gait lopen.
-        direction: 1.0=vooruit, -1.0=achteruit, 0.5=halve snelheid
+        Walk with wave gait.
+        direction: 1.0=forward, -1.0=backward, 0.5=half speed
         
-        Volgorde: WAVE_ORDER — altijd 7 op grond, 1 in lucht.
-        Nooit actief als in werkstand of lasers aan.
+        Order: WAVE_ORDER — always 7 on the ground, 1 in the air.
+        Never active in work mode or with lasers on.
         """
         if self._in_work:
-            print("[GAIT] FOUT: werkstand actief — eerst verlaten")
+            print("[GAIT] ERROR: work mode active — leave it first")
             return
 
         self._running = True
-        print(f"[GAIT] Wave gait start · richting={direction:.1f}")
+        print(f"[GAIT] Wave gait start · direction={direction:.1f}")
 
         while self._running:
-            for been in self.order:
+            for leg in self.order:
                 if not self._running:
                     break
-                if been in self._disabled:
+                if leg in self._disabled:
                     continue
 
-                # 1. Til been op
-                await self._lift_leg(been)
+                # 1. Lift leg
+                await self._lift_leg(leg)
 
-                # 2. Beweeg naar voren
-                await self._swing_leg(been, direction)
+                # 2. Move forward
+                await self._swing_leg(leg, direction)
 
-                # 3. Plant been neer
-                await self._plant_leg(been)
+                # 3. Plant leg down
+                await self._plant_leg(leg)
 
-                # 4. Wacht (staat ook grond-fase in)
+                # 4. Wait (also sets the ground phase)
                 await asyncio.sleep_ms(STEP_TIME_MS)
 
-    async def _lift_leg(self, been: int):
-        """Til één been op."""
-        pos = WORK_POSITIONS[f"been{been}"]
-        # Femur omhoog voor lift
-        lift_angle = pos["femur"] - 35  # 35° omhoog
-        self._move_joint(been, "femur", lift_angle, 1.5)
+    async def _lift_leg(self, leg: int):
+        """Lift one leg."""
+        pos = WORK_POSITIONS[f"leg{leg}"]
+        # Femur up for lift
+        lift_angle = pos["femur"] - 35  # 35° up
+        self._move_joint(leg, "femur", lift_angle, 1.5)
         await asyncio.sleep_ms(80)
 
-    async def _swing_leg(self, been: int, direction: float):
-        """Swing been naar voren."""
-        pos = WORK_POSITIONS[f"been{been}"]
-        swing = self.step_mm * direction * 0.3  # mm naar graden (benadering)
-        nieuwe_coxa = pos["coxa"] + swing
-        self._move_joint(been, "coxa", nieuwe_coxa, 2.0)
+    async def _swing_leg(self, leg: int, direction: float):
+        """Swing leg forward."""
+        pos = WORK_POSITIONS[f"leg{leg}"]
+        swing = self.step_mm * direction * 0.3  # mm to degrees (approximation)
+        new_coxa = pos["coxa"] + swing
+        self._move_joint(leg, "coxa", new_coxa, 2.0)
         await asyncio.sleep_ms(100)
 
-    async def _plant_leg(self, been: int):
-        """Plant been neer op grond."""
-        pos = WORK_POSITIONS[f"been{been}"]
-        self._move_joint(been, "femur", pos["femur"], 2.5)
-        self._move_joint(been, "tibia", pos["tibia"], 1.5)
+    async def _plant_leg(self, leg: int):
+        """Plant leg down on the ground."""
+        pos = WORK_POSITIONS[f"leg{leg}"]
+        self._move_joint(leg, "femur", pos["femur"], 2.5)
+        self._move_joint(leg, "tibia", pos["tibia"], 1.5)
         await asyncio.sleep_ms(80)
 
-    # ── STOPPEN ──────────────────────────────────────────────
+    # ── STOPPING ──────────────────────────────────────────────
 
     async def stop(self):
-        """Stop gait na huidige stap."""
+        """Stop gait after the current step."""
         self._running = False
         await asyncio.sleep_ms(STEP_TIME_MS)
         await self.stand()
-        print("[GAIT] Gestopt")
+        print("[GAIT] Stopped")
 
     def emergency_stop_sync(self):
-        """Directe noodstop — geen await nodig."""
+        """Immediate emergency stop — no await needed."""
         self._running = False
         self._send("ESTOP:all")
-        print("[GAIT] NOODSTOP")
+        print("[GAIT] EMERGENCY STOP")
 
     # ── DEGRADED MODE ────────────────────────────────────────
 
-    def disable_leg(self, been: int):
-        """Schakel been uit (beschadigd of verwijderd)."""
-        self._disabled.add(been)
-        actief = 8 - len(self._disabled)
-        print(f"[GAIT] Been {been} uitgeschakeld · {actief}/8 actief")
-        if actief < 5:
-            print("[GAIT] WAARSCHUWING: minder dan 5 benen — alleen stilstand")
+    def disable_leg(self, leg: int):
+        """Disable leg (damaged or removed)."""
+        self._disabled.add(leg)
+        active = 8 - len(self._disabled)
+        print(f"[GAIT] Leg {leg} disabled · {active}/8 active")
+        if active < 5:
+            print("[GAIT] WARNING: fewer than 5 legs — standing still only")
 
-    def enable_leg(self, been: int):
-        """Schakel been in (nieuw been gekoppeld)."""
-        self._disabled.discard(been)
-        print(f"[GAIT] Been {been} ingeschakeld")
+    def enable_leg(self, leg: int):
+        """Enable leg (new leg coupled)."""
+        self._disabled.discard(leg)
+        print(f"[GAIT] Leg {leg} enabled")

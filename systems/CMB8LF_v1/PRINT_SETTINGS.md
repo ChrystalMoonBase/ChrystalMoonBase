@@ -1,4 +1,4 @@
-# CMB8LF Prototype — Print Instellingen v6
+# CMB8LF Prototype — Print Settings v6
 ## PEEK-CF · CreatBot PEEK-300 (primary) · Voron 2.4 / Intamsys FUNMAT HT (DIY alternatives)
 **CC0 · Chrystal Moon Base · 2026**
 
@@ -6,83 +6,83 @@
 
 ---
 
-## ⚠ VEILIGHEID EERST
+## ⚠ SAFETY FIRST
 
-PEEK dampen zijn schadelijk bij langdurige blootstelling.
-- Zorg voor goede ventilatie (afzuiging of buiten)
-- Verlaat ruimte niet onbeheerd tijdens PEEK print
-- Nozzle 400°C+ = brandgevaar — brandblussers aanwezig
+PEEK fumes are harmful with long-term exposure.
+- Ensure good ventilation (extraction or outdoors)
+- Do not leave the room unattended during a PEEK print
+- Nozzle 400°C+ = fire hazard — keep fire extinguishers at hand
 
 ---
 
-## Printer Vereisten
+## Printer Requirements
 
-| Parameter | Minimum | Aanbevolen |
+| Parameter | Minimum | Recommended |
 |---|---|---|
-| Hotend temperatuur | 380°C | 400-420°C |
-| Bed temperatuur | 100°C | 110°C |
-| Chamber temperatuur | 45°C | 80-100°C |
+| Hotend temperature | 380°C | 400-420°C |
+| Bed temperature | 100°C | 110°C |
+| Chamber temperature | 45°C | 80-100°C |
 | Hotend type | All-metal | Phaetus Rapido HF 2 UHF |
-| Nozzle | Hardstaal 0.4mm | Hardstaal 0.4mm |
-| Firmware | Klipper aanbevolen | Klipper + Rapido macro's |
+| Nozzle | Hardened steel 0.4mm | Hardened steel 0.4mm |
+| Firmware | Klipper recommended | Klipper + Rapido macros |
 
 ---
 
-## Materiaal
+## Material
 
-**Primair: PEEK-CF (carbon fiber gevuld)**
-- Merk: Kimya PEEK-CF of 3DXTech CarbonX PEEK+CF
-- TML: < 0.1% (vacuüm gecertificeerd)
+**Primary: PEEK-CF (carbon-fibre filled)**
+- Brand: Kimya PEEK-CF or 3DXTech CarbonX PEEK+CF
+- TML: < 0.1% (vacuum certified)
 - Diameter: 1.75mm
-- Bewaar in droogkast (< 20% RV) na openen
+- Store in a drying cabinet (< 20% RH) after opening
 
-**Alternatief voor niet-kritische onderdelen:**
-- PA12-CF voor scharnierende onderdelen
-- PEEK naturel voor eerste testprints (goedkoper)
+**Alternative for non-critical parts:**
+- PA12-CF for hinged parts
+- Natural PEEK for first test prints (cheaper)
 
 ---
 
-## Slicer Instellingen
+## Slicer Settings
 
-| Parameter | Structureel (botten) | Detail (koppelingen) |
+| Parameter | Structural (bones) | Detail (couplings) |
 |---|---|---|
-| Laagdikte | 0.20mm | 0.15mm |
+| Layer height | 0.20mm | 0.15mm |
 | Infill % | 40% | 60% |
 | Infill type | Gyroid | Gyroid |
-| Wanden | 4 | 5 |
-| Top/bottom lagen | 5 | 6 |
-| Print snelheid | 35mm/s | 25mm/s |
-| Ventilator | UIT | UIT |
+| Walls | 4 | 5 |
+| Top/bottom layers | 5 | 6 |
+| Print speed | 35mm/s | 25mm/s |
+| Fan | OFF | OFF |
 | Pressure advance | ~0.030 | ~0.025 |
 
 ---
 
-## Print Volgorde (per segment, aanbevolen)
+## Print Order (per segment, recommended)
 
-1. PEEK naturel testprint (dimensiecontrole)
-2. Maatcorrectie: PEEK krimpt ~1.2% — schaal ×1.012 in CAD
-3. PEEK-CF productie print
-4. Minimaal 2 uur afkoelen in gesloten printer
-5. Verwijder ALLEEN als onderdeel < 40°C is
-6. 48u stabilisatie voor vacuümtest
-
----
-
-## Adhesie
-
-- PEI bouwplaat + Magigoo PC
-- Bed 110°C voor plaatsen onderdeel
-- Eerste laag 0.25mm (iets dikker voor adhesie)
-- Rand: 5mm brim voor grote vlakke onderdelen
+1. Natural PEEK test print (dimension check)
+2. Size correction: PEEK shrinks ~1.2% — scale ×1.012 in CAD
+3. PEEK-CF production print
+4. Cool for at least 2 hours inside the closed printer
+5. Remove ONLY when part is < 40°C
+6. 48 h stabilization before vacuum test
 
 ---
 
-## Probleemoplossing
+## Adhesion
 
-| Probleem | Oorzaak | Oplossing |
+- PEI build plate + Magigoo PC
+- Bed 110°C before placing the part
+- First layer 0.25mm (slightly thicker for adhesion)
+- Edge: 5mm brim for large flat parts
+
+---
+
+## Troubleshooting
+
+| Problem | Cause | Solution |
 |---|---|---|
-| Slechte adhesie | Bed te koud / vuil | 110°C + Magigoo PC |
-| Laagscheiding | Chamber te koud | Minimaal 55°C chamber |
-| Nozzle verstopt | PEEK gecarboniseerd | 450°C purge + koude trek |
-| Barsten na print | Te snel afgekoeld | Langzamer afkoelen in printer |
-| Stringing | Temp te hoog / retractie | Verlaag 5°C of verhoog retractie |
+| Poor adhesion | Bed too cold / dirty | 110°C + Magigoo PC |
+| Layer separation | Chamber too cold | At least 55°C chamber |
+| Nozzle clogged | PEEK carbonised | 450°C purge + cold pull |
+| Cracks after print | Cooled too fast | Cool slower in the printer |
+| Stringing | Temperature too high / retraction | Lower by 5°C or increase retraction |

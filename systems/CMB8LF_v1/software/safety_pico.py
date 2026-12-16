@@ -1,7 +1,7 @@
 # ============================================================
 # CMB8LF v1 — safety_pico.py
-# Pico W #2 — Veiligheid · Thermisch · Web Interface
-# MicroPython · Onafhankelijk van Pico W #1 en Pi5
+# Pico W #2 — Safety · Thermal · Web Interface
+# MicroPython · Independent of Pico W #1 and Pi5
 # CC0 · Chrystal Moon Base · 2026
 # ============================================================
 
@@ -17,15 +17,15 @@ from config_v6 import (WIFI_SSID, WIFI_PASSWORD, WEB_PORT,
 
 # ── HARDWARE ─────────────────────────────────────────────────
 led       = Pin(25, Pin.OUT)
-estop_out = Pin(14, Pin.OUT, value=1)  # HIGH = normaal · LOW = stop
-hall_pins = [Pin(i, Pin.IN, Pin.PULL_UP) for i in range(9)]  # 9 koppelingen
+estop_out = Pin(14, Pin.OUT, value=1)  # HIGH = normal · LOW = stop
+hall_pins = [Pin(i, Pin.IN, Pin.PULL_UP) for i in range(9)]  # 9 couplings
 i2c       = I2C(1, sda=Pin(6), scl=Pin(7), freq=100_000)
 
 state = {
     "estop":      False,
     "temp_warn":  False,
     "volt_warn":  False,
-    "couplings":  [False] * 9,  # True = vergrendeld
+    "couplings":  [False] * 9,  # True = locked
     "mode":       "idle",
     "uptime_s":   0,
 }
@@ -37,25 +37,25 @@ estop_btn = Pin(15, Pin.IN, Pin.PULL_UP)
 def estop_handler(pin):
     state["estop"] = True
     estop_out.value(0)   # Hardware cut
-    print("[SAFETY] ⚠ E-STOP GEACTIVEERD")
+    print("[SAFETY] ⚠ E-STOP ACTIVATED")
 
 estop_btn.irq(trigger=Pin.IRQ_FALLING, handler=estop_handler)
 
 def reset_estop():
-    """Handmatig resetten na oplossen probleem."""
+    """Manual reset after the problem is solved."""
     state["estop"] = False
     estop_out.value(1)
-    print("[SAFETY] E-stop gereset")
+    print("[SAFETY] E-stop reset")
 
 # ── KOPPELINGSBEWAKING ───────────────────────────────────────
 
 def check_couplings():
-    """Lees Hall sensor status van alle 9 koppelingen."""
+    """Read Hall sensor status of all 9 couplings."""
     for i, pin in enumerate(hall_pins):
-        # LOW = magneet actief = vergrendeld
+        # LOW = magnet active = locked
         state["couplings"][i] = (pin.value() == 0)
 
-# ── THERMISCH ────────────────────────────────────────────────
+# ── THERMAL ────────────────────────────────────────────────
 
 class TMP117:
     def __init__(self, i2c, addr=0x48):
@@ -79,10 +79,10 @@ def check_temperature():
         state["estop"] = True
         estop_out.value(0)
         state["temp_warn"] = True
-        print(f"[SAFETY] THERMISCHE STOP: {t:.1f}°C")
+        print(f"[SAFETY] THERMAL STOP: {t:.1f}°C")
     elif t >= TEMP_WARN_C:
         state["temp_warn"] = True
-        print(f"[SAFETY] Temp waarschuwing: {t:.1f}°C")
+        print(f"[SAFETY] Temp warning: {t:.1f}°C")
     else:
         state["temp_warn"] = False
 
@@ -108,7 +108,7 @@ HTML = """<!DOCTYPE html>
 </head>
 <body>
 <h1>🌙 CMB8LF v1 · Dashboard</h1>
-<button class="stop" onclick="cmd('ESTOP')">⛔ NOODSTOP</button>
+<button class="stop" onclick="cmd('ESTOP')">⛔ EMERGENCY STOP</button>
 <div class="grid">
   <div class="card">
     <label>MODUS</label><br>
@@ -120,20 +120,20 @@ HTML = """<!DOCTYPE html>
   </div>
 </div>
 <div class="card">
-  <label>BEWEGING</label><br>
-  <button onclick="cmd('WALK:dir=1')">▶ Vooruit</button>
-  <button onclick="cmd('WALK:dir=-1')">◀ Achteruit</button>
+  <label>MOVEMENT</label><br>
+  <button onclick="cmd('WALK:dir=1')">▶ Forward</button>
+  <button onclick="cmd('WALK:dir=-1')">◀ Backward</button>
   <button onclick="cmd('STOP')">⏸ Stop</button>
 </div>
 <div class="card">
-  <label>WERKSTAND</label><br>
-  <button onclick="cmd('WORK')">🔒 Werkstand</button>
+  <label>WORK MODE</label><br>
+  <button onclick="cmd('WORK')">🔒 Work mode</button>
   <button onclick="cmd('SINTER:n=1,palm=1')">🔴 Sinter L1</button>
   <button onclick="cmd('SINTER:n=1,palm=2')">🔴 Sinter L2</button>
 </div>
 <div class="card">
-  <label>KOPPELINGEN</label><br>
-  <div id="couplings">Laden...</div>
+  <label>COUPLINGS</label><br>
+  <div id="couplings">Loading...</div>
 </div>
 <script>
 function cmd(c){fetch('/cmd?c='+encodeURIComponent(c))
@@ -169,7 +169,7 @@ async def web_server():
                 cmd_str = req.split("c=")[1].split(" ")[0]
                 from urllib import unquote
                 cmd_str = unquote(cmd_str)
-                print(f"[WEB] Commando: {cmd_str}")
+                print(f"[WEB] Command: {cmd_str}")
                 if "ESTOP" in cmd_str:
                     state["estop"] = True
                     estop_out.value(0)
@@ -195,13 +195,13 @@ async def monitor_loop():
     while True:
         t += 1
         check_couplings()
-        if t % 50 == 0:   # elke seconde
+        if t % 50 == 0:   # every second
             check_temperature()
             state["uptime_s"] += 1
         await asyncio.sleep_ms(20)
 
 async def main():
-    print("[SAFETY] Pico W #2 boot — veiligheid + web")
+    print("[SAFETY] Pico W #2 boot — safety + web")
     await asyncio.gather(web_server(), monitor_loop())
 
 asyncio.run(main())

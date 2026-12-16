@@ -1,88 +1,88 @@
-# CMB8LF Prototype — Vacuümvoorbereiding v6
-**Protocollen voor vacuümkamertesting**
+# CMB8LF Prototype — Vacuum Preparation v6
+**Protocols for vacuum chamber testing**
 **CC0 · Chrystal Moon Base · 2026**
 
 ---
 
-## Vacuüm Test Doelstelling
+## Vacuum Test Objective
 
-Doel: 10⁻⁵ mbar (vergelijkbaar met lage maan-omgeving)
-Kosten: ~€5.000 extern lab (DLR, TNO, of universiteit)
-Certificeringniveau: TRL 4-5
+Goal: 10⁻⁵ mbar (comparable to a low lunar environment)
+Cost: ~€5,000 external lab (DLR, TNO, or a university)
+Certification level: TRL 4-5
 
 ---
 
-## Materiaal Gereedheidsmatrix
+## Material Readiness Matrix
 
-| Onderdeel | Fase 1 (lucht) | Fase 2 (vacuüm) | Actie vereist |
+| Component | Phase 1 (air) | Phase 2 (vacuum) | Action required |
 |---|---|---|---|
-| PEEK-CF structuur | ✅ | ✅ TML <0.1% | Geen |
-| PA12-CF | ✅ | ✅ | Geen |
-| Si₃N₄ lagers | ✅ | ✅ | Geen |
-| MoS₂ droogfilm | ✅ | ✅ | Geen |
+| PEEK-CF structure | ✅ | ✅ TML <0.1% | None |
+| PA12-CF | ✅ | ✅ | None |
+| Si₃N₄ bearings | ✅ | ✅ | None |
+| MoS₂ dry film | ✅ | ✅ | None |
 | moteus r4.11 PCB | ✅ | ⚠️ | Aeroglaze Z306 coating |
-| 16340 cellen | ✅ | ⚠️ | Afdichten in PEEK behuizing |
-| Silicoon kabel | ✅ | ✅ | Geen |
-| NdFeB magneten | ✅ | ✅ | Geen |
-| Bergquist thermisch | ✅ | ✅ TML 0.05% | Geen |
-| MasterSil 323AO-LO | ✅ | ✅ | Geen |
-| Aeroglaze Z306 | ✅ | ✅ | — (dit IS de coating) |
-| MG90S servo (vingers) | ✅ | ⚠️ | Vervangen voor vluchtversie |
+| 16340 cells | ✅ | ⚠️ | Seal in PEEK housing |
+| Silicone cable | ✅ | ✅ | None |
+| NdFeB magnets | ✅ | ✅ | None |
+| Bergquist thermal | ✅ | ✅ TML 0.05% | None |
+| MasterSil 323AO-LO | ✅ | ✅ | None |
+| Aeroglaze Z306 | ✅ | ✅ | — (this IS the coating) |
+| MG90S servo (fingers) | ✅ | ⚠️ | Replace for flight version |
 
 ---
 
-## Voorbereidingsstappen
+## Preparation Steps
 
-### Stap 1 — Buitenste reiniging (48u voor test)
-- Was alle onderdelen met IPA 99% (geen water)
-- Droog 24u in schone omgeving (stofvrij)
-- Geen vingerafdrukken — gebruik poedervrije handschoenen
+### Step 1 — Exterior cleaning (48 h before test)
+- Wash all parts with IPA 99% (no water)
+- Dry 24 h in a clean environment (dust-free)
+- No fingerprints — use powder-free gloves
 
-### Stap 2 — PCB coating
-- Spuit moteus PCB's met Aeroglaze Z306
-- 2 dunne lagen, 4u tussen lagen
-- Uitharden 24u bij kamertemperatuur
+### Step 2 — PCB coating
+- Spray moteus PCBs with Aeroglaze Z306
+- 2 thin layers, 4 h between layers
+- Cure 24 h at room temperature
 
-### Stap 3 — Batterij afdichting
-- Seal 16340 pakketten volledig in PEEK behuizing
-- MasterSil 323AO-LO op alle naden
-- 24u uitharden voor plaatsing
+### Step 3 — Battery sealing
+- Seal 16340 packs completely in PEEK housing
+- MasterSil 323AO-LO on all seams
+- Cure 24 h before installation
 
-### Stap 4 — Power-up volgorde (in vacuümkamer)
-1. Voeding via externe connectoren
-2. Wacht op druk stabilisatie (10⁻³ mbar minimum)
-3. Pico W #2 (safety) eerst aanzetten
-4. Wacht 30 seconden — thermische monitoring actief
-5. Pico W #1 aanzetten
-6. Pi5 als laatste
-7. Wacht 60 seconden — self-test doorlopen
+### Step 4 — Power-up sequence (in vacuum chamber)
+1. Power via external connectors
+2. Wait for pressure to stabilize (10⁻³ mbar minimum)
+3. Switch on Pico W #2 (safety) first
+4. Wait 30 seconds — thermal monitoring active
+5. Switch on Pico W #1
+6. Pi5 last
+7. Wait 60 seconds — run through the self-test
 
-### Stap 5 — Beweging test in vacuüm
-- Kleine bewegingen eerst (10% bereik)
-- Observeer MoS₂ lagers — geen vastlopen
-- Temperatuur monitoring kritisch — geen convectie!
-- Maximale motorbelasting lager dan in lucht
-
----
-
-## Thermisch Management in Vacuüm
-
-**KRITIEK:** In vacuüm verdwijnt warmte alleen via straling.
-Motoren worden significant warmer dan in lucht.
-
-- Maximale duty cycle: 50% in vacuüm (vs 80% in lucht)
-- Rust periode verplicht na elke beweging
-- Thermische shutdown limieten worden strenger:
-  - Waarschuwing: 45°C (vs 55°C in lucht)
-  - Stop: 60°C (vs 70°C in lucht)
+### Step 5 — Movement test in vacuum
+- Small movements first (10% range)
+- Observe MoS₂ bearings — no seizing
+- Temperature monitoring critical — no convection!
+- Maximum motor load lower than in air
 
 ---
 
-## Verboden Materialen in Vacuüm
+## Thermal Management in Vacuum
 
-❌ Olie / vet / smeer (verdampt, contamineert sensor)
-❌ Loctite 243 (borderline — vervangen door EP21TDCHT)
-❌ PLA, ABS, PETG (hoge outgassing)
-❌ TPU 95A (outgassing — vervangen door PEBA)
-❌ Gewone isopropanol (100% puur vereist)
-❌ Rubberen O-ringen (specifieke vacuüm-grade vereist)
+**CRITICAL:** In vacuum, heat leaves only by radiation.
+Motors get significantly hotter than in air.
+
+- Maximum duty cycle: 50% in vacuum (vs 80% in air)
+- Rest period mandatory after every movement
+- Thermal shutdown limits become stricter:
+  - Warning: 45°C (vs 55°C in air)
+  - Stop: 60°C (vs 70°C in air)
+
+---
+
+## Forbidden Materials in Vacuum
+
+❌ Oil / grease / lubricant (evaporates, contaminates sensor)
+❌ Loctite 243 (borderline — replace with EP21TDCHT)
+❌ PLA, ABS, PETG (high outgassing)
+❌ TPU 95A (outgassing — replace with PEBA)
+❌ Ordinary isopropanol (100% pure required)
+❌ Rubber O-rings (specific vacuum grade required)

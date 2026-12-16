@@ -1,20 +1,20 @@
 # ============================================================
 # CMB8LF v1 — main.py v6
 # Chrystal Moon Base · 8 Legged Freaks
-# Volledig herschreven voor brushless CAN bus architectuur
-# Platform: Raspberry Pi Pico W (×2) + Pi5 coördinatie
+# Completely rewritten for brushless CAN bus architecture
+# Platform: Raspberry Pi Pico W (×2) + Pi5 coordination
 # CC0 · Berechja Kerkdijk · 2026
 # ============================================================
-# PICO W #1 — CAN MASTER (dit bestand)
-#   - Wave gait coördinatie
-#   - moteus commando's via CAN
-#   - Sinter sequentie
-#   - Ontvangt high-level commando's van Pi5 via UART
+# PICO W #1 — CAN MASTER (this file)
+#   - Wave gait coordination
+#   - moteus commands via CAN
+#   - Sinter sequence
+#   - Receives high-level commands from Pi5 via UART
 #
-# PICO W #2 — SAFETY (apart bestand: safety_pico.py)
-#   - E-stop bewaking
-#   - Thermisch management
-#   - Spanning bewaking
+# PICO W #2 — SAFETY (separate file: safety_pico.py)
+#   - E-stop monitoring
+#   - Thermal management
+#   - Voltage monitoring
 #   - Web interface
 # ============================================================
 
@@ -22,7 +22,7 @@ import time
 import asyncio
 from machine import Pin, UART, I2C
 
-# ── LOKALE MODULES ────────────────────────────────────────────
+# ── LOCAL MODULES ────────────────────────────────────────────
 from config_v6   import (CAN_UART_TX, CAN_UART_RX, PI5_UART_TX,
                           PI5_UART_RX, LED_PIN, NODE_IDS, WAVE_ORDER,
                           WORK_POSITIONS, LIFT_HEIGHT, STEP_LENGTH)
@@ -44,9 +44,9 @@ print("\n[BOOT] CMB8LF v1 — v6 Brushless CAN Architecture")
 print("[BOOT] Pico W #1 — CAN Master · Wave Gait Controller")
 
 # ── CAN BUS ───────────────────────────────────────────────────
-# Canable USB-CAN adapter is verbonden met Pi5
-# Pico W communiceert met Pi5 via UART (commando's)
-# Alle moteus nodes zijn direct aangesloten op CAN bus via Pi5
+# Canable USB-CAN adapter is connected to the Pi5
+# Pico W communicates with Pi5 via UART (commands)
+# All moteus nodes are connected directly to the CAN bus via Pi5
 
 print("[INIT] Pi5 UART link...")
 pi5_uart = UART(0,
@@ -57,33 +57,33 @@ pi5_uart = UART(0,
 print("[INIT] Pi5 UART OK")
 
 # ── MOTEUS CONTROLLERS ────────────────────────────────────────
-# moteus r4.11 controllers worden aangestuurd via Pi5 CAN bus
-# Pico W geeft commando's aan Pi5 die naar moteus stuurt
-# Dit is de simplificatie voor het prototype:
-# Pi5 draait moteus Python library direct
+# moteus r4.11 controllers are driven via the Pi5 CAN bus
+# Pico W gives commands to Pi5, which sends them to moteus
+# This is the simplification for the prototype:
+# Pi5 runs the moteus Python library directly
 
-print("[INIT] Moteus node tabel laden...")
+print("[INIT] Loading moteus node table...")
 
-# Node ID schema: XY
-# X = been (1-8), hoofd=9
-# Y = positie (1=coxa/pan, 2=femur/tilt, 3=tibia, 4=palm AI)
+# Node ID scheme: XY
+# X = leg (1-8), head=9
+# Y = position (1=coxa/pan, 2=femur/tilt, 3=tibia, 4=palm AI)
 MOTEUS_NODES = {}
-for been in range(1, 9):
+for leg in range(1, 9):
     for pos in range(1, 4):
-        node_id = been * 10 + pos
+        node_id = leg * 10 + pos
         MOTEUS_NODES[node_id] = {
-            "been": been,
+            "leg": leg,
             "pos":  ["coxa", "femur", "tibia"][pos - 1],
             "online": False,
             "pos_deg": 0.0,
             "torque_nm": 0.0,
             "temp_c": 0.0,
         }
-# Hoofd
-MOTEUS_NODES[91] = {"been": 9, "pos": "pan",  "online": False}
-MOTEUS_NODES[92] = {"been": 9, "pos": "tilt", "online": False}
+# Head
+MOTEUS_NODES[91] = {"leg": 9, "pos": "pan",  "online": False}
+MOTEUS_NODES[92] = {"leg": 9, "pos": "tilt", "online": False}
 
-print(f"[INIT] {len(MOTEUS_NODES)} moteus nodes gedefinieerd")
+print(f"[INIT] {len(MOTEUS_NODES)} moteus nodes defined")
 
 # ── WAVE GAIT ─────────────────────────────────────────────────
 gait = WaveGait(
@@ -97,23 +97,23 @@ gait = WaveGait(
 # ── SINTER SEQUENCER ──────────────────────────────────────────
 sinter = SinterSequencer(pi5_uart=pi5_uart)
 
-# ── COMMANDO PARSER ───────────────────────────────────────────
+# ── COMMAND PARSER ───────────────────────────────────────────
 def parse_command(cmd: str) -> dict:
     """
-    Parseer commando's van Pi5 (of laptop via Pi5).
+    Parse commands from the Pi5 (or laptop via Pi5).
     
-    Formaat: COMMANDO:param1=val1,param2=val2
+    Format: COMMAND:param1=val1,param2=val2
     
-    Bekende commando's:
-      STAND              — stabiele staande positie
-      WALK:dir=1         — wave gait vooruit (dir=-1 achteruit)
+    Known commands:
+      STAND              — stable standing position
+      WALK:dir=1         — wave gait forward (dir=-1 backward)
       STOP               — stop gait
-      WORK               — werkstand (alle gewrichten vergrendeld)
-      SINTER:n=3         — sinter n lagen
-      GRIP:mode=box      — grijper mode (box/pincet/voet)
-      HOME               — alle gewrichten naar nulpositie
-      STATUS             — stuur status terug
-      NODE:id=11,pos=45  — stuur direct commando naar node
+      WORK               — work mode (all joints locked)
+      SINTER:n=3         — sinter n layers
+      GRIP:mode=box      — gripper mode (box/tweezer/foot)
+      HOME               — all joints to zero position
+      STATUS             — send status back
+      NODE:id=11,pos=45  — send command directly to node
     """
     parts = cmd.strip().split(":")
     action = parts[0].upper()
@@ -166,7 +166,7 @@ async def heartbeat_task():
         led.on()
         await asyncio.sleep_ms(2950)  # 3 sec interval
 
-# ── UART LUISTEREN ────────────────────────────────────────────
+# ── UART LISTENING ────────────────────────────────────────────
 async def uart_listen_task():
     buf = ""
     while True:
@@ -183,13 +183,13 @@ async def uart_listen_task():
 
 # ── STARTUP ───────────────────────────────────────────────────
 async def startup():
-    print("[STARTUP] Stand innemen...")
+    print("[STARTUP] Taking up stance...")
     await gait.stand()
     await asyncio.sleep_ms(500)
     blink(4)
     led.on()
-    print("[READY] CMB8LF v1 operationeel")
-    print("[READY] Wacht op commando's van Pi5")
+    print("[READY] CMB8LF v1 operational")
+    print("[READY] Waiting for commands from Pi5")
 
 # ── MAIN ──────────────────────────────────────────────────────
 async def main():
@@ -202,7 +202,7 @@ async def main():
 try:
     asyncio.run(main())
 except KeyboardInterrupt:
-    print("\n[STOP] Handmatige stop")
+    print("\n[STOP] Manual stop")
     gait.emergency_stop_sync()
     led.off()
 except Exception as e:

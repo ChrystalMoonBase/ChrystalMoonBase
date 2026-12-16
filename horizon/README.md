@@ -8,7 +8,7 @@ a physical law, it is stated explicitly.
 This folder collects the most exploratory CMB ideas. They are written to be *questioned
 and corrected*, not believed. Two chapters so far:
 
-1. **ISRU Cable Network & CMB Auger Tunnel-Mole** — linking the four Peary peaks.
+1. **ISRU Cable Network & CMB Auger Tunnel-Mole** — linking the four Peary peaks. (Updated 15 Dec 2026: cable design basis, north-pole resources and Auger design basis added; see contents.)
 2. **Hybrid Radiation Shielding (open question)** — could a superconducting magnet +
    passive layered dome ever help protect a habitat? Written as an honest open question;
    the most speculative item in the whole repo.
@@ -18,13 +18,16 @@ and corrected*, not believed. Two chapters so far:
 ```
 horizon/
 ├── HORIZON_ISRU_cable_network.md          # chapter 1 (English, repo)
+├── HORIZON_cable_design_basis.md           # DC power + communication + earth cable, aluminium, designed once
+├── HORIZON_north_pole_resources.md         # Peary: light, cold, composition, regolith, sources
 ├── HORIZON_magnetic_shield_question.md     # chapter 2 — hybrid shield (THEORETICAL ONLY)
-├── figures/
-│   ├── mesh_overview.svg           # Fig.1 — 4 Pods + communication mesh
-│   ├── worm_cross_section.svg      # Fig.2 — CMB Auger tunnel-mole, 2 zones
-│   ├── electrical_schematic.svg    # Fig.3 — cable build-up + Pod-to-Pod line
-│   └── factory_chain.svg           # Fig.4 — regolith→cable factory chain (F1-F4)
-└── _werkversie_NL/                 # Dutch working copies (not for publication)
+├── data_cable_ladder_dc_aluminium.csv      # software ladder behind the cable basis
+├── data_cable_voltage_regret.csv           # software voltage sandbox (minimax regret)
+└── figures/
+    ├── mesh_overview.svg           # Fig.1 — 4 Pods + communication mesh
+    ├── worm_cross_section.svg      # Fig.2 — CMB Auger tunnel-mole, 2 zones
+    ├── electrical_schematic.svg    # Fig.3 — cable build-up + Pod-to-Pod line
+    └── factory_chain.svg           # Fig.4 — regolith→cable factory chain (F1-F4)
 ```
 
 ## Chapter 2 in one paragraph — Hybrid Radiation Shielding

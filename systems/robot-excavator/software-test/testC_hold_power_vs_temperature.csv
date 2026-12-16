@@ -1,0 +1,301 @@
+env,T_env_K,eps_eff,T_hold_K,P_rad_W
+"PSR floor (<40 K, Diviner)",40.0,0.005,180.0,3.9428423934592
+"PSR floor (<40 K, Diviner)",40.0,0.005,185.0,4.40064670103865
+"PSR floor (<40 K, Diviner)",40.0,0.005,190.0,4.8971141702184005
+"PSR floor (<40 K, Diviner)",40.0,0.005,195.0,5.43436268568745
+"PSR floor (<40 K, Diviner)",40.0,0.005,200.0,6.01456660905984
+"PSR floor (<40 K, Diviner)",40.0,0.005,205.0,6.63995677887465
+"PSR floor (<40 K, Diviner)",40.0,0.005,210.0,7.3128205105960005
+"PSR floor (<40 K, Diviner)",40.0,0.005,215.0,8.03550159661305
+"PSR floor (<40 K, Diviner)",40.0,0.005,220.0,8.81040030624
+"PSR floor (<40 K, Diviner)",40.0,0.005,225.0,9.63997338571609
+"PSR floor (<40 K, Diviner)",40.0,0.005,230.0,10.5267340582056
+"PSR floor (<40 K, Diviner)",40.0,0.005,235.0,11.47325202379785
+"PSR floor (<40 K, Diviner)",40.0,0.005,240.0,12.4821534595072
+"PSR floor (<40 K, Diviner)",40.0,0.005,245.0,13.55612101927305
+"PSR floor (<40 K, Diviner)",40.0,0.005,250.0,14.69789383395984
+"PSR floor (<40 K, Diviner)",40.0,0.005,255.0,15.91026751135705
+"PSR floor (<40 K, Diviner)",40.0,0.005,260.0,17.1960941361792
+"PSR floor (<40 K, Diviner)",40.0,0.005,265.0,18.55828227006585
+"PSR floor (<40 K, Diviner)",40.0,0.005,270.0,19.9997969515816
+"PSR floor (<40 K, Diviner)",40.0,0.005,275.0,21.52365969621609
+"PSR floor (<40 K, Diviner)",40.0,0.005,280.0,23.132948496384
+"PSR floor (<40 K, Diviner)",40.0,0.005,285.0,24.83079782142505
+"PSR floor (<40 K, Diviner)",40.0,0.005,290.0,26.620398617604
+"PSR floor (<40 K, Diviner)",40.0,0.005,295.0,28.50499830811065
+"PSR floor (<40 K, Diviner)",40.0,0.005,300.0,30.48790079305984
+"PSR floor (<40 K, Diviner)",40.0,0.02,180.0,15.7713695738368
+"PSR floor (<40 K, Diviner)",40.0,0.02,185.0,17.6025868041546
+"PSR floor (<40 K, Diviner)",40.0,0.02,190.0,19.588456680873602
+"PSR floor (<40 K, Diviner)",40.0,0.02,195.0,21.7374507427498
+"PSR floor (<40 K, Diviner)",40.0,0.02,200.0,24.05826643623936
+"PSR floor (<40 K, Diviner)",40.0,0.02,205.0,26.5598271154986
+"PSR floor (<40 K, Diviner)",40.0,0.02,210.0,29.251282042384002
+"PSR floor (<40 K, Diviner)",40.0,0.02,215.0,32.1420063864522
+"PSR floor (<40 K, Diviner)",40.0,0.02,220.0,35.24160122496
+"PSR floor (<40 K, Diviner)",40.0,0.02,225.0,38.55989354286436
+"PSR floor (<40 K, Diviner)",40.0,0.02,230.0,42.1069362328224
+"PSR floor (<40 K, Diviner)",40.0,0.02,235.0,45.8930080951914
+"PSR floor (<40 K, Diviner)",40.0,0.02,240.0,49.9286138380288
+"PSR floor (<40 K, Diviner)",40.0,0.02,245.0,54.2244840770922
+"PSR floor (<40 K, Diviner)",40.0,0.02,250.0,58.79157533583936
+"PSR floor (<40 K, Diviner)",40.0,0.02,255.0,63.6410700454282
+"PSR floor (<40 K, Diviner)",40.0,0.02,260.0,68.7843765447168
+"PSR floor (<40 K, Diviner)",40.0,0.02,265.0,74.2331290802634
+"PSR floor (<40 K, Diviner)",40.0,0.02,270.0,79.9991878063264
+"PSR floor (<40 K, Diviner)",40.0,0.02,275.0,86.09463878486436
+"PSR floor (<40 K, Diviner)",40.0,0.02,280.0,92.531793985536
+"PSR floor (<40 K, Diviner)",40.0,0.02,285.0,99.3231912857002
+"PSR floor (<40 K, Diviner)",40.0,0.02,290.0,106.481594470416
+"PSR floor (<40 K, Diviner)",40.0,0.02,295.0,114.0199932324426
+"PSR floor (<40 K, Diviner)",40.0,0.02,300.0,121.95160317223936
+"PSR floor (<40 K, Diviner)",40.0,0.05,180.0,39.428423934592
+"PSR floor (<40 K, Diviner)",40.0,0.05,185.0,44.0064670103865
+"PSR floor (<40 K, Diviner)",40.0,0.05,190.0,48.971141702184
+"PSR floor (<40 K, Diviner)",40.0,0.05,195.0,54.3436268568745
+"PSR floor (<40 K, Diviner)",40.0,0.05,200.0,60.1456660905984
+"PSR floor (<40 K, Diviner)",40.0,0.05,205.0,66.3995677887465
+"PSR floor (<40 K, Diviner)",40.0,0.05,210.0,73.12820510595999
+"PSR floor (<40 K, Diviner)",40.0,0.05,215.0,80.3550159661305
+"PSR floor (<40 K, Diviner)",40.0,0.05,220.0,88.1040030624
+"PSR floor (<40 K, Diviner)",40.0,0.05,225.0,96.3997338571609
+"PSR floor (<40 K, Diviner)",40.0,0.05,230.0,105.267340582056
+"PSR floor (<40 K, Diviner)",40.0,0.05,235.0,114.73252023797849
+"PSR floor (<40 K, Diviner)",40.0,0.05,240.0,124.821534595072
+"PSR floor (<40 K, Diviner)",40.0,0.05,245.0,135.5612101927305
+"PSR floor (<40 K, Diviner)",40.0,0.05,250.0,146.9789383395984
+"PSR floor (<40 K, Diviner)",40.0,0.05,255.0,159.10267511357048
+"PSR floor (<40 K, Diviner)",40.0,0.05,260.0,171.960941361792
+"PSR floor (<40 K, Diviner)",40.0,0.05,265.0,185.58282270065848
+"PSR floor (<40 K, Diviner)",40.0,0.05,270.0,199.99796951581598
+"PSR floor (<40 K, Diviner)",40.0,0.05,275.0,215.2365969621609
+"PSR floor (<40 K, Diviner)",40.0,0.05,280.0,231.32948496384
+"PSR floor (<40 K, Diviner)",40.0,0.05,285.0,248.30797821425048
+"PSR floor (<40 K, Diviner)",40.0,0.05,290.0,266.20398617604
+"PSR floor (<40 K, Diviner)",40.0,0.05,295.0,285.0499830811065
+"PSR floor (<40 K, Diviner)",40.0,0.05,300.0,304.8790079305984
+"PSR floor (<40 K, Diviner)",40.0,0.1,180.0,78.856847869184
+"PSR floor (<40 K, Diviner)",40.0,0.1,185.0,88.012934020773
+"PSR floor (<40 K, Diviner)",40.0,0.1,190.0,97.942283404368
+"PSR floor (<40 K, Diviner)",40.0,0.1,195.0,108.687253713749
+"PSR floor (<40 K, Diviner)",40.0,0.1,200.0,120.2913321811968
+"PSR floor (<40 K, Diviner)",40.0,0.1,205.0,132.799135577493
+"PSR floor (<40 K, Diviner)",40.0,0.1,210.0,146.25641021191998
+"PSR floor (<40 K, Diviner)",40.0,0.1,215.0,160.710031932261
+"PSR floor (<40 K, Diviner)",40.0,0.1,220.0,176.2080061248
+"PSR floor (<40 K, Diviner)",40.0,0.1,225.0,192.7994677143218
+"PSR floor (<40 K, Diviner)",40.0,0.1,230.0,210.534681164112
+"PSR floor (<40 K, Diviner)",40.0,0.1,235.0,229.46504047595698
+"PSR floor (<40 K, Diviner)",40.0,0.1,240.0,249.643069190144
+"PSR floor (<40 K, Diviner)",40.0,0.1,245.0,271.122420385461
+"PSR floor (<40 K, Diviner)",40.0,0.1,250.0,293.9578766791968
+"PSR floor (<40 K, Diviner)",40.0,0.1,255.0,318.20535022714097
+"PSR floor (<40 K, Diviner)",40.0,0.1,260.0,343.921882723584
+"PSR floor (<40 K, Diviner)",40.0,0.1,265.0,371.16564540131697
+"PSR floor (<40 K, Diviner)",40.0,0.1,270.0,399.99593903163196
+"PSR floor (<40 K, Diviner)",40.0,0.1,275.0,430.4731939243218
+"PSR floor (<40 K, Diviner)",40.0,0.1,280.0,462.65896992768
+"PSR floor (<40 K, Diviner)",40.0,0.1,285.0,496.61595642850097
+"PSR floor (<40 K, Diviner)",40.0,0.1,290.0,532.40797235208
+"PSR floor (<40 K, Diviner)",40.0,0.1,295.0,570.099966162213
+"PSR floor (<40 K, Diviner)",40.0,0.1,300.0,609.7580158611968
+"equator night (~95 K, Diviner)",95.0,0.005,180.0,3.64580906582695
+"equator night (~95 K, Diviner)",95.0,0.005,185.0,4.1036133734064
+"equator night (~95 K, Diviner)",95.0,0.005,190.0,4.60008084258615
+"equator night (~95 K, Diviner)",95.0,0.005,195.0,5.1373293580552
+"equator night (~95 K, Diviner)",95.0,0.005,200.0,5.71753328142759
+"equator night (~95 K, Diviner)",95.0,0.005,205.0,6.3429234512424
+"equator night (~95 K, Diviner)",95.0,0.005,210.0,7.01578718296375
+"equator night (~95 K, Diviner)",95.0,0.005,215.0,7.7384682689808
+"equator night (~95 K, Diviner)",95.0,0.005,220.0,8.51336697860775
+"equator night (~95 K, Diviner)",95.0,0.005,225.0,9.34294005808384
+"equator night (~95 K, Diviner)",95.0,0.005,230.0,10.22970073057335
+"equator night (~95 K, Diviner)",95.0,0.005,235.0,11.1762186961656
+"equator night (~95 K, Diviner)",95.0,0.005,240.0,12.18512013187495
+"equator night (~95 K, Diviner)",95.0,0.005,245.0,13.2590876916408
+"equator night (~95 K, Diviner)",95.0,0.005,250.0,14.400860506327591
+"equator night (~95 K, Diviner)",95.0,0.005,255.0,15.613234183724801
+"equator night (~95 K, Diviner)",95.0,0.005,260.0,16.89906080854695
+"equator night (~95 K, Diviner)",95.0,0.005,265.0,18.2612489424336
+"equator night (~95 K, Diviner)",95.0,0.005,270.0,19.70276362394935
+"equator night (~95 K, Diviner)",95.0,0.005,275.0,21.22662636858384
+"equator night (~95 K, Diviner)",95.0,0.005,280.0,22.83591516875175
+"equator night (~95 K, Diviner)",95.0,0.005,285.0,24.533764493792802
+"equator night (~95 K, Diviner)",95.0,0.005,290.0,26.32336528997175
+"equator night (~95 K, Diviner)",95.0,0.005,295.0,28.2079649804784
+"equator night (~95 K, Diviner)",95.0,0.005,300.0,30.19086746542759
+"equator night (~95 K, Diviner)",95.0,0.02,180.0,14.5832362633078
+"equator night (~95 K, Diviner)",95.0,0.02,185.0,16.4144534936256
+"equator night (~95 K, Diviner)",95.0,0.02,190.0,18.4003233703446
+"equator night (~95 K, Diviner)",95.0,0.02,195.0,20.5493174322208
+"equator night (~95 K, Diviner)",95.0,0.02,200.0,22.87013312571036
+"equator night (~95 K, Diviner)",95.0,0.02,205.0,25.3716938049696
+"equator night (~95 K, Diviner)",95.0,0.02,210.0,28.063148731855
+"equator night (~95 K, Diviner)",95.0,0.02,215.0,30.9538730759232
+"equator night (~95 K, Diviner)",95.0,0.02,220.0,34.053467914431
+"equator night (~95 K, Diviner)",95.0,0.02,225.0,37.37176023233536
+"equator night (~95 K, Diviner)",95.0,0.02,230.0,40.9188029222934
+"equator night (~95 K, Diviner)",95.0,0.02,235.0,44.7048747846624
+"equator night (~95 K, Diviner)",95.0,0.02,240.0,48.7404805274998
+"equator night (~95 K, Diviner)",95.0,0.02,245.0,53.0363507665632
+"equator night (~95 K, Diviner)",95.0,0.02,250.0,57.603442025310365
+"equator night (~95 K, Diviner)",95.0,0.02,255.0,62.452936734899204
+"equator night (~95 K, Diviner)",95.0,0.02,260.0,67.5962432341878
+"equator night (~95 K, Diviner)",95.0,0.02,265.0,73.0449957697344
+"equator night (~95 K, Diviner)",95.0,0.02,270.0,78.8110544957974
+"equator night (~95 K, Diviner)",95.0,0.02,275.0,84.90650547433536
+"equator night (~95 K, Diviner)",95.0,0.02,280.0,91.343660675007
+"equator night (~95 K, Diviner)",95.0,0.02,285.0,98.13505797517121
+"equator night (~95 K, Diviner)",95.0,0.02,290.0,105.293461159887
+"equator night (~95 K, Diviner)",95.0,0.02,295.0,112.8318599219136
+"equator night (~95 K, Diviner)",95.0,0.02,300.0,120.76346986171036
+"equator night (~95 K, Diviner)",95.0,0.05,180.0,36.4580906582695
+"equator night (~95 K, Diviner)",95.0,0.05,185.0,41.036133734064
+"equator night (~95 K, Diviner)",95.0,0.05,190.0,46.0008084258615
+"equator night (~95 K, Diviner)",95.0,0.05,195.0,51.373293580552
+"equator night (~95 K, Diviner)",95.0,0.05,200.0,57.1753328142759
+"equator night (~95 K, Diviner)",95.0,0.05,205.0,63.429234512423996
+"equator night (~95 K, Diviner)",95.0,0.05,210.0,70.1578718296375
+"equator night (~95 K, Diviner)",95.0,0.05,215.0,77.384682689808
+"equator night (~95 K, Diviner)",95.0,0.05,220.0,85.1336697860775
+"equator night (~95 K, Diviner)",95.0,0.05,225.0,93.4294005808384
+"equator night (~95 K, Diviner)",95.0,0.05,230.0,102.2970073057335
+"equator night (~95 K, Diviner)",95.0,0.05,235.0,111.762186961656
+"equator night (~95 K, Diviner)",95.0,0.05,240.0,121.8512013187495
+"equator night (~95 K, Diviner)",95.0,0.05,245.0,132.590876916408
+"equator night (~95 K, Diviner)",95.0,0.05,250.0,144.0086050632759
+"equator night (~95 K, Diviner)",95.0,0.05,255.0,156.132341837248
+"equator night (~95 K, Diviner)",95.0,0.05,260.0,168.9906080854695
+"equator night (~95 K, Diviner)",95.0,0.05,265.0,182.612489424336
+"equator night (~95 K, Diviner)",95.0,0.05,270.0,197.0276362394935
+"equator night (~95 K, Diviner)",95.0,0.05,275.0,212.2662636858384
+"equator night (~95 K, Diviner)",95.0,0.05,280.0,228.35915168751748
+"equator night (~95 K, Diviner)",95.0,0.05,285.0,245.337644937928
+"equator night (~95 K, Diviner)",95.0,0.05,290.0,263.23365289971747
+"equator night (~95 K, Diviner)",95.0,0.05,295.0,282.07964980478397
+"equator night (~95 K, Diviner)",95.0,0.05,300.0,301.9086746542759
+"equator night (~95 K, Diviner)",95.0,0.1,180.0,72.916181316539
+"equator night (~95 K, Diviner)",95.0,0.1,185.0,82.072267468128
+"equator night (~95 K, Diviner)",95.0,0.1,190.0,92.001616851723
+"equator night (~95 K, Diviner)",95.0,0.1,195.0,102.746587161104
+"equator night (~95 K, Diviner)",95.0,0.1,200.0,114.3506656285518
+"equator night (~95 K, Diviner)",95.0,0.1,205.0,126.85846902484799
+"equator night (~95 K, Diviner)",95.0,0.1,210.0,140.315743659275
+"equator night (~95 K, Diviner)",95.0,0.1,215.0,154.769365379616
+"equator night (~95 K, Diviner)",95.0,0.1,220.0,170.267339572155
+"equator night (~95 K, Diviner)",95.0,0.1,225.0,186.8588011616768
+"equator night (~95 K, Diviner)",95.0,0.1,230.0,204.594014611467
+"equator night (~95 K, Diviner)",95.0,0.1,235.0,223.524373923312
+"equator night (~95 K, Diviner)",95.0,0.1,240.0,243.702402637499
+"equator night (~95 K, Diviner)",95.0,0.1,245.0,265.181753832816
+"equator night (~95 K, Diviner)",95.0,0.1,250.0,288.0172101265518
+"equator night (~95 K, Diviner)",95.0,0.1,255.0,312.264683674496
+"equator night (~95 K, Diviner)",95.0,0.1,260.0,337.981216170939
+"equator night (~95 K, Diviner)",95.0,0.1,265.0,365.224978848672
+"equator night (~95 K, Diviner)",95.0,0.1,270.0,394.055272478987
+"equator night (~95 K, Diviner)",95.0,0.1,275.0,424.5325273716768
+"equator night (~95 K, Diviner)",95.0,0.1,280.0,456.71830337503496
+"equator night (~95 K, Diviner)",95.0,0.1,285.0,490.675289875856
+"equator night (~95 K, Diviner)",95.0,0.1,290.0,526.4673057994349
+"equator night (~95 K, Diviner)",95.0,0.1,295.0,564.1592996095679
+"equator night (~95 K, Diviner)",95.0,0.1,300.0,603.8173493085518
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,180.0,2.5060694204416
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,185.0,2.96387372802105
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,190.0,3.4603411972008002
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,195.0,3.9975897126698503
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,200.0,4.57779363604224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,205.0,5.2031838058570505
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,210.0,5.8760475375784
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,215.0,6.59872862359545
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,220.0,7.3736273332224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,225.0,8.20320041269849
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,230.0,9.089961085188
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,235.0,10.036479050780251
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,240.0,11.0453804864896
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,245.0,12.11934804625545
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,250.0,13.26112086094224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,255.0,14.47349453833945
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,260.0,15.7593211631616
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,265.0,17.12150929704825
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,270.0,18.563023978564
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,275.0,20.08688672319849
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,280.0,21.6961755233664
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,285.0,23.39402484840745
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,290.0,25.1836256445864
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,295.0,27.06822533509305
+"equator night (~140 K, NASA LRO sheet)",140.0,0.005,300.0,29.05112782004224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,180.0,10.0242776817664
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,185.0,11.8554949120842
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,190.0,13.841364788803201
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,195.0,15.990358850679401
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,200.0,18.31117454416896
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,205.0,20.812735223428202
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,210.0,23.5041901503136
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,215.0,26.3949144943818
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,220.0,29.4945093328896
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,225.0,32.81280165079396
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,230.0,36.359844340752
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,235.0,40.145916203121004
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,240.0,44.1815219459584
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,245.0,48.4773921850218
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,250.0,53.04448344376896
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,255.0,57.8939781533578
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,260.0,63.0372846526464
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,265.0,68.486037188193
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,270.0,74.252095914256
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,275.0,80.34754689279396
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,280.0,86.7847020934656
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,285.0,93.5760993936298
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,290.0,100.7345025783456
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,295.0,108.2729013403722
+"equator night (~140 K, NASA LRO sheet)",140.0,0.02,300.0,116.20451128016896
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,180.0,25.060694204416
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,185.0,29.6387372802105
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,190.0,34.603411972008
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,195.0,39.9758971266985
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,200.0,45.7779363604224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,205.0,52.0318380585705
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,210.0,58.760475375784
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,215.0,65.9872862359545
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,220.0,73.736273332224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,225.0,82.0320041269849
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,230.0,90.89961085188
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,235.0,100.3647905078025
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,240.0,110.453804864896
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,245.0,121.1934804625545
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,250.0,132.6112086094224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,255.0,144.7349453833945
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,260.0,157.593211631616
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,265.0,171.2150929704825
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,270.0,185.63023978564
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,275.0,200.8688672319849
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,280.0,216.961755233664
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,285.0,233.9402484840745
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,290.0,251.836256445864
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,295.0,270.68225335093047
+"equator night (~140 K, NASA LRO sheet)",140.0,0.05,300.0,290.5112782004224
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,180.0,50.121388408832
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,185.0,59.277474560421
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,190.0,69.206823944016
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,195.0,79.951794253397
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,200.0,91.5558727208448
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,205.0,104.063676117141
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,210.0,117.520950751568
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,215.0,131.974572471909
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,220.0,147.472546664448
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,225.0,164.0640082539698
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,230.0,181.79922170376
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,235.0,200.729581015605
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,240.0,220.907609729792
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,245.0,242.386960925109
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,250.0,265.2224172188448
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,255.0,289.469890766789
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,260.0,315.186423263232
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,265.0,342.430185940965
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,270.0,371.26047957128
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,275.0,401.7377344639698
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,280.0,433.923510467328
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,285.0,467.880496968149
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,290.0,503.672512891728
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,295.0,541.3645067018609
+"equator night (~140 K, NASA LRO sheet)",140.0,0.1,300.0,581.0225564008448

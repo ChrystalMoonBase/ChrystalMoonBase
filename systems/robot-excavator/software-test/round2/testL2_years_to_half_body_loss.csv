@@ -1,0 +1,25 @@
+config,hazard_per_interface_per_year,years_to_50pct_body_loss
+"wheels, magnetic coupling, no arm",0.0,1155.2
+"wheels, magnetic coupling, no arm",0.0,385.1
+"wheels, magnetic coupling, no arm",0.0,115.5
+"wheels, magnetic coupling, no arm",0.0,38.5
+"wheels, magnetic coupling, with arm hatch",0.0,192.5
+"wheels, magnetic coupling, with arm hatch",0.0,64.2
+"wheels, magnetic coupling, with arm hatch",0.0,19.3
+"wheels, magnetic coupling, with arm hatch",0.0,6.4
+"wheels, rotating seals + connectors",0.0,55.0
+"wheels, rotating seals + connectors",0.0,18.3
+"wheels, rotating seals + connectors",0.0,5.5
+"wheels, rotating seals + connectors",0.0,1.8
+"legs, rotating hip seals (8 legs)",0.0,41.3
+"legs, rotating hip seals (8 legs)",0.0,13.8
+"legs, rotating hip seals (8 legs)",0.0,4.1
+"legs, rotating hip seals (8 legs)",0.0,1.4
+"legs, magnetic-coupled hips",0.0,433.2
+"legs, magnetic-coupled hips",0.0,144.4
+"legs, magnetic-coupled hips",0.0,43.3
+"legs, magnetic-coupled hips",0.0,14.4
+"tracks, sprocket drive through wall",0.0,150.7
+"tracks, sprocket drive through wall",0.0,50.2
+"tracks, sprocket drive through wall",0.0,15.1
+"tracks, sprocket drive through wall",0.0,5.0

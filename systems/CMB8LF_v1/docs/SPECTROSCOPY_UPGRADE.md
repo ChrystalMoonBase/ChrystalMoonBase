@@ -1,82 +1,82 @@
-# CMB8LF Prototype — Spectroscopische Sensor Suite
-## Gelaagde Materiaalanalyse voor ISRU Optimalisatie
+# CMB8LF Prototype — Spectroscopic Sensor Suite
+## Layered Material Analysis for ISRU Optimization
 **CC0 · Chrystal Moon Base · 2026**
 
 ---
 
 ## Concept
 
-Drie complementaire spectroscopische sensoren op twee niveaus:
+Three complementary spectroscopic sensors on two levels:
 
 ```
-MACRO (hoofd)     HSI hyperspectrale camera → scenescan → SLAM kaart
-                  "Waar is interessant materiaal?"
+MACRO (head)      HSI hyperspectral camera → scene scan → SLAM map
+                  "Where is interesting material?"
 
-TACTIEL (palm)    SWIR spectrometer → pre-sinter check
-                  "Is het veilig en goed om hier te sinteren?"
+TACTILE (palm)    SWIR spectrometer → pre-sinter check
+                  "Is it safe and good to sinter here?"
 
-ATOMAIR (palm)    Micro-LIBS → oxidesamenstelling
-                  "Wat zit er exact in dit materiaal?"
-                  → past sinterprotocol real-time aan
+ATOMIC (palm)      Micro-LIBS → oxide composition
+                  "What exactly is in this material?"
+                  → adapts sinter protocol in real time
 ```
 
 ---
 
-## Sensor 1 — Macro: Hyperspectrale Camera (HSI)
+## Sensor 1 — Macro: Hyperspectral Camera (HSI)
 
-| Parameter | Waarde |
+| Parameter | Value |
 |---|---|
 | Hardware | Ximea xiSpec / Imec mosaic snapshot sensor |
-| Spectral range | ~470-900nm (zichtbaar + nabij-IR) |
-| Interface | USB3 rechtstreeks op Pi5 |
-| Massa | <30 gram |
-| Positie | Hoofd — naast RPLIDAR A1M8 |
-| Processing | Pi5 lokaal — spectrale unmixing |
+| Spectral range | ~470-900nm (visible + near-IR) |
+| Interface | USB3 directly on the Pi5 |
+| Mass | <30 grams |
+| Position | Head — next to RPLIDAR A1M8 |
+| Processing | Pi5 local — spectral unmixing |
 
-**Output naar SLAM:**
-- Mineralogische kaart per cameraframe
-- Ijs-detectie zones (hoge ISRU prioriteit)
-- Ilmeniet zones (zuurstofextractie potentieel)
-- Anorthosiet zones (beste sinterlocaties)
+**Output to SLAM:**
+- Mineralogical map per camera frame
+- Ice-detection zones (high ISRU priority)
+- Ilmenite zones (oxygen-extraction potential)
+- Anorthosite zones (best sintering locations)
 
 ---
 
-## Sensor 2 — Tactiel: SWIR MEMS-FPI Spectrometer
+## Sensor 2 — Tactile: SWIR MEMS-FPI Spectrometer
 
-| Parameter | Waarde |
+| Parameter | Value |
 |---|---|
 | Hardware | Hamamatsu C15713 (MEMS Fabry-Perot + InGaAs) of trinamiX NIR/SWIR |
-| Spectral range | 1150-2150nm (instelbaar) — gebruik 1500-1850nm |
-| Interface | SPI + I2C controle naar Palm RP2350 |
-| Massa | ~20 gram |
-| Positie | Laser palm — naast laserboringen |
+| Spectral range | 1150-2150nm (adjustable) — use 1500-1850nm |
+| Interface | SPI + I2C control to Palm RP2350 |
+| Mass | ~20 grams |
+| Position | Laser palm — next to the laser bores |
 
-**Detectie:**
-- H2O moleculair waterijs (absorptie 1490nm + 1820nm)
-- OH-groepen (1380nm + 1410nm)
-- Feldspar textuur (1550nm + 1750nm)
-- Pyroxeen (1650nm + 1900nm)
+**Detection:**
+- H2O molecular water ice (absorption 1490nm + 1820nm)
+- OH groups (1380nm + 1410nm)
+- Feldspar texture (1550nm + 1750nm)
+- Pyroxene (1650nm + 1900nm)
 
-**Pre-sinter beslissing:**
-- IJsaanwezig? → Aangepast protocol (geen directe hitte op ijs)
-- Vochtig? → Langere pre-heat fase
-- Feldspaat aanwezig? → Standaard Peary protocol
+**Pre-sinter decision:**
+- Ice present? → Adapted protocol (no direct heat on ice)
+- Moist? → Longer pre-heat phase
+- Feldspar present? → Standard Peary protocol
 
 ---
 
-## Sensor 3 — Atomair: Micro-LIBS Spectrometer
+## Sensor 3 — Atomic: Micro-LIBS Spectrometer
 
-| Parameter | Waarde |
+| Parameter | Value |
 |---|---|
 | Hardware | Hamamatsu C12880MA micro-spectrometer |
 | Spectral range | 340-850nm · 288 pixels |
-| Massa | 5 gram |
-| Interface | SPI + GPIO trigger naar Palm RP2350 |
-| Positie | Laser palm |
+| Mass | 5 grams |
+| Interface | SPI + GPIO trigger to Palm RP2350 |
+| Position | Laser palm |
 
-**Gedetecteerde elementen → oxides:**
+**Detected elements → oxides:**
 
-| Element | Emissiegolflengten | Oxide |
+| Element | Emission wavelengths | Oxide |
 |---|---|---|
 | Si | 251.6, 288.2nm | SiO2 |
 | Al | 308.2, 309.3nm | Al2O3 |
@@ -85,56 +85,56 @@ ATOMAIR (palm)    Micro-LIBS → oxidesamenstelling
 | Mg | 279.6, 285.2nm | MgO |
 | Ti | 334.2, 337.3nm | TiO2 |
 
-**Real-time protocol aanpassing:**
+**Real-time protocol adaptation:**
 ```
-Meer Al2O3 → hogere smeltpunt → langere L1 puls
-Meer FeO   → meer NIR absorptie → kortere L1 puls
-Resultaat  → sinterprotocol automatisch geoptimaliseerd
+More Al2O3 → higher melting point → longer L1 pulse
+More FeO   → more NIR absorption → shorter L1 pulse
+Result     → sinter protocol optimised automatically
 ```
 
 ---
 
-## LIBS Laser Technische Noot
+## LIBS Laser Technical Note
 
-⚠ De bestaande 808nm 2W CW diode laser is NIET direct geschikt voor LIBS.
-LIBS vereist hoge piekvermogens (>100 kW) in nanoseconde pulsen.
+⚠ The existing 808nm 2W CW diode laser is NOT directly suitable for LIBS.
+LIBS requires high peak powers (>100 kW) in nanosecond pulses.
 
-**Aanpak voor prototype:**
-De laser palm driver PCB wordt uitgebreid met een pulsdriver
-(IXYS IXDD614 of gelijkwaardig) die korte microsecondepieken genereert.
-In vacuum is de plasmadrempel lager → hogere kans op succes.
+**Approach for prototype:**
+The laser palm driver PCB is extended with a pulse driver
+(IXYS IXDD614 or equivalent) that generates short microsecond peaks.
+In vacuum the plasma threshold is lower → higher chance of success.
 
-**Status:** Experimenteel concept — validatie vereist in fase 2.
-**Alternatief:** Dedicated LIBS laser module (apart budget, apart component).
+**Status:** Experimental concept — validation required in phase 2.
+**Alternative:** Dedicated LIBS laser module (separate budget, separate component).
 
 ---
 
-## CAN Bus Architectuur
+## CAN Bus Architecture
 
-Ruwe spectraaldata gaat NOOIT over de CAN bus.
+Raw spectral data NEVER goes over the CAN bus.
 
 ```
-Palm RP2350 interne verwerking:
-  SWIR spectrum (70 punten) → ijs/vocht beslissing → 3 booleans
-  LIBS spectrum (288 punten) → oxideberekening → 6 floats
+Palm RP2350 internal processing:
+  SWIR spectrum (70 points) → ice/moisture decision → 3 booleans
+  LIBS spectrum (288 points) → oxide calculation → 6 floats
 
-CAN bericht (max 40 bytes):
+CAN message (max 40 bytes):
   {"SiO2":45.2,"Al2O3":34.1,"CaO":12.3,"FeO":4.8,"ice":false,"l1_ms":280}
 ```
 
 ---
 
-## Massa en Kosten Impact
+## Mass and Cost Impact
 
-| Sensor | Massa | Geschatte prijs | Positie |
+| Sensor | Mass | Estimated price | Position |
 |---|---|---|---|
-| Ximea xiSpec HSI | <30g | €3.000-8.000 | Hoofd |
-| Hamamatsu C15713 SWIR | ~20g | €2.000-5.000 | Palm |
+| Ximea xiSpec HSI | <30g | €3,000-8,000 | Head |
+| Hamamatsu C15713 SWIR | ~20g | €2,000-5,000 | Palm |
 | Hamamatsu C12880MA LIBS | ~5g | €200-400 | Palm |
-| Bedrading en montage | ~10g | €50 | Verdeeld |
-| **Totaal extra** | **~65g** | **€5.250-13.450** | |
+| Wiring and mounting | ~10g | €50 | Distributed |
+| **Total extra** | **~65g** | **€5,250-13,450** | |
 
-**Totale massa impact: ~65g — verwaarloosbaar voor systeemprestaties.**
+**Total mass impact: ~65g — negligible for system performance.**
 
 ---
 

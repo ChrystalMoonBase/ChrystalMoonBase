@@ -25,7 +25,7 @@ The Pod does not carry humans. It does not need to return. It is intended to lan
 
 | Item | Quantity | Notes |
 |---|---|---|
-| CMB8LF octopod robots | 16 | 2 per garage, fully integrated sensors |
+| Robots (capacity) | up to 16 | 2 per garage; identical CMB8LF sinters plus Excavator and Ferries (mix is a wish, see `systems/robot-fleet/README.md`) |
 | Telescoping mast | 1 | Toray M55J CFRP, 5 segments, stowed ~9.7 m, deployed ~35 m |
 | Magnetic rotation bearing | 1 | AMB/PMB — frictionless azimuth tracking |
 | CIGS roll-out solar film | 1 | ~600 m² (2 arms × 9 m × 30 m), vertical, azimuth-tracking |
@@ -35,7 +35,7 @@ The Pod does not carry humans. It does not need to return. It is intended to lan
 | Base computer and power electronics | 1 | In central base plate |
 | Garages | 8 | 2.0 m × 2.0 m × 1.5 m each, 2 robots per garage |
 
-> **Why 16 robots?** The figure is derived from the Pod's own geometry, not chosen
+> **Why room for 16 robots?** (garage capacity; the actual mix is a wish.) The figure is derived from the Pod's own geometry, not chosen
 > abstractly: the Pod carries **8 garages**, each sized to hold **2 robots**, giving 16.
 > The number of garages, in turn, is bounded by what is plausibly achievable in mass and
 > volume for a single lunar delivery. So 16 is an honest first estimate set by "how many

@@ -1,5 +1,5 @@
 # CMB8LF Prototype — Supplier Contact Templates v6
-## Bestelmails voor alle kritieke componenten
+## Order emails for all critical components
 **CC0 · Chrystal Moon Base · 2026**
 
 ---
@@ -150,23 +150,23 @@ Berechja Kerkdijk
 ## Xometry Europe — PEEK-CF Print Service
 
 **Website:** xometry.eu
-**Use:** Voor onderdelen die eigen printer nog niet aankan
+**Use:** For parts that our own printer cannot handle yet
 
 ```
-Materiaal: PEEK-CF of PEEK (opgeven welke beschikbaar)
-Tolerantie: ±0.1mm op koppelingsgaten en laserboringen
-Oppervlak: Ra ≤ 1.6μm op alle glijdende vlakken
-Kwantiteit: 1 stuk per order (prototype)
+Material: PEEK-CF or PEEK (state which is available)
+Tolerance: ±0.1mm on coupling holes and laser bores
+Surface: Ra ≤ 1.6μm on all sliding surfaces
+Quantity: 1 piece per order (prototype)
 
-Bestanden uploaden: .STL of .STEP uit cad/ map
-Notitie bij bestelling:
+Files to upload: .STL or .STEP from the cad/ folder
+Note with order:
 "Lunar robotics research prototype — Chrystal Moon Base
-Vacuum-rated application — geen nareiniging met waterige vloeistoffen"
+Vacuum-rated application — no post-cleaning with aqueous liquids"
 ```
 
 ---
 
-## Intamsys — PEEK Printer (optie B)
+## Intamsys — PEEK Printer (option B)
 
 **Website:** intamsys.com
 **Product:** FUNMAT HT Enhanced

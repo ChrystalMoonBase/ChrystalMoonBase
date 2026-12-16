@@ -11,7 +11,7 @@
 
 The CMB8LF swarm operates on one fundamental principle: **no robot has a permanent role.**
 
-Every chassis is identical, and every robot carries the full capability set permanently built in — all sensors, the sintering laser, the annealing laser, communication, and power reception. A robot does not change *hardware* to change role; it changes *what it is told to do*. The AI — onboard and mast-based — continuously evaluates the current situation and assigns the optimal task to each of the 16 robots.
+Every chassis is identical, and every robot carries the full capability set permanently built in — all sensors, the sintering laser, the annealing laser, communication, and power reception. A robot does not change *hardware* to change role; it changes *what it is told to do*. The AI — onboard and mast-based — continuously evaluates the current situation and assigns the optimal task to each robot of the fleet.
 
 This is not a team of specialists. It is a team of generalists that can specialise instantly on demand — by task assignment, not by swapping parts.
 
@@ -21,7 +21,7 @@ This is not a team of specialists. It is a team of generalists that can speciali
 
 ## The Fleet
 
-**16 identical chassis per Pod.** All launched together, 2 per garage across 8 garages (see `../pod/overview.md`, "Why 16 robots"). Every robot carries the complete integrated capability set — no robot is missing any sense or function.
+**Identical sinter chassis (CMB8LF), up to 16 robots per Pod in total (garage capacity; the Excavator and Ferries take some of the places, mix is a wish).** All launched together, 2 per garage across 8 garages (see `../pod/overview.md`, "Why 16 robots"). Every robot carries the complete integrated capability set — no robot is missing any sense or function.
 
 **Roles are assigned, not installed.** Because sensing, sintering, and annealing are always present on every robot, "being a Watcher" or "being a sintering robot" is simply what task the swarm AI has currently given that robot — it can change in software, instantly, with no trip to the Pod and no part swap.
 
@@ -55,7 +55,7 @@ Any of the following task changes can happen at any time — in software, withou
 
 ---
 
-## The Watcher — EHBO, Researcher, and Surgeon
+## The Watcher — First aid, Researcher, and Surgeon
 
 The Watcher is the most versatile robot in the fleet. It operates simultaneously in three roles:
 
@@ -70,7 +70,7 @@ The Watcher is the most versatile robot in the fleet. It operates simultaneously
 
 The Watcher tells the CMB Excavator (see `../robot-excavator/README.md`) how deep the regolith is and where solid substrate begins. The Excavator does not guess — it works from Watcher data.
 
-### Role 2 — EHBO (continuous health monitoring)
+### Role 2 — First aid (continuous health monitoring)
 - Thermal imaging of all other robots — detects overheating components before failure
 - Joint inspection cameras — visual check of all leg joints and coupling interfaces
 - Vibration analysis — abnormal vibration patterns indicate developing mechanical problems
@@ -142,7 +142,7 @@ When solar power returns, the mast detects it first and sends a wake signal. Rob
 Real-time control of locomotion, laser/hand operation, and local fault response. Operates independently if mast communication is lost. Can sustain useful autonomous operation for several hours without coordination.
 
 ### Level 2 — Swarm Coordinator (mast-based computer)
-- Monitors all 16 robots simultaneously
+- Monitors all robots simultaneously
 - Assigns tasks and manages configuration changes
 - Aggregates Watcher data for quality assessment
 - Manages the spare-parts inventory (spare legs and modules)
@@ -197,12 +197,12 @@ CMB Excavators create a prepared path from the Pod to the intended centre of the
 Sintering robots follow the Excavators, fusing the prepared path into hard sintered regolith. This becomes the permanent access road — the first sintered surface beyond the Pod bloom leaves.
 
 **Step 3 — Protected locomotion:**
-From this point, all robots travel to and from the construction site on the hard sintered road. Never on loose regolith. This protects leg joints, coupling points, and sensors from dust ingress and abrasive wear — dramatically extending robot operational life.
+From this point, the sinter robots (CMB8LF) travel to and from the construction site on the hard sintered road, never on loose regolith. (The Excavator and the Ferries are built for loose ground: the Ferry is an all-terrain vehicle that never drives into a hole, see [`../robot-ferry/README.md`](../robot-ferry/README.md). The Excavator and Ferries also work faster than the sinters, so they are the first onto unprepared ground; the sinters set the pace, see [`../robot-fleet/README.md`](../robot-fleet/README.md).) This protects leg joints, coupling points, and sensors from dust ingress and abrasive wear — dramatically extending robot operational life.
 
 **Step 4 — Floor expansion:**
-From the road, construction expands outward. The Watcher scans terrain, the Excavator prepares sections, the sintering robots fuse them. Ring by ring, the 20-hectare floor grows — always with robots moving on hard sintered surface, never on loose dust.
+From the road, construction expands outward. The Watcher scans terrain, the Excavator prepares sections, the sintering robots fuse them. Ring by ring, the 20-hectare floor grows — with the sinter robots always moving on hard sintered surface, never on loose dust.
 
 **Why this order matters:**
 Robots that walk on loose regolith accumulate dust in every joint, every coupling point, every sensor aperture. The road-first approach means the most dust-sensitive period — early operations before any sintered surface exists — is minimised to only what is absolutely necessary for the Excavators doing their initial work.
 
-The Excavator bears the dust burden so the rest of the fleet does not have to.
+The Excavator (and the Ferries) bear the dust burden so the sinters do not have to.

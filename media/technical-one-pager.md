@@ -33,7 +33,7 @@ Earth visibility from the near-side rim appears continuous based on published or
 - Estimated operational robot radius: **2+ km** from mast base in vacuum (no atmospheric losses)
 
 **2. Robotic Execution Layer — CMB8LF (concept only)**
-- 16 octopod robots (CMB8LF), 2 per garage, ~250–350 kg each (rough estimate)
+- Up to 16 robots (garage capacity, 2 per garage): identical octopod sinters (CMB8LF, ~250–350 kg each, rough estimate) plus Excavator and Ferries; the mix is a wish
 - Identical head-less robots: two lasers (one sinters, one anneals, one per palm) and a fully integrated sensor suite; sintering, annealing and watching are software tasks, not hardware variants
 - Front two limbs intended as dual-function: legs in transit, arms carrying the two palm lasers (four-finger hands) and handling cargo
 - Leg-loss fault tolerance proposed: damaged leg discarded, AI recalculates gait for remaining legs

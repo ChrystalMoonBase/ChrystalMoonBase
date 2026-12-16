@@ -71,7 +71,7 @@ These estimates carry significant uncertainty. The actual operating point requir
 ## Why Not a Larger Laser?
 
 The total available power budget is ~104–143 kW. Most of this is needed for:
-- Robot charging (16 robots staggered): ~15 kW
+- Robot charging (sinters, up to 16 robots, staggered; the Excavator and Ferries do not use the laser): ~15 kW
 - Base computer, comms, BSM actuators: ~5 kW
 - Mast rotation and magnetic bearing: ~1 kW
 - Battery reserve charging: ~60+ kW surplus
@@ -90,7 +90,7 @@ The laser system is housed in the Pod base — the central, thermally insulated 
 
 ## BSM Distribution and Line-of-Sight Strategy
 
-Five BSMs at approximately 7 / 14 / 21 / 28 / 35 m serve 16 robots across a 2+ km operational radius. The mast AI selects the optimal BSM for each robot based on position and line-of-sight geometry. Robots with steerable GaAs receiver panels actively optimise angle of incidence as they move.
+Five BSMs at approximately 7 / 14 / 21 / 28 / 35 m serve the sinter robots across a 2+ km operational radius. The mast AI selects the optimal BSM for each robot based on position and line-of-sight geometry. Robots with steerable GaAs receiver panels actively optimise angle of incidence as they move.
 
 Power beaming is line-of-sight: a BSM can only power a robot it can "see." On the eroded, uneven Peary rim — ridges, slopes, debris — a clear line to every point inside a 2 km circle is **not** guaranteed. The strategy addresses this in three layers, of which the first two are design features and the third is a deliberate honest limit.
 

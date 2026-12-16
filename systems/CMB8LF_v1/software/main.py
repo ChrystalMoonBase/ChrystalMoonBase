@@ -47,26 +47,26 @@ for addr, name in [(PCA_A, 'A'), (PCA_B, 'B')]:
 
 active_drivers = [d for d in [drv_a, drv_b] if d is not None]
 
-# ── FAILSAFE (eerste — altijd) ────────────────────────────────────────────────
+# ── FAILSAFE (first — always) ────────────────────────────────────────────────
 failsafe = Failsafe(active_drivers)
-print("[INIT] Failsafe gereed")
+print("[INIT] Failsafe ready")
 
-# ── SPANNING WACHTER ──────────────────────────────────────────────────────────
+# ── VOLTAGE MONITOR ──────────────────────────────────────────────────────────
 try:
     adc = ADC(Pin(26))
     volt_watcher = VoltageWatcher(adc_pin=adc, failsafe=failsafe)
 except Exception:
     volt_watcher = VoltageWatcher(adc_pin=None, failsafe=failsafe)
 
-# ── POTEN ─────────────────────────────────────────────────────────────────────
-print("[INIT] Poten...")
+# ── LEGS ─────────────────────────────────────────────────────────────────────
+print("[INIT] Legs...")
 legs = {}
 for name, cfg in LEGS.items():
     try:
         leg = Leg(name, drv_a, drv_b, cfg, side=cfg[5], leg_type=cfg[6])
         legs[name] = leg
     except Exception as e:
-        print(f"[ERR] Poot {name}: {e}")
+        print(f"[ERR] Leg {name}: {e}")
 
 # ── GAIT ──────────────────────────────────────────────────────────────────────
 gait = GaitController(legs)
@@ -76,8 +76,8 @@ gait.movement_manager = MovementManager()
 limiter = DualRailServoLimiter(drv_a, drv_b)
 limiter.start_timer()
 
-# ── THERMISCH BEHEER ──────────────────────────────────────────────────────────
-print("[INIT] Thermisch beheer...")
+# ── THERMAL MANAGEMENT ──────────────────────────────────────────────────────────
+print("[INIT] Thermal management...")
 temp_sensor = DS18B20(TEMP_SENSOR_PIN)
 thermal = ThermalManager(
     i2c       = i2c0,
@@ -96,9 +96,9 @@ laser.off()
 print("[SELF-TEST] Start...")
 test_ok = run_self_test(active_drivers, legs)
 if not test_ok:
-    failsafe.trigger("self-test gefaald")
+    failsafe.trigger("self-test failed")
     blink(20, 80)
-    raise SystemExit("Self-test gefaald")
+    raise SystemExit("Self-test failed")
 
 # ── STAND + WIFI ──────────────────────────────────────────────────────────────
 gait.stand()
@@ -111,13 +111,13 @@ web.start_server()
 blink(4)
 led.on()
 
-print(f"\n[READY] CMB8LF v1 operationeel")
+print(f"\n[READY] CMB8LF v1 operational")
 print(f"[READY] http://{ip}/")
 volt_watcher.log()
 thermal.log()
 
 # ── MAIN LOOP ─────────────────────────────────────────────────────────────────
-VOLT_TICK = 50   # ~1 seconde
+VOLT_TICK = 50   # ~1 second
 tick = heartbeat = 0
 
 try:

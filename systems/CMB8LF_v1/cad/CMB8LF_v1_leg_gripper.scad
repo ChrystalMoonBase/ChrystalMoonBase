@@ -1,42 +1,42 @@
 // ============================================================
 // CMB8LF v1 — leg_gripper.scad
-// Grijper Been — Benen 1 + 2 (links + rechts)
-// Identiek aan standaard been MAAR tibia eindigt in laser palm
-// ipv standaard voetpad
+// Gripper Leg — Legs 1 + 2 (left + right)
+// Identical to standard leg BUT tibia ends in laser palm
+// instead of standard footpad
 // CC0 · Chrystal Moon Base · 2026
 // ============================================================
 // RENDER_PART:
-//   "coxa"         — heup (identiek aan standaard)
-//   "femur"        — bovenbeen (identiek aan standaard)
-//   "tibia_arm"    — onderbeen voor grijper (aangepast uiteinde)
-//   "palm_assembly"— laser palm + 4 vingers
-//   "full_arm"     — complete grijper been preview
+//   "coxa"         — hip (identical to standard)
+//   "femur"        — upper leg (identical to standard)
+//   "tibia_arm"    — lower leg for gripper (adapted end)
+//   "palm_assembly"— laser palm + 4 fingers
+//   "full_arm"     — complete gripper leg preview
 // ============================================================
 
 include <CMB8LF_v1_vacuum_config.scad>
-include <CMB8LF_v1_leg_standard.scad>  // hergebruik coxa + femur
+include <CMB8LF_v1_leg_standard.scad>  // reuse coxa + femur
 
 RENDER_PART = "full_arm";
 
-// ── TIBIA VOOR GRIJPER (aangepast uiteinde) ──────────────────
-// Identiek aan standaard tibia maar onderste 25mm
-// is een adapterplaat voor de palm koppeling
+// ── TIBIA FOR GRIPPER (adapted end) ──────────────────
+// Identical to standard tibia but lowest 25mm
+// is an adapter plate for the palm coupling
 module tibia_arm() {
     difference() {
-        // Zelfde buitenvorm als standaard tibia
+        // Same outer shape as the standard tibia
         rounded_box(TIBIA_OUT_W, TIBIA_OUT_D, TIBIA_L, r=3);
 
-        // Holle kern
+        // Hollow core
         translate([0, 0, PEEK_WALL])
         rounded_box(TIBIA_IN_W, TIBIA_IN_D,
                     TIBIA_L - PEEK_WALL + 1, r=2);
 
-        // Koppeling bovenkant (naar femur)
+        // Coupling top (to femur)
         translate([0, 0, TIBIA_L - COUPLING_H])
         cylinder(d=COUPLING_DIA + 2, h=COUPLING_H + 2);
 
-        // Palm koppeling onderkant (anders dan standaard voet)
-        // Palm gebruikt DEZELFDE bistabiele koppeling
+        // Palm coupling bottom (different from standard foot)
+        // Palm uses the SAME bistable coupling
         translate([0, 0, -1])
         cylinder(d=COUPLING_DIA + 2, h=COUPLING_H + 2);
 
@@ -54,31 +54,31 @@ module tibia_arm() {
 }
 
 // ── PALM KOPPELINGSADAPTER ────────────────────────────────────
-// Verbindt tibia met AL6061 palmkern
-// Overdraagt kracht + draait voor schild-wissel
+// Connects tibia to AL6061 palm core
+// Transfers force + rotates for shield swap
 module palm_adapter() {
     difference() {
         cylinder(d=COUPLING_DIA + 8, h=20);
-        // Koppelingsinterface bovenkant (naar tibia)
+        // Coupling interface top (to tibia)
         cylinder(d=COUPLING_DIA + 2, h=COUPLING_H + 1);
-        // Palm bevestiging onderkant (M3 × 4)
+        // Palm attachment bottom (M3 × 4)
         for (a = [0:90:270])
         rotate([0, 0, a])
         translate([PALM_W/3, 0, 15])
         cylinder(d=3.2, h=8);
-        // Kabelgoot door midden
+        // Cable channel through the middle
         cylinder(d=8, h=21);
     }
 }
 
-// ── COMPLETE GRIJPER BEEN PREVIEW ────────────────────────────
+// ── COMPLETE GRIPPER LEG PREVIEW ────────────────────────────
 module full_arm() {
     space = 20;
 
-    // TIBIA ARM (onderste been segment — aangepast)
+    // TIBIA ARM (lowest leg segment — adapted)
     color("DimGray") tibia_arm();
     color("Wheat", 0.4)
-    aerogel_mantel(TIBIA_OUT_W, TIBIA_OUT_D, TIBIA_L);
+    aerogel_jacket(TIBIA_OUT_W, TIBIA_OUT_D, TIBIA_L);
     color("SlateGray", 0.7)
     shield_with_grips(TIBIA_SH_W, TIBIA_SH_D, TIBIA_L,
                       TIBIA_OUT_W, TIBIA_OUT_D);
@@ -88,34 +88,34 @@ module full_arm() {
     color("Silver")
     palm_adapter();
 
-    // PALM + GRIJPER (uit palm_laser.scad)
+    // PALM + GRIPPER (from palm_laser.scad)
     translate([0, 0, -space - 20 - PALM_H])
     color("Silver", 0.9) {
-        // Palm kern (vereenvoudigd voor preview)
+        // Palm core (simplified for preview)
         rounded_box(PALM_W, PALM_D, PALM_H, r=4);
     }
 
-    // FEMUR (bovenbeen — identiek aan standaard)
+    // FEMUR (upper leg — identical to standard)
     translate([0, 0, TIBIA_L + space]) {
         color("DimGray") femur_bot();
         color("Wheat", 0.4)
-        aerogel_mantel(FEMUR_OUT_W, FEMUR_OUT_D, FEMUR_L);
+        aerogel_jacket(FEMUR_OUT_W, FEMUR_OUT_D, FEMUR_L);
         color("SlateGray", 0.7)
         shield_with_grips(FEMUR_SH_W, FEMUR_SH_D, FEMUR_L,
                           FEMUR_OUT_W, FEMUR_OUT_D);
     }
 
-    // COXA (heup — identiek aan standaard)
+    // COXA (hip — identical to standard)
     translate([0, 0, TIBIA_L + space + FEMUR_L + space]) {
         color("DimGray") coxa_bot();
         color("Wheat", 0.4)
-        aerogel_mantel(COXA_OUT_W, COXA_OUT_D, COXA_L);
+        aerogel_jacket(COXA_OUT_W, COXA_OUT_D, COXA_L);
         color("SlateGray", 0.7)
         shield_with_grips(COXA_SH_W, COXA_SH_D, COXA_L,
                           COXA_OUT_W, COXA_OUT_D);
     }
 
-    // Laser indicatoren (rood + groen)
+    // Laser indicators (red + green)
     translate([0, 0, -space - 20 - PALM_H - 8]) {
         color("Red",       0.8) translate([-LASER_SPACING/2, 0, 0]) cylinder(d=2.5, h=9);
         color("LimeGreen", 0.8) translate([ LASER_SPACING/2, 0, 0]) cylinder(d=2.5, h=9);

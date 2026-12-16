@@ -4,13 +4,13 @@
 // Gripper end-effector · Quick release · Laser indicators
 // ============================================================
 // RENDER MODES:
-//   MODE = "arm"      → gripper end-effector actief
-//   MODE = "leg"      → standaard voet actief
-//   MODE = "assembly" → volledig been + end-effector
-//   MODE = "test"     → gripper + QR testprint isolatie
+//   MODE = "arm"      → gripper end-effector active
+//   MODE = "leg"      → standard foot active
+//   MODE = "assembly" → full leg + end-effector
+//   MODE = "test"     → gripper + QR testprint isolation
 // ============================================================
 
-$fn = 24; // 24 test · 80 finale print
+$fn = 24; // 24 test · 80 final print
 
 MODE = "assembly";
 
@@ -24,11 +24,11 @@ ds3225_shaft   = 32.0; ds3225_shaft_d = 5.9; ds3225_mount = 28.0;
 ds3218_w       = 40.5; ds3218_d = 20.5; ds3218_h = 36.0;
 ds3218_shaft   = 30.0; ds3218_shaft_d = 5.9; ds3218_mount = 28.0;
 
-// ── LAGER: F688-2RS 8×16×5mm ─────────────────────────────────
+// ── BEARING: F688-2RS 8×16×5mm ─────────────────────────────────
 brg_od = 16.0; brg_id = 8.0; brg_h = 5.0; brg_tol = 0.1;
 
-// ── BEEN AFMETINGEN ───────────────────────────────────────────
-femur_len  = 134.0; // +12mm tov standaard been voor arm bereik
+// ── LEG DIMENSIONS ───────────────────────────────────────────
+femur_len  = 134.0; // +12mm vs standard leg for arm reach
 tibia_len  = 95.0;
 hip_offset = 18.0;
 
@@ -37,7 +37,7 @@ wall       = 5.0;
 armor_wall = 2.5;
 thermal_gap = 1.2;
 tol_fit    = 0.2;
-tol_snap   = 0.15; // PETG-CF · 0.15 per kant
+tol_snap   = 0.15; // PETG-CF · 0.15 per side
 heatset_d  = 3.2;
 heatset_dep = 6.0;
 m3_clear   = 3.4;
@@ -55,25 +55,25 @@ grip_servo_h   = 38.0;
 grip_jaw_len   = 45.0; // kaaklengte
 grip_jaw_w     = 18.0; // kaakbreedte
 grip_jaw_h     = 12.0; // kaakhoogte
-grip_open_ang  = 45;   // max openingshoek graden
-grip_finger_t  = 4.0;  // vingerwand dikte
+grip_open_ang  = 45;   // max opening angle in degrees
+grip_finger_t  = 4.0;  // finger wall thickness
 
 // ── QUICK RELEASE SPECS ───────────────────────────────────────
 qr_pin_d    = 3.2;
 qr_spring_w = 2.5;  // v1.1 fix: was 1.5mm
-qr_depth    = 14.0; // iets dieper dan standaard been
+qr_depth    = 14.0; // slightly deeper than standard leg
 qr_catch_d  = 4.5;
 qr_body_d   = 22.0; // body diameter QR connector
-qr_body_h   = 18.0; // body hoogte QR connector
-qr_pole     = 3;    // aantal vergrendelpennen (120° spacing)
+qr_body_h   = 18.0; // body height of QR connector
+qr_pole     = 3;    // number of locking pins (120° spacing)
 
 // ── LASER SPECS ───────────────────────────────────────────────
-laser_d     = 6.2;  // 6mm module + 0.2 speling
-laser_d_armor = 7.0; // venster in armor
+laser_d     = 6.2;  // 6mm module + 0.2 clearance
+laser_d_armor = 7.0; // window in armor
 laser_spacing = ds3218_d / 3;
 
 // ============================================================
-// HULP-MODULES
+// HELPER MODULES
 // ============================================================
 
 module m3_heatset(depth = heatset_dep) {
@@ -123,13 +123,13 @@ module dovetail_female(h=8) {
         ]);
 }
 
-// ── Quick release met 2.5mm veer + 45° fillet ────────────────
+// ── Quick release with 2.5mm spring + 45° fillet ────────────────
 module quick_release_slot() {
     translate([-qr_pin_d/2-tol_snap, 0, 0])
         cube([qr_pin_d+tol_snap*2, qr_depth, qr_pin_d+tol_snap*2]);
     translate([-qr_spring_w/2, 0, -qr_pin_d])
         cube([qr_spring_w, qr_depth, qr_pin_d*2]);
-    // 45° fillet voor sterkte
+    // 45° fillet for strength
     translate([-qr_spring_w/2, 0, -qr_pin_d])
         rotate([0, 45, 0])
             cube([qr_spring_w*0.7, qr_depth, qr_spring_w*0.7]);
@@ -146,21 +146,21 @@ module laser_mount(armor=false) {
 
 // ============================================================
 // QUICK RELEASE BODY CONNECTOR
-// ── 3-polige vergrendeling, geen gereedschap ─────────────────
-// Printen in PETG-CF · past op heup van ALLE benen
+// ── 3-pole locking, no tools ─────────────────
+// Print in PETG-CF · fits hip of ALL legs
 // ============================================================
 
 module qr_connector_body() {
-    // Mannelijk deel — zit aan het been
+    // Male part — on the leg
     difference() {
         union() {
             // Hoofdcilinder
             cylinder(d=qr_body_d, h=qr_body_h);
-            // Flens voor positiebepaling
+            // Flange for positioning
             translate([0, 0, qr_body_h-2])
                 cylinder(d=qr_body_d+4, h=2);
         }
-        // As doorvoer
+        // Shaft pass-through
         cylinder(d=brg_id+tol_fit*2, h=qr_body_h+1, center=false);
         // 3 vergrendelpennen op 120°
         for(i=[0:qr_pole-1])
@@ -168,25 +168,25 @@ module qr_connector_body() {
                 translate([qr_body_d/2-2, 0, qr_body_h/2])
                     rotate([90, 0, 0])
                         quick_release_slot();
-        // Kabelgoot door connector
+        // Cable channel through connector
         translate([-cable_ch_w/2, -cable_ch_w/2, -0.1])
             cube([cable_ch_w, cable_ch_w, qr_body_h+1]);
     }
 }
 
 module qr_connector_socket() {
-    // Vrouwelijk deel — zit op de body/chassis
+    // Female part — on the body/chassis
     difference() {
         cylinder(d=qr_body_d+wall*2, h=qr_body_h+wall);
-        // Uitsparing voor mannelijk deel
+        // Recess for male part
         translate([0, 0, wall])
             cylinder(d=qr_body_d+tol_snap*2, h=qr_body_h+1);
-        // As doorvoer
+        // Shaft pass-through
         cylinder(d=brg_id+tol_fit*2, h=qr_body_h+wall+1);
-        // Lager pocket boven
+        // Bearing pocket, top
         translate([0, 0, wall])
             bearing_pocket();
-        // Vangst gaten voor 3 pennen
+        // Catch holes for 3 pins
         for(i=[0:qr_pole-1])
             rotate([0, 0, i*(360/qr_pole)+60])
                 translate([qr_body_d/2+tol_snap, 0,
@@ -202,15 +202,15 @@ module qr_connector_socket() {
 
 // ============================================================
 // GRIPPER END-EFFECTOR
-// ── DS3225/MG996R servo · twee kaken · veerbelast open ───────
+// ── DS3225/MG996R servo · two jaws · spring-loaded open ───────
 // ============================================================
 
 module gripper_jaw(side=1) {
-    // Één kaak — gespiegeld voor linker/rechter
+    // One jaw — mirrored for left/right
     mirror([0, side<0?1:0, 0])
     difference() {
         union() {
-            // Kak lichaam
+            // Jaw body
             hull() {
                 cube([grip_jaw_len, grip_jaw_w/2,
                       grip_jaw_h], center=false);
@@ -218,22 +218,22 @@ module gripper_jaw(side=1) {
                     rotate([0, 90, 0])
                         cylinder(d=grip_jaw_h, h=2);
             }
-            // Servo horn bevestiging
+            // Servo horn mounting
             translate([0, 0, grip_jaw_h/2])
                 rotate([0, 90, 0])
                     cylinder(d=grip_jaw_h+4, h=grip_finger_t);
         }
-        // Servo horn gat
+        // Servo horn hole
         translate([grip_finger_t/2, 0, grip_jaw_h/2])
             rotate([0, 90, 0])
                 cylinder(d=ds3225_shaft_d+tol_fit*2,
                          h=grip_finger_t+1, center=true);
-        // Grip reliëf (binnenzijde kak)
+        // Grip relief (inside of jaw)
         for(i=[0:3])
             translate([8+i*9, -0.1, grip_jaw_h/2])
                 rotate([90, 0, 0])
                     cylinder(d=3, h=grip_jaw_w/2+1);
-        // Gewichtsreductie
+        // Weight reduction
         translate([grip_jaw_len/2, grip_jaw_w/4,
                    grip_jaw_h/2])
             cube([grip_jaw_len-grip_finger_t*4,
@@ -246,7 +246,7 @@ module gripper_body() {
     // Hoofdbehuizing gripper servo
     difference() {
         union() {
-            // Servo huis
+            // Servo housing
             hull() {
                 cube([grip_servo_w+wall*2,
                       grip_servo_d+wall*2,
@@ -255,11 +255,11 @@ module gripper_body() {
                     cylinder(d=grip_servo_d+wall*2, h=2,
                              center=true);
             }
-            // Mount ring naar tibia QR connector
+            // Mount ring to tibia QR connector
             translate([0, 0, grip_servo_h/2+wall/2])
                 cylinder(d=qr_body_d+wall*2,
                          h=qr_body_h+wall);
-            // Laser module houders (links+rechts van neus)
+            // Laser module holders (left+right of nose)
             translate([grip_servo_w/2+wall-0.1, 0,
                        grip_servo_h/4])
                 rotate([0, 90, 0])
@@ -269,19 +269,19 @@ module gripper_body() {
                 rotate([0, 90, 0])
                     cylinder(d=laser_d+wall*2, h=wall+0.2);
         }
-        // Servo uitsparing
+        // Servo recess
         servo_volume(grip_servo_w, grip_servo_d, grip_servo_h);
         // Servo shaft
         cylinder(d=grip_servo_shaft_d()+tol_fit*2,
                  h=grip_servo_h+wall*2, center=true);
-        // QR socket uitsparing
+        // QR socket recess
         translate([0, 0, grip_servo_h/2+wall])
             cylinder(d=qr_body_d+tol_snap*2,
                      h=qr_body_h+1);
-        // Laser gaten rood (rechts)
+        // Laser holes red (right)
         translate([grip_servo_w/2+wall, 0, grip_servo_h/4])
             laser_mount();
-        // Laser gaten groen (links)
+        // Laser holes green (left)
         translate([-(grip_servo_w/2+wall), 0, grip_servo_h/4])
             laser_mount();
         // M3 servo mounts
@@ -306,16 +306,16 @@ function grip_servo_shaft_d() = ds3225_shaft_d;
 
 module gripper_assembly() {
     color("DarkSlateGray", 0.9) gripper_body();
-    // Kaken op servo horn positie
+    // Jaws at servo horn position
     translate([0, grip_jaw_w/2+tol_fit, 0]) {
         color("Gray", 0.8) gripper_jaw(side=1);
         color("Gray", 0.8) gripper_jaw(side=-1);
     }
-    // QR connector body (mannelijk)
+    // QR connector body (male)
     color("Orange", 0.9)
         translate([0, 0, grip_servo_h/2+wall])
             qr_connector_body();
-    // Laser modules (visueel)
+    // Laser modules (visual)
     color("Red", 0.9)
         translate([grip_servo_w/2+wall+1, 0, grip_servo_h/4])
             rotate([0, 90, 0])
@@ -328,13 +328,13 @@ module gripper_assembly() {
 }
 
 // ============================================================
-// TIBIA ARM — verlengd + laser gaten + QR socket distaal
+// TIBIA ARM — extended + laser holes + QR socket, distal
 // ============================================================
 
 module tibia_arm() {
     difference() {
         union() {
-            // Taps toelopende buis
+            // Tapered tube
             hull() {
                 translate([-tibia_len/2, 0, 0])
                     cube([1, ds3218_d+wall*2,
@@ -343,42 +343,42 @@ module tibia_arm() {
                     cube([1, ds3218_d+wall,
                           ds3218_h/3+wall], center=true);
             }
-            // Servo huis
+            // Servo housing
             translate([-tibia_len/4, 0, -ds3218_h/4])
                 cube([ds3218_w+wall*2, ds3218_d+wall*2,
                       ds3218_h/2+wall], center=true);
-            // Proximaal lagerhuis
+            // Proximal bearing housing
             translate([-tibia_len/2, 0, 0])
                 rotate([90,0,0])
                     cylinder(d=brg_od+wall*2,
                              h=brg_h*2+wall, center=true);
-            // QR socket distaal (voor gripper)
+            // QR socket distal (for gripper)
             translate([tibia_len/2-qr_body_h/2, 0, 0])
                 rotate([90,0,0])
                     cylinder(d=qr_body_d+wall*2,
                              h=qr_body_h+wall, center=true);
             ribs(tibia_len, ds3218_h/2+wall, count=4);
         }
-        // Servo uitsparing
+        // Servo recess
         translate([-tibia_len/4, 0, -wall/2])
             servo_volume(ds3218_w, ds3218_d, ds3218_h);
         // Servo shaft
         translate([-tibia_len/4, 0, 0])
             cylinder(d=ds3218_shaft_d+tol_fit*2,
                      h=ds3218_h+wall*2, center=true);
-        // Proximaal lager
+        // Proximal bearing
         translate([-tibia_len/2, 0, 0])
             rotate([90,0,0]) bearing_pocket();
         translate([-tibia_len/2, 0, 0])
             rotate([90,0,0])
                 cylinder(d=brg_id+tol_fit*2,
                          h=brg_h*3, center=true);
-        // QR socket uitsparing distaal
+        // QR socket recess, distal
         translate([tibia_len/2, 0, 0])
             rotate([90,0,0])
                 cylinder(d=qr_body_d+tol_snap*2,
                          h=qr_body_h+1, center=true);
-        // Lager in QR socket
+        // Bearing in QR socket
         translate([tibia_len/2, 0, 0])
             rotate([90,0,0]) bearing_pocket();
         // M3 servo mounts
@@ -386,7 +386,7 @@ module tibia_arm() {
             translate([-tibia_len/4+sign*ds3218_mount/2,
                        0, -ds3218_h/2+heatset_dep-wall])
                 m3_heatset();
-        // Laser gaten rood + groen
+        // Laser holes red + green
         translate([tibia_len/2-wall*2, 0, ds3218_h/4])
             laser_mount();
         translate([tibia_len/2-wall*2, laser_spacing,
@@ -400,10 +400,10 @@ module tibia_arm() {
         translate([0, ds3218_d/2+wall/2, -ds3218_h/4])
             cube([tibia_len-wall*4, cable_ch_w, cable_ch_h],
                  center=true);
-        // Thermisch pad
+        // Thermal pad
         translate([-tibia_len/4, 0, ds3218_h/4])
             thermal_pad_seat(ds3218_w-wall, ds3218_d-wall);
-        // DoMoS₂ dry lubeail armor
+        // MoS₂ dry lube armor
         for(side=[-1,1])
             translate([side*tibia_len/4, 0,
                        ds3218_h/4+wall-0.1])
@@ -411,9 +411,9 @@ module tibia_arm() {
     }
 }
 
-// ── Voet (standaard been mode) ────────────────────────────────
+// ── Foot (standard leg mode) ────────────────────────────────
 module foot_standard() {
-    // Simpele voet met anti-slip profiel
+    // Simple foot with anti-slip profile
     difference() {
         union() {
             // Enkelhuis
@@ -427,10 +427,10 @@ module foot_standard() {
                         cube([20, 14, 4], center=true);
                 }
         }
-        // As doorvoer
+        // Shaft pass-through
         cylinder(d=brg_id+tol_fit*2, h=brg_od+wall*4,
                  center=true);
-        // Anti-slip groeven
+        // Anti-slip grooves
         for(i=[-1,0,1])
             translate([i*5, 0, -(brg_od/2+wall+16)])
                 cube([3, 16, 4], center=true);
@@ -438,7 +438,7 @@ module foot_standard() {
 }
 
 // ============================================================
-// FEMUR ARM — +12mm tov standaard voor arm bereik
+// FEMUR ARM — +12mm vs standard for arm reach
 // ============================================================
 
 module femur_arm() {
@@ -499,7 +499,7 @@ module femur_arm() {
     }
 }
 
-// ── Hip skelet (identiek aan standaard been) ──────────────────
+// ── Hip skeleton (identical to standard leg) ──────────────────
 module hip_arm() {
     difference() {
         union() {
@@ -529,7 +529,7 @@ module hip_arm() {
                 m3_heatset();
         translate([hip_offset+brg_od/2+wall,0,ds3240_shaft/2])
             rotate([90,0,0]) bearing_pocket(tol=brg_tol);
-        // QR slot voor been-wissel op hip
+        // QR slot for leg swap at hip
         translate([0, ds3240_d/2+wall-1, 0])
             rotate([90,0,0]) quick_release_slot();
         cooling_channels_side(ds3240_h, ds3240_d, count=4);
@@ -542,7 +542,7 @@ module hip_arm() {
 }
 
 // ============================================================
-// ARMOR PANELEN (arm variant)
+// ARMOR PANELS (arm variant)
 // ============================================================
 
 module femur_arm_armor() {
@@ -566,7 +566,7 @@ module femur_arm_armor() {
                        ds3225_h/4+wall])
                 rotate([90,0,0]) dovetail_female(h=8);
     }
-    // DoMoS₂ dry lubeail knoppen
+    // MoS₂ dry-lube knobs
     for(side=[-1,1])
         translate([side*(femur_len/4),
                    -(ds3225_d/2+wall+thermal_gap+armor_wall-0.1),
@@ -594,7 +594,7 @@ module tibia_arm_armor() {
                 cube([1, ds3218_d+wall+thermal_gap,
                       ds3218_h/3+wall+thermal_gap+1], center=true);
         }
-        // Laser vensters rood + groen
+        // Laser windows red + green
         translate([tibia_len/2-wall*2, 0, ds3218_h/4])
             laser_mount(armor=true);
         translate([tibia_len/2-wall*2, laser_spacing, ds3218_h/4])
@@ -606,7 +606,7 @@ module tibia_arm_armor() {
                 cube([vent_w, ds3218_d+wall+thermal_gap,
                       armor_wall+1], center=true);
     }
-    // DoMoS₂ dry lubeail knoppen
+    // MoS₂ dry-lube knobs
     for(side=[-1,1])
         translate([side*tibia_len/4,
                    -(ds3218_d/2+wall+thermal_gap+armor_wall-0.1),
@@ -615,21 +615,21 @@ module tibia_arm_armor() {
 }
 
 // ============================================================
-// TESTPRINT MODULE — gripper + QR connector isolatie
+// TESTPRINT MODULE — gripper + QR connector isolation
 // ============================================================
 
 module arm_testprint() {
-    // Print dit eerst:
-    // 1. QR connector body (mannelijk)
+    // Print this first:
+    // 1. QR connector body (male)
     translate([0, 0, 0])
         color("Orange") qr_connector_body();
     // 2. QR socket
     translate([40, 0, 0])
         color("Yellow") qr_connector_socket();
-    // 3. Gripper kaak (één stuks, controleer beweging)
+    // 3. Gripper jaw (one piece, check movement)
     translate([80, 0, 0])
         color("Gray") gripper_jaw(side=1);
-    // 4. Laser mount test (6mm module past?)
+    // 4. Laser mount test (does the 6mm module fit?)
     translate([140, 0, 0])
         difference() {
             cylinder(d=laser_d+wall*4, h=wall*2+laser_d);
@@ -639,7 +639,7 @@ module arm_testprint() {
 }
 
 // ============================================================
-// VOLLEDIGE ARM/BEEN ASSEMBLY
+// FULL ARM/LEG ASSEMBLY
 // ============================================================
 
 module arm_leg_assembly(mode="arm") {
@@ -660,7 +660,7 @@ module arm_leg_assembly(mode="arm") {
         color("DimGray", 0.65) tibia_arm_armor();
     }
 
-    // End-effector afhankelijk van mode
+    // End-effector depending on mode
     translate([hip_offset+femur_len+tibia_len+brg_od*2+wall*4,
                0, ds3240_shaft/2]) {
         if(mode == "arm") {
@@ -670,7 +670,7 @@ module arm_leg_assembly(mode="arm") {
         }
     }
 
-    // Lagers (visueel)
+    // Bearings (visual)
     color("Silver") {
         translate([0,0,ds3240_h/2+wall/2])
             cylinder(d=brg_od, h=brg_h);
@@ -698,38 +698,38 @@ if(MODE == "assembly") {
 }
 
 // ============================================================
-// PRINT INSTRUCTIES
-// ── SKELET ──────────────────────────────────────────────────
-//   Materiaal : Prusament PC Space Grade Black
+// PRINT INSTRUCTIONS
+// ── SKELETON ──────────────────────────────────────────────────
+//   Material : Prusament PC Space Grade Black
 //   Layer     : 0.2mm · 400°C nozzle (hardened steel) · Infill: 40-60% gyroid  // PC Space Grade: verify bed adhesion (glue stick + 100°C)
-//   Supports  : organic op lagerhuizen + QR socket
+//   Supports  : organic on bearing housings + QR socket
 //
-// ── SCHILD ──────────────────────────────────────────────────
-//   Materiaal : Prusament PC Space Grade Black
+// ── SHIELD ──────────────────────────────────────────────────
+//   Material : Prusament PC Space Grade Black
 //   Layer     : 0.15mm · 400°C nozzle · Infill: 20-30% gyroid     // PC Space Grade: enclosure mandatory
 //
 // ── GRIPPER ─────────────────────────────────────────────────
-//   Materiaal : PEBA Shore 85 (vac-safe · ASTM E595) (flex) OF PETG-CF (rigid)
+//   Material : PEBA Shore 85 (vac-safe · ASTM E595) (flex) OR PETG-CF (rigid)
 //   Layer     : 0.15mm · 400°C nozzle · Infill: 30% gyroid     // PC Space Grade: enclosure mandatory
-//   Kaken     : PEBA voor betere grip · geen supports nodig
+//   Jaws      : PEBA for better grip · no supports needed
 //
 // ── QR CONNECTOR ────────────────────────────────────────────
-//   Materiaal : PETG-CF (mannelijk) · ASA (vrouwelijk socket)
-//   Test eerst: MODE = "test" · check fit voor volledige print
-//   Rating    : ≥15A/pin · ≥20N trekkracht na print testen
+//   Material : PETG-CF (male) · ASA (female socket)
+//   Test first: MODE = "test" · check fit before full print
+//   Rating    : ≥15A/pin · ≥20N pull force, test after printing
 //
 // ── LASER MODULES ───────────────────────────────────────────
-//   Rood  650nm 5mW 6mm → tibia + gripper rechts · GP17/GP19
-//   Groen 520nm 5mW 6mm → tibia + gripper links  · GP18/GP20
-//   Schuif in na print · klemt op snap · geen Master Bond EP21TDCHT (vac-rated adhesive)
+//   Red   650nm 5mW 6mm → tibia + gripper right · GP17/GP19
+//   Green 520nm 5mW 6mm → tibia + gripper left  · GP18/GP20
+//   Slide in after print · clamps on snap · no Master Bond EP21TDCHT (vac-rated adhesive)
 //
 // ── LAGERS ──────────────────────────────────────────────────
-//   F688-2RS 8×16×5mm · 7 per arm/been · 14 totaal (2 armen)
+//   F688-2RS 8×16×5mm · 7 per arm/leg · 14 total (2 arms)
 //
 // ── TESTPROCEDURE ───────────────────────────────────────────
-//   1. Print MODE="test" · check QR fit + gripper beweging
-//   2. Test 20N trekkracht op QR connector
-//   3. Controleer laser 6mm mount (schuiffit)
-//   4. Bij goedgekeurde fit → MODE="assembly" volledige print
-//   5. Wissel end-effector: arm→voet in <10 sec zonder tools
+//   1. Print MODE="test" · check QR fit + gripper movement
+//   2. Test 20N pull force on QR connector
+//   3. Check laser 6mm mount (slide fit)
+//   4. When the fit is approved → MODE="assembly" full print
+//   5. Swap end-effector: arm→foot in <10 sec without tools
 // ============================================================

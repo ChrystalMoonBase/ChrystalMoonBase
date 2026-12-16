@@ -27,7 +27,7 @@ If the Pod concept works, three more pods would follow, each building on what th
 
 | Item | Quantity | Notes |
 |---|---|---|
-| CMB8LF octopod robots | 16 | 2 per garage, fully integrated sensors |
+| Robots (capacity) | up to 16 | 2 per garage; identical CMB8LF sinters plus Excavator and Ferries (mix is a wish, see `systems/robot-fleet/README.md`) |
 | Telescoping mast | 1 | Toray M55J CFRP, 5 segments, stowed ~9.7 m, deployed ~35 m |
 | Magnetic rotation bearing | 1 | AMB/PMB — frictionless azimuth tracking |
 | CIGS roll-out solar film | 1 | ~600 m² (2 arms × 9 m × 30 m), vertical, azimuth-tracking |
@@ -85,7 +85,7 @@ With the Pod anchored and operational, robots begin sintering the floor outward 
 | **Continuous output (optimistic)** | **~143 kW** | 600 × 1370 × 0.215 × 0.89 × 0.90 |
 | Laser optical output | ~10–15 kW | 10–20 kW class diode laser |
 | Base computer and comms | ~3 kW | Estimate |
-| Robot charging (16 units, staggered) | ~15 kW | Max 4–6 charging simultaneously |
+| Robot charging (up to 16 units; only the sinters use the laser; staggered) | ~15 kW | Max 4–6 charging simultaneously |
 
 The power budget is the most important single uncertainty in the Pod concept. It depends on CIGS film performance in the actual Peary illumination geometry, dust accumulation rates on the vertically hanging film, and thermal effects on cell efficiency at lunar temperatures. Ground validation (Phase 0 Demonstrator 2) must address these uncertainties before the Pod concept can progress to hardware. See `systems/pod/power-budget.md` for the full breakdown.
 
@@ -157,7 +157,7 @@ If and when subsequent Pods fly, each can bring spare legs and components, and p
 
 | Stage | Masts | Fleet | Construction capacity |
 |---|---|---|---|
-| Pod 1 | 1 | ~16 robots | Prove the concept; first sintered path and floor area |
+| Pod 1 | 1 | up to ~16 robots | Prove the concept; first sintered path and floor area |
 | Pod 2 | 2 | ~32 robots | Second peak; network begins; roughly double the rate |
 | Pod 3 | 3 | ~48 robots | Third peak; redundant network forming |
 | Pod 4 | 4 | ~64 robots | Full Peary rim network; build accelerates with each Pod |

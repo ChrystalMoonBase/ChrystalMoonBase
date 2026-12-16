@@ -1,49 +1,49 @@
 # CMB8LF v1 — thermal.py
-# Thermisch beheer: monitoring, duty-cycle begrenzing, cooldown posture
+# Thermal management: monitoring, duty-cycle limiting, cooldown posture
 # Raspberry Pi Pico W · MicroPython · CC0
 #
-# Idee: ChatGPT (vacuum thermal analysis)
-# Implementatie: aangepast aan bestaande CMB8LF v1 architectuur
+# Idea: ChatGPT (vacuum thermal analysis)
+# Implementation: adapted to existing CMB8LF v1 architecture
 #
-# Werkt samen met:
+# Works together with:
 #   safety.py   — Failsafe, VoltageWatcher
-#   servo.py    — Servo type-bewuste klasse
+#   servo.py    — Servo type-aware class
 #   gait.py     — GaitController
 
 import time
 import machine
 
 # ── DREMPELWAARDEN ────────────────────────────────────────────────────────────
-TEMP_NOMINAL_C   = 35.0   # °C — normale operatie
-TEMP_WARM_C      = 45.0   # °C — gait vertraging actief
+TEMP_NOMINAL_C   = 35.0   # °C — normal operation
+TEMP_WARM_C      = 45.0   # °C — gait slowdown active
 TEMP_HOT_C       = 55.0   # °C — cooldown posture + duty-cycle cap
-TEMP_CRITICAL_C  = 65.0   # °C — noodstop alle beweging
+TEMP_CRITICAL_C  = 65.0   # °C — emergency stop all movement
 
-# Servo duty-cycle cap per thermische zone (% van normaal bereik)
-DUTY_NOMINAL  = 1.00   # 100% — volledig bereik
-DUTY_WARM     = 0.80   # 80%  — lichte beperking
-DUTY_HOT      = 0.60   # 60%  — sterke beperking
-DUTY_CRITICAL = 0.00   # 0%   — alles stil
+# Servo duty-cycle cap per thermal zone (% of normal range)
+DUTY_NOMINAL  = 1.00   # 100% — full range
+DUTY_WARM     = 0.80   # 80%  — light limiting
+DUTY_HOT      = 0.60   # 60%  — strong limiting
+DUTY_CRITICAL = 0.00   # 0%   — everything stopped
 
-# Gait vertraging per zone (factor op cycle tijd)
+# Gait slowdown per zone (factor on cycle time)
 GAIT_SPEED_NOMINAL  = 1.00
-GAIT_SPEED_WARM     = 0.70   # 30% langzamer
-GAIT_SPEED_HOT      = 0.40   # 60% langzamer
-GAIT_SPEED_CRITICAL = 0.00   # stilstand
+GAIT_SPEED_WARM     = 0.70   # 30% slower
+GAIT_SPEED_HOT      = 0.40   # 60% slower
+GAIT_SPEED_CRITICAL = 0.00   # standstill
 
-# Holding torque rust-fase (in vacuum: servo ontspannen als positie stabiel)
-REST_PHASE_INTERVAL_MS = 2000   # elke 2 sec een rust-fase mogelijk
-REST_PHASE_DURATION_MS  = 200   # 200ms servo ontspannen (positie door wrijving)
+# Holding torque rest phase (in vacuum: servo relaxes when position is stable)
+REST_PHASE_INTERVAL_MS = 2000   # a rest phase possible every 2 sec
+REST_PHASE_DURATION_MS  = 200   # 200ms servo relaxed (position held by friction)
 
 # DS18B20 1-Wire pin (Pico W GPIO)
 TEMP_SENSOR_PIN = 22
 
-# INA226 I2C adres (stroom monitoring)
+# INA226 I2C address (current monitoring)
 INA226_ADDR_7V4 = 0x40   # 7.4V rail (DS3240 + DS3225)
 INA226_ADDR_6V0 = 0x41   # 6.0V rail (DS3218)
 
 
-# ── THERMISCHE ZONES ──────────────────────────────────────────────────────────
+# ── THERMAL ZONES ──────────────────────────────────────────────────────────
 
 class ThermalZone:
     NOMINAL  = "NOMINAL"
@@ -81,8 +81,8 @@ class ThermalZone:
 
 class DS18B20:
     """
-    Minimale 1-Wire DS18B20 driver voor Pico W.
-    Meerdere sensoren op één bus worden gemiddeld.
+    Minimal 1-Wire DS18B20 driver for Pico W.
+    Multiple sensors on one bus are averaged.
     """
     def __init__(self, pin_num: int = TEMP_SENSOR_PIN):
         try:
@@ -91,13 +91,13 @@ class DS18B20:
             self.ds  = ds18x20.DS18X20(ow)
             self.roms = self.ds.scan()
             self._ok  = len(self.roms) > 0
-            print(f"[TEMP] {len(self.roms)} DS18B20 sensor(en) gevonden")
+            print(f"[TEMP] {len(self.roms)} DS18B20 sensor(s) found")
         except Exception as e:
             self._ok = False
-            print(f"[TEMP] DS18B20 niet beschikbaar: {e}")
+            print(f"[TEMP] DS18B20 not available: {e}")
 
     def read(self) -> float:
-        """Lees gemiddelde temperatuur van alle sensoren. Geeft -1.0 bij fout."""
+        """Read average temperature of all sensors. Returns -1.0 on error."""
         if not self._ok:
             return -1.0
         try:
@@ -109,12 +109,12 @@ class DS18B20:
             return -1.0
 
 
-# ── INA226 STROOM MONITOR ─────────────────────────────────────────────────────
+# ── INA226 CURRENT MONITOR ─────────────────────────────────────────────────────
 
 class INA226:
     """
-    INA226 stroom- en vermogensmeting via I2C.
-    Shunt: 0.1Ω (standaard module waarde).
+    INA226 current and power measurement via I2C.
+    Shunt: 0.1Ω (standard module value).
     """
     _REG_CONFIG      = 0x00
     _REG_SHUNT       = 0x01
@@ -141,15 +141,15 @@ class INA226:
         try:
             # 4096 samples avg, 1.1ms conversietijd
             self._write(self._REG_CONFIG, 0x4527)
-            # Kalibratie: Cal = 0.00512 / (shunt × current_lsb)
+            # Calibration: Cal = 0.00512 / (shunt × current_lsb)
             # current_lsb = 1mA → Cal = 0.00512 / (0.1 × 0.001) = 512
             self._write(self._REG_CALIB, 512)
             self._ok = True
         except Exception as e:
-            print(f"[INA226 0x{self.addr:02X}] Init fout: {e}")
+            print(f"[INA226 0x{self.addr:02X}] Init error: {e}")
 
     def current_a(self) -> float:
-        """Stroom in Ampère."""
+        """Current in Amperes."""
         if not self._ok: return 0.0
         try:
             raw = self._read(self._REG_CURRENT)
@@ -159,7 +159,7 @@ class INA226:
             return 0.0
 
     def voltage_v(self) -> float:
-        """Bus spanning in Volt."""
+        """Bus voltage in Volts."""
         if not self._ok: return 0.0
         try:
             raw = self._read(self._REG_BUS)
@@ -168,19 +168,19 @@ class INA226:
             return 0.0
 
     def power_w(self) -> float:
-        """Vermogen in Watt."""
+        """Power in watts."""
         return self.current_a() * self.voltage_v()
 
 
-# ── THERMISCH BEHEER ─────────────────────────────────────────────────────────
+# ── THERMAL MANAGEMENT ─────────────────────────────────────────────────────────
 
 class ThermalManager:
     """
-    Bewaakt temperatuur en servo-stroom.
-    Past duty-cycle en gait-snelheid aan per thermische zone.
-    Activeert cooldown posture en noodstop indien nodig.
+    Monitors temperature and servo current.
+    Adjusts duty-cycle and gait speed per thermal zone.
+    Activates cooldown posture and emergency stop if needed.
 
-    Gebruik in main loop:
+    Use in the main loop:
         tm = ThermalManager(i2c, temp_sensor, gait_controller, failsafe)
         tm.start()
         # In main loop:
@@ -195,7 +195,7 @@ class ThermalManager:
         self.failsafe  = failsafe
         self.legs      = legs or {}
 
-        # Stroom-monitors
+        # Current monitors
         self.ina_7v4 = INA226(i2c, INA226_ADDR_7V4)
         self.ina_6v0 = INA226(i2c, INA226_ADDR_6V0)
 
@@ -207,30 +207,30 @@ class ThermalManager:
         self._cooldown_active = False
         self._running      = False
 
-        # Log buffer (laatste 10 metingen)
+        # Log buffer (last 10 measurements)
         self._log = []
 
-    # ── Publieke API ─────────────────────────────────────────────────────────
+    # ── Public API ─────────────────────────────────────────────────────────
 
     def start(self):
         self._running = True
-        print("[THERMAL] Thermisch beheer actief")
-        self._check()   # directe eerste meting
+        print("[THERMAL] Thermal management active")
+        self._check()   # immediate first measurement
 
     def tick(self):
-        """Aanroepen in main loop — elke ~20ms."""
+        """Call in main loop — every ~20ms."""
         if not self._running:
             return
 
         self._check_tick += 1
         self._rest_tick  += 1
 
-        # Temperatuur check elke ~5 seconden (250 ticks × 20ms)
+        # Temperature check every ~5 seconds (250 ticks × 20ms)
         if self._check_tick >= 250:
             self._check_tick = 0
             self._check()
 
-        # Rust-fase check (positie vasthouden zonder stroom)
+        # Rest-phase check (hold position without current)
         if self._rest_tick >= (REST_PHASE_INTERVAL_MS // 20):
             self._rest_tick = 0
             if self._zone in (ThermalZone.HOT, ThermalZone.CRITICAL):
@@ -269,13 +269,13 @@ class ThermalManager:
         if len(self._log) > 10:
             self._log.pop(0)
 
-    # ── Interne methoden ─────────────────────────────────────────────────────
+    # ── Internal methods ─────────────────────────────────────────────────────
 
     def _check(self):
-        """Lees sensoren en pas zone aan."""
+        """Read sensors and adjust zone."""
         t = self.temp.read()
         if t < 0:
-            return   # sensor fout — behoud huidige zone
+            return   # sensor error — keep current zone
 
         self._last_temp = t
         old_zone = self._zone
@@ -295,48 +295,48 @@ class ThermalManager:
         print(f"\n[THERMAL] Zone: {old} → {new} ({self._last_temp:.1f}°C)")
         if self.gait:
             self.gait.set_speed_factor(ThermalZone.gait_speed(new))
-            print(f"[THERMAL] Gait snelheid: {ThermalZone.gait_speed(new):.0%}")
+            print(f"[THERMAL] Gait speed: {ThermalZone.gait_speed(new):.0%}")
 
-        # Cooldown deactiveren als we afkoelen
+        # Deactivate cooldown when cooling down
         if new in (ThermalZone.NOMINAL, ThermalZone.WARM):
             self._cooldown_active = False
 
     def _activate_cooldown_posture(self):
         """
-        Cooldown posture: poten spreiden voor maximale stralingskoeling.
-        In vacuum is dit het enige actieve koelpad naast conductie.
+        Cooldown posture: spread legs for maximum radiative cooling.
+        In vacuum this is the only active cooling path besides conduction.
 
-        Poten symmetrisch uitgespreid = maximaal oppervlak naar buiten.
-        Robot staat stil maar koelt sneller af.
+        Legs spread symmetrically = maximum surface area outward.
+        Robot stands still but cools down faster.
         """
         if not self.legs:
             return
-        print("[THERMAL] Cooldown posture actief — poten spreiden")
+        print("[THERMAL] Cooldown posture active — spreading legs")
         self._cooldown_active = True
 
         try:
             for name, leg in self.legs.items():
                 side = 1 if 'R' in name else -1
-                # Heup naar buiten, knie licht gebogen, enkel recht
+                # Hip outward, knee slightly bent, ankle straight
                 leg.set_angles(
-                    rot   = side * 45,   # heup 45° naar buiten
-                    pitch = 15,          # licht omlaag
-                    knee  = 30,          # knie licht gebogen
+                    rot   = side * 45,   # hip 45° outward
+                    pitch = 15,          # slightly down
+                    knee  = 30,          # knee slightly bent
                     ankle = 0
                 )
             time.sleep_ms(500)
-            # Nu servo's ontspannen — positie door wrijving en zwaartekracht
+            # Now relax the servos — position held by friction and gravity
             for leg in self.legs.values():
                 leg.relax()
-            print("[THERMAL] Servo's ontspannen in cooldown posture")
+            print("[THERMAL] Servos relaxed in cooldown posture")
         except Exception as e:
-            print(f"[THERMAL] Cooldown posture fout: {e}")
+            print(f"[THERMAL] Cooldown posture error: {e}")
 
     def _rest_phase(self):
         """
-        Micro-rust: servo's kort ontspannen terwijl positie stabiel is.
-        Vermindert holding torque warmte met 30-60%.
-        Alleen in HOT of CRITICAL zone.
+        Micro-rest: briefly relax the servos while the position is stable.
+        Reduces holding-torque heat by 30-60%.
+        Only in HOT or CRITICAL zone.
         """
         if self._in_rest:
             return
@@ -345,17 +345,17 @@ class ThermalManager:
             for leg in self.legs.values():
                 leg.relax()
             time.sleep_ms(REST_PHASE_DURATION_MS)
-            # Servo's worden bij volgende gait-stap automatisch aangestuurd
+            # Servos are driven automatically at the next gait step
         except Exception as e:
-            print(f"[THERMAL] Rust-fase fout: {e}")
+            print(f"[THERMAL] Rest-phase error: {e}")
         finally:
             self._in_rest = False
 
     def _emergency(self):
-        """Kritieke temperatuur — alles stilzetten."""
+        """Critical temperature — stop everything."""
         if self.failsafe and not self.failsafe.active:
             self.failsafe.trigger(
-                f"Kritieke temperatuur: {self._last_temp:.1f}°C "
+                f"Critical temperature: {self._last_temp:.1f}°C "
                 f"≥ {TEMP_CRITICAL_C}°C"
             )
 
@@ -364,13 +364,13 @@ class ThermalManager:
 
 class VacuumTestProtocol:
     """
-    Gestructureerd test-protocol voor de vacuümkamer-sessie.
-    Logt alle thermische data per fase.
+    Structured test protocol for the vacuum chamber session.
+    Logs all thermal data per phase.
 
-    Gebruik:
+    Usage:
         vtp = VacuumTestProtocol(thermal_manager)
         vtp.phase("Inpompen", duration_s=300)
-        vtp.phase("Stilstand 10 min", duration_s=600)
+        vtp.phase("Standstill 10 min", duration_s=600)
         vtp.phase("Tripod walk 1 min", duration_s=60)
         vtp.report()
     """
@@ -381,10 +381,10 @@ class VacuumTestProtocol:
         self._phase = "init"
 
     def phase(self, name: str, duration_s: int):
-        print(f"\n[VACTEST] Fase: {name} ({duration_s}s)")
+        print(f"\n[VACTEST] Phase: {name} ({duration_s}s)")
         self._phase = name
         samples = []
-        interval = 10   # meting elke 10 seconden
+        interval = 10   # measurement every 10 seconds
         steps = duration_s // interval
 
         for i in range(steps):
@@ -402,14 +402,14 @@ class VacuumTestProtocol:
 
     def report(self):
         if not self._data:
-            print("[VACTEST] Geen data")
+            print("[VACTEST] No data")
             return
 
         print("\n" + "="*60)
-        print("VACUÜM TEST RAPPORT — CMB8LF v1")
+        print("VACUUM TEST REPORT — CMB8LF v1")
         print("="*60)
 
-        # Per fase samenvatting
+        # Per-phase summary
         phases = {}
         for s in self._data:
             p = s['phase']
@@ -423,19 +423,19 @@ class VacuumTestProtocol:
             zones  = [s['zone'] for s in samples]
 
             if temps:
-                print(f"\nFase: {phase}")
+                print(f"\nPhase: {phase}")
                 print(f"  Temp:     {min(temps):.1f}°C → {max(temps):.1f}°C "
-                      f"(gem. {sum(temps)/len(temps):.1f}°C)")
-                print(f"  Vermogen: gem. {sum(powers)/len(powers):.1f}W")
+                      f"(avg {sum(temps)/len(temps):.1f}°C)")
+                print(f"  Power:    avg {sum(powers)/len(powers):.1f}W")
                 print(f"  Zones:    {set(zones)}")
 
         peak_temp = max((s['temp_c'] for s in self._data if s['temp_c'] > 0),
                         default=0)
-        print(f"\nPiek temperatuur: {peak_temp:.1f}°C")
+        print(f"\nPeak temperature: {peak_temp:.1f}°C")
         if peak_temp < TEMP_HOT_C:
-            print("✅ Thermisch: GOED — onder HOT drempel")
+            print("✅ Thermal: GOOD — below HOT threshold")
         elif peak_temp < TEMP_CRITICAL_C:
-            print("⚠️  Thermisch: WARM — cooldown posture actief geweest")
+            print("⚠️  Thermal: WARM — cooldown posture was active")
         else:
-            print("❌ Thermisch: KRITIEK — noodstop geactiveerd")
+            print("❌ Thermal: CRITICAL — emergency stop activated")
         print("="*60)

@@ -1,62 +1,62 @@
 # CMB-R1 Scale Model — safety.py
-# Stroombeperking, gelijktijdige servo limiet, failsafe
+# Current limiting, simultaneous servo limit, failsafe
 # MicroPython · CC0
 #
-# Geïmplementeerd nav veiligheidschecklist:
-# - Max 80% servo bereik (pulsbeperking)
-# - Max 8 servo's tegelijk in beweging
-# - Failsafe: PCA9685 naar 0% PWM bij fout/disconnect
+# Implemented per the safety checklist:
+# - Max 80% servo range (pulse limiting)
+# - Max 8 servos moving at the same time
+# - Failsafe: PCA9685 to 0% PWM on fault/disconnect
 # - Software spanningswachter (via ADC of flag)
 
 import time
 
-# ── LIMIETEN ──────────────────────────────────────────────────────────────────
-MAX_PULSE_FRACTION = 0.80   # max 80% van servo-bereik vanuit neutraal
-MAX_CONCURRENT     = 8      # max servo's tegelijk in beweging
-VOLTAGE_CUTOFF     = 6.6    # V — stop alles onder deze spanning (2× 3.3V/cel)
-TEMP_WARN_C        = 45     # °C — waarschuwing
+# ── LIMITS ──────────────────────────────────────────────────────────────────
+MAX_PULSE_FRACTION = 0.80   # max 80% of servo range from neutral
+MAX_CONCURRENT     = 8      # max servos moving at the same time
+VOLTAGE_CUTOFF     = 6.6    # V — stop everything below this voltage (2× 3.3V/cell)
+TEMP_WARN_C        = 45     # °C — warning
 TEMP_CUTOFF_C      = 60     # °C — noodstoppen
 
-# ── PULSE LIMIET ──────────────────────────────────────────────────────────────
+# ── PULSE LIMIT ──────────────────────────────────────────────────────────────
 
 def safe_pulse(us: int, mid_us: int = 1500,
                min_us: int = 500, max_us: int = 2500) -> int:
     """
-    Beperk pulsbredte tot MAX_PULSE_FRACTION van het volledige bereik.
-    Voorbeeld DS3240 met 500-2500µs bereik:
-      80% van (2500-1500) = 800µs → max 2300µs
-      80% van (1500-500)  = 800µs → min  700µs
+    Limit pulse width to MAX_PULSE_FRACTION of the full range.
+    Example DS3240 with 500-2500µs range:
+      80% of (2500-1500) = 800µs → max 2300µs
+      80% of (1500-500)  = 800µs → min  700µs
     """
     max_allowed = mid_us + int((max_us - mid_us) * MAX_PULSE_FRACTION)
     min_allowed = mid_us - int((mid_us - min_us) * MAX_PULSE_FRACTION)
     return max(min_allowed, min(max_allowed, us))
 
 
-# ── GELIJKTIJDIGE SERVO BEWEGINGSMANAGER ─────────────────────────────────────
+# ── CONCURRENT SERVO MOVEMENT MANAGER ─────────────────────────────────────
 
 class MovementManager:
     """
-    Beperkt het aantal servo's dat tegelijk mag bewegen tot MAX_CONCURRENT.
-    Gebruik als context manager of via enqueue/flush.
+    Limits the number of servos that may move at the same time to MAX_CONCURRENT.
+    Use as a context manager or via enqueue/flush.
 
-    Gebruik in gait.py:
-        mm = MovementManager(alle_servo_objecten)
+    Use in gait.py:
+        mm = MovementManager(all_servo_objects)
         mm.enqueue('SR1_hip_rot', 30)
         mm.enqueue('SR1_hip_pitch', -15)
         ...
-        mm.flush()   # verstuurt in batches van MAX_CONCURRENT
+        mm.flush()   # sends in batches of MAX_CONCURRENT
     """
     def __init__(self):
-        self._queue = []   # lijst van (servo_object, doel_hoek) tuples
+        self._queue = []   # list of (servo_object, target_angle) tuples
 
     def enqueue(self, servo, angle: float):
-        """Voeg een servomove toe aan de wachtrij."""
+        """Add a servo move to the queue."""
         self._queue.append((servo, angle))
 
     def flush(self, delay_ms: int = 20):
         """
-        Stuur de wachtrij uit in batches van MAX_CONCURRENT.
-        Wacht delay_ms tussen batches voor stroombeperking.
+        Flush the queue in batches of MAX_CONCURRENT.
+        Wait delay_ms between batches for current limiting.
         """
         batch_size = MAX_CONCURRENT
         i = 0
@@ -79,52 +79,52 @@ class MovementManager:
 
 class Failsafe:
     """
-    Noodstop voor PCA9685 boards.
-    Zet alle kanalen naar 0% PWM (servo's lossen spanning, houden positie door wrijving).
-    Roep aan bij:
-      - Spanningsdrop onder VOLTAGE_CUTOFF
+    Emergency stop for PCA9685 boards.
+    Set all channels to 0% PWM (servos release tension, hold position through friction).
+    Call on:
+      - Voltage drop below VOLTAGE_CUTOFF
       - Temperatuuroverschrijding
-      - Ongecatched exception in main loop
-      - WiFi-disconnect (optioneel)
+      - Uncaught exception in the main loop
+      - WiFi-disconnect (optional)
     """
     def __init__(self, drivers: list):
-        self.drivers = drivers   # lijst van PCA9685 objecten
+        self.drivers = drivers   # list of PCA9685 objects
         self._triggered = False
 
-    def trigger(self, reason: str = "onbekend"):
+    def trigger(self, reason: str = "unknown"):
         if self._triggered:
-            return   # al actief, niet dubbel triggeren
+            return   # already active, do not trigger twice
         self._triggered = True
-        print(f"\n[FAILSAFE] GETRIGGERD: {reason}")
-        print("[FAILSAFE] Alle servo outputs naar 0% PWM")
+        print(f"\n[FAILSAFE] TRIGGERED: {reason}")
+        print("[FAILSAFE] All servo outputs to 0% PWM")
         for drv in self.drivers:
             try:
                 drv.set_all_off()
             except Exception as e:
-                print(f"[FAILSAFE] Driver reset fout: {e}")
-        print("[FAILSAFE] Veilig om spanning te verwijderen.")
+                print(f"[FAILSAFE] Driver reset error: {e}")
+        print("[FAILSAFE] Safe to remove power.")
 
     def reset(self):
-        """Herstel na handmatige controle. Alleen aanroepen als alles veilig is."""
+        """Reset after manual inspection. Only call when everything is safe."""
         self._triggered = False
-        print("[FAILSAFE] Reset. Herstart firmware voor normale werking.")
+        print("[FAILSAFE] Reset. Restart firmware for normal operation.")
 
     @property
     def active(self) -> bool:
         return self._triggered
 
 
-# ── SPANNING WACHTER ─────────────────────────────────────────────────────────
+# ── VOLTAGE MONITOR ─────────────────────────────────────────────────────────
 
 class VoltageWatcher:
     """
-    Bewaakt de accusspanning via ADC (optioneel).
-    Aansluiting: spanningsdeler op LiPo (7.4V → ~3.3V via 47kΩ + 33kΩ).
-    Als geen ADC beschikbaar: sla monitor_adc over, gebruik enkel handmatig check.
+    Monitors the battery voltage via ADC (optional).
+    Connection: voltage divider on LiPo (7.4V → ~3.3V via 47kΩ + 33kΩ).
+    If no ADC available: skip monitor_adc, use manual check only.
 
     Spanningsdeler:
-      7.4V × (33 / (47+33)) = 7.4 × 0.4125 = 3.05V → veilig voor ADC_pin
-      Kalibratiefactor: ADC_reading * (80/33) = werkelijke spanning
+      7.4V × (33 / (47+33)) = 7.4 × 0.4125 = 3.05V → safe for ADC_pin
+      Calibration factor: ADC_reading * (80/33) = actual voltage
     """
     def __init__(self, adc_pin=None, failsafe: Failsafe = None):
         self.adc     = adc_pin   # machine.ADC object of None
@@ -132,7 +132,7 @@ class VoltageWatcher:
         self._warned  = False
 
     def read_voltage(self) -> float:
-        """Lees spanning in Volt. Geeft -1.0 als geen ADC."""
+        """Read voltage in Volts. Returns -1.0 if no ADC."""
         if self.adc is None:
             return -1.0
         raw = self.adc.read_u16()
@@ -141,22 +141,22 @@ class VoltageWatcher:
 
     def check(self) -> bool:
         """
-        Geeft True als spanning OK is.
-        Triggert failsafe als spanning te laag.
+        Returns True if the voltage is OK.
+        Triggers failsafe if voltage too low.
         """
         v = self.read_voltage()
         if v < 0:
-            return True   # geen ADC, ga door
+            return True   # no ADC, continue
 
         if v < VOLTAGE_CUTOFF:
-            msg = f"spanning te laag: {v:.2f}V < {VOLTAGE_CUTOFF}V"
+            msg = f"voltage too low: {v:.2f}V < {VOLTAGE_CUTOFF}V"
             if self.failsafe:
                 self.failsafe.trigger(msg)
-            print(f"[VOLT] WAARSCHUWING: {msg}")
+            print(f"[VOLT] WARNING: {msg}")
             return False
 
         if v < VOLTAGE_CUTOFF + 0.4 and not self._warned:
-            print(f"[VOLT] Let op: spanning {v:.2f}V, nadert cutoff")
+            print(f"[VOLT] Warning: voltage {v:.2f}V, approaching cutoff")
             self._warned = True
 
         return True
@@ -171,38 +171,38 @@ class VoltageWatcher:
 
 def run_self_test(drivers: list, legs: dict) -> bool:
     """
-    Snelle zelftest voor eerste inschakeling.
-    Controleert:
-      - PCA9685 bereikbaar op I2C
-      - Alle 48 servos reageren op neutrale positie
-      - Geen I2C fouten
+    Quick self-test before first power-on.
+    Checks:
+      - PCA9685 reachable on I2C
+      - All 48 servos respond to neutral position
+      - No I2C errors
 
-    Geeft True als alles OK, False bij fout.
+    Returns True if all OK, False on fault.
     """
     print("[SELF-TEST] Start...")
 
     # Check PCA9685
     for drv in drivers:
         if drv is None:
-            print(f"[SELF-TEST] FOUT: driver niet aanwezig")
+            print(f"[SELF-TEST] ERROR: driver not present")
             return False
-        print(f"[SELF-TEST] {drv} bereikbaar ✓")
+        print(f"[SELF-TEST] {drv} reachable ✓")
 
-    # Zet alle servos naar neutraal
-    print("[SELF-TEST] Alle servos naar neutraal (1500µs)...")
+    # Set all servos to neutral
+    print("[SELF-TEST] All servos to neutral (1500µs)...")
     for name, leg in legs.items():
         try:
             leg.center()
         except Exception as e:
-            print(f"[SELF-TEST] FOUT bij {name}: {e}")
+            print(f"[SELF-TEST] ERROR at {name}: {e}")
             return False
     time.sleep_ms(800)
 
-    print("[SELF-TEST] Neutraalstand bereikt.")
-    print("[SELF-TEST] Controleer visueel: poten moeten recht omlaag hangen.")
-    print("[SELF-TEST] Druk op BOOTSEL knop als OK, of reset bij probleem.")
-    print("[SELF-TEST] Wacht 5 seconden...")
+    print("[SELF-TEST] Neutral position reached.")
+    print("[SELF-TEST] Check visually: legs must hang straight down.")
+    print("[SELF-TEST] Press the BOOTSEL button if OK, or reset if there is a problem.")
+    print("[SELF-TEST] Waiting 5 seconds...")
     time.sleep_ms(5000)
 
-    print("[SELF-TEST] GESLAAGD ✓")
+    print("[SELF-TEST] PASSED ✓")
     return True

@@ -1,0 +1,19 @@
+variant,p_per_interface,S_body
+"X classic: motor in wheel, rotating seals",0.001,0.9792057304902961
+"X classic: motor in wheel, rotating seals",0.005,0.9000190127224044
+"X classic: motor in wheel, rotating seals",0.01,0.809478348606585
+"X classic: motor in wheel, rotating seals",0.02,0.6534272110056107
+"X classic: motor in wheel, rotating seals",0.05,0.3376321706894855
+"X classic: motor in wheel, rotating seals",0.1,0.1050662447078994
+Y magnetic coupling + pivot suspension,0.001,0.9904384639490252
+Y magnetic coupling + pivot suspension,0.005,0.9529530528755842
+Y magnetic coupling + pivot suspension,0.01,0.9077700107346081
+Y magnetic coupling + pivot suspension,0.02,0.8227493644352868
+Y magnetic coupling + pivot suspension,0.05,0.6063160181362393
+Y magnetic coupling + pivot suspension,0.1,0.3502388064544718
+Z magnetic coupling + flexure suspension,0.001,0.9964019495300616
+Z magnetic coupling + flexure suspension,0.005,0.9820486912884236
+Z magnetic coupling + flexure suspension,0.01,0.9641945306145442
+Z magnetic coupling + flexure suspension,0.02,0.9287762498254195
+Z magnetic coupling + flexure suspension,0.05,0.8248166329528258
+Z magnetic coupling + flexure suspension,0.1,0.6590361045806999

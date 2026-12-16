@@ -19,7 +19,7 @@ All robots of one type are identical, head-less, with every sensor and both lase
 - `CMB8LF-L1` -> `CMB8LF` and removed "L1-Sinter/Dozer/Watcher" role variants (media one-pagers, `horizon/`).
 - Demonstrator 3: the arm-module/tool swap test was replaced by a **leg swap** test. The >=90 % success figure was carried over from the old head-swap criterion and is marked "target, to be confirmed".
 - Licence/legal scope lists: "tool head interfaces" -> "palm-laser and four-finger-hand interfaces" (`LICENSE-HARDWARE.md`, `LEGAL-STRUCTURE.md`).
-- `OPEN_DENKPUNTEN.md` 4c: arm-modules -> arm-legs.
+- `OPEN_POINTS.md` 4c: arm-modules -> arm-legs.
 - Website (`public/index.html`): the pod text said **eight** robots in 27 languages; now **sixteen**, matching English and the documents (keys `ms.p.245` and `ms.p.416`).
 
 ## Not changed on purpose
@@ -45,7 +45,7 @@ All robots of one type are identical, head-less, with every sensor and both lase
 - Rewrote as goals / open questions, in all 29 languages (31 language blocks): `p0.num`, `pc01x`, `pc02x`, `pc03x`, `pc05x`, `pc06x`, `pc07x`, `pc08x`, `pc09x`, `p11.desc`, `p11.sub`. No "proof", "demonstrated" or strength claims remain in these cards; prototype scale is now 1:3.5 (the site said 1:5), sixteen identical robots, 1,800 °C, no CO₂ laser.
 - Fixed: English `pc09x` contained Chinese text; Arabic block now contains real Arabic for these keys (it was transliterated Russian); Russian block uses Cyrillic.
 - Fixed: duplicate (later-wins) copies of the card keys inside the Chinese and Filipino blocks.
-- Fixed: Dutch fragment ("welke variant ingenieurs uiteindelijk ook kiezen") that had slipped into `ms.p.265` of 28 other languages.
+- Fixed: a stray Dutch sentence that had slipped into `ms.p.265` of 28 other languages (replaced by the correct text).
 - Removed ~60 misaligned `ms.p.*` entries each from the ZH, JA, RU and FIL blocks (old text sitting under the wrong IDs, incl. old CO₂ laser / 1,100–1,200 °C claims). The site falls back to English for these until proper translations are made.
 - Repo: LICENSE.md links fixed (stray space), missing `peary-deployment-map.svg` reference marked "to be added", `gait.py` comment, Filipino "bulldozer" → CMB Excavator.
 
@@ -54,3 +54,17 @@ All robots of one type are identical, head-less, with every sensor and both lase
 - Legacy robot names in later-phase cards (Gen-3D Cryo-Miner `pc12x`, Gen-4C Laser Engraver `pc17l`, Gen-6A-Hot/Cold `pc27t/x`) and "Gen-2" in a few `ms.p.*` texts: decide whether these still exist.
 - `loc.e.p2` / `loc.e.m3`: the words "battery backup" are left in English in most languages.
 - Other certainty wording in later cards and Falcon Heavy payload figure (15 t vs 20 t) still to be checked against sources.
+
+## Robots that are not CMB8LF (evening pass, draft)
+- **CMB Excavator** (`systems/robot-excavator/`): rewritten as concept v2 (sealed black-box body, replaceable wheel modules, magnetic-coupling concept, hibernation, dust and materials with sources, indicative BOM, wiring concept, open questions). The earlier concept is kept unchanged as `ORIGINAL-CONCEPT-2026-07-20.md`. The unsupported "~80,000 lbf Exlar / ~100,000 lbf Tolomatic" claim is flagged: Exlar GSX is listed at about 12,500 lbf.
+- **Software test** (`systems/robot-excavator/software-test/`): four figures and seven CSVs, with the explicit statement that this is purely software and gives no guarantee about a real test.
+- **CMB Ferry** (`systems/robot-ferry/`): corrected to an all-terrain vehicle (earlier text said "sintered paths only"); tilt-angle table, hole-viewing geometry, network sensing, indicative BOM. Original kept.
+- **Fleet** (`systems/robot-fleet/`): new draft composition 1 Excavator + 2 Ferries + 5 CMB8LF = 8 per block (16 = 2 blocks). Lists documents that still say "16 identical CMB8LF"; they were **not** edited.
+- Nothing about the CMB Auger yet.
+
+## "16 identical CMB8LF" reconciled (evening)
+Updated in `README.md`, `media/*one-pager.md`, `OPEN_POINTS.md`, `roadmap/phase-0.2-the-pod.md`, `systems/pod/{overview,pod-full-starship,VERIFIED-DATA,power-budget,laser-system}.md`, `systems/robot-cmb8lf/{README,swarm-logic,spare-parts-storage-in-pod}.md`, `reference/kinematic-reference-t8.md`: now "up to 16 robots (garage capacity); sinters identical; Excavator and Ferries added; mix is a wish; only sinters use the laser". "Road First" amended: the Ferry is all-terrain, only the sinters stay on the hard road.
+
+## Software tests, round 2 (evening, draft, nothing uploaded)
+- New reports: `systems/robot-excavator/software-test/round2/`, `systems/robot-ferry/software-test/`, `systems/robot-fleet/software-test/` (tests E–L; purely software, assumptions flagged, no guarantee).
+- Findings that should feed the robot documents once the package is complete: wheels vs legs cannot be decided by the traction model (E); magnet coupling is feasible torque-wise but dust halves it at 4 mm per face (F); Ferry must not tip its bed on slopes (G); more watchers saturate at the shared blind spot, so sensor diversity matters (H); radiator ~1 m² + hibernation, emissivity dominates battery size (I, K); fleet leveling time scales with 1/speed and with depth (J); fewest wall penetrations gives the longest body life (L).

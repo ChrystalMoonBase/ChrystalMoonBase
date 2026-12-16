@@ -1,8 +1,8 @@
 # ============================================================
 # CMB8LF v1 — pi5_main.py
-# Pi5 — Strategisch AI · Navigatie · CAN Brug
-# Draait op Raspberry Pi 5 (Python 3.11+)
-# Vereisten: pip install python-can asyncio
+# Pi5 — Strategic AI · Navigation · CAN Bridge
+# Runs on Raspberry Pi 5 (Python 3.11+)
+# Requirements: pip install python-can asyncio
 # CC0 · Chrystal Moon Base · 2026
 # ============================================================
 
@@ -14,17 +14,17 @@ from can_bus     import CMBCANBus
 from moteus_ctrl import LegController, HeadController
 
 # ── HARDWARE INIT ────────────────────────────────────────────
-print("[PI5] CMB8LF v1 — Pi5 Strategisch AI")
-print("[PI5] Initialiseren...")
+print("[PI5] CMB8LF v1 — Pi5 Strategic AI")
+print("[PI5] Initialising...")
 
 # CAN bus via Canable USB adapter
 can_bus = CMBCANBus()
 if not can_bus.connect():
-    print("[PI5] CAN niet beschikbaar — check adapter")
+    print("[PI5] CAN not available — check adapter")
 
-# UART naar Pico W #1 (gait coördinatie)
+# UART to Pico W #1 (gait coordination)
 pico1_uart = serial.Serial("/dev/ttyAMA0", 115200, timeout=0.1)
-# UART naar Pico W #2 (safety)
+# UART to Pico W #2 (safety)
 pico2_uart = serial.Serial("/dev/ttyAMA2", 115200, timeout=0.1)
 
 # Leg controllers
@@ -41,18 +41,18 @@ robot_state = {
     "timestamp": 0.0,
 }
 
-# ── PICO W COMMUNICATIE ──────────────────────────────────────
+# ── PICO W COMMUNICATION ──────────────────────────────────────
 
 def send_to_pico1(cmd: str):
-    """Stuur commando naar Pico W #1 (gait master)."""
+    """Send command to Pico W #1 (gait master)."""
     pico1_uart.write(f"{cmd}\n".encode())
 
 def send_to_pico2(cmd: str):
-    """Stuur commando naar Pico W #2 (safety)."""
+    """Send command to Pico W #2 (safety)."""
     pico2_uart.write(f"{cmd}\n".encode())
 
 def read_pico(uart, timeout=0.05) -> str:
-    """Lees respons van Pico W."""
+    """Read response from Pico W."""
     deadline = time.time() + timeout
     buf = ""
     while time.time() < deadline:
@@ -65,51 +65,51 @@ def read_pico(uart, timeout=0.05) -> str:
 # ── MODI ─────────────────────────────────────────────────────
 
 async def mode_walk(direction: float = 1.0):
-    """Activeer wave gait lopen."""
+    """Activate wave gait walking."""
     if robot_state["mode"] == "work":
         await mode_idle()
     robot_state["mode"] = "walk"
     send_to_pico1(f"WALK:dir={direction:.1f}")
-    print(f"[PI5] Lopen · richting={direction:.1f}")
+    print(f"[PI5] Walking · direction={direction:.1f}")
 
 async def mode_work():
-    """Activeer werkstand — robot vergrendeld."""
+    """Activate work mode — robot locked."""
     send_to_pico1("WORK")
     resp = read_pico(pico1_uart)
     if "OK" in resp:
         robot_state["mode"] = "work"
-        print("[PI5] Werkstand ACTIEF")
+        print("[PI5] Work mode ACTIVE")
         return True
     return False
 
 async def mode_idle():
-    """Stop en ga naar rust."""
+    """Stop and go to rest."""
     send_to_pico1("STOP")
     robot_state["mode"] = "idle"
-    print("[PI5] Rust")
+    print("[PI5] Rest")
 
 async def mode_sinter(n_layers: int = 1, palm: int = 1):
-    """Activeer sinter sequentie."""
+    """Activate sinter sequence."""
     if robot_state["mode"] != "work":
-        print("[PI5] Eerst werkstand activeren")
+        print("[PI5] Activate work mode first")
         return False
     robot_state["mode"] = "sinter"
     send_to_pico1(f"SINTER:n={n_layers},palm={palm}")
-    print(f"[PI5] Sinteren · {n_layers} laag/lagen · palm {palm}")
+    print(f"[PI5] Sintering · {n_layers} layer(s) · palm {palm}")
     return True
 
 async def emergency_stop():
-    """Noodstop — alles uit."""
+    """Emergency stop — everything off."""
     robot_state["mode"] = "emergency"
     send_to_pico1("ESTOP:all")
     send_to_pico2("ESTOP:all")
     can_bus.estop_all()
-    print("[PI5] ⚠ NOODSTOP")
+    print("[PI5] ⚠ EMERGENCY STOP")
 
-# ── STATUS VERZAMELEN ────────────────────────────────────────
+# ── STATUS COLLECTION ────────────────────────────────────────
 
 async def update_status():
-    """Verzamel status van alle subsystemen."""
+    """Collect status of all subsystems."""
     robot_state["timestamp"] = time.time()
     # Leg status via CAN
     for leg_id, leg in legs.items():
@@ -120,17 +120,17 @@ async def update_status():
         "tilt": head.tilt.status(),
     }
 
-# ── COMMANDO ONTVANGEN (van laptop of autonoom) ──────────────
+# ── COMMAND RECEIVING (from laptop or autonomous) ──────────────
 
 def parse_laptop_command(raw: str) -> dict:
-    """Parseer JSON commando van laptop dashboard."""
+    """Parse JSON command from laptop dashboard."""
     try:
         return json.loads(raw)
     except:
         return {}
 
 async def handle_command(cmd: dict):
-    """Verwerk binnenkomend commando."""
+    """Process incoming command."""
     action = cmd.get("action", "").upper()
 
     if action == "WALK":
@@ -156,17 +156,17 @@ async def handle_command(cmd: dict):
 # ── HOOFDLUS ─────────────────────────────────────────────────
 
 async def main():
-    print("[PI5] Opstarten...")
-    # Wacht op CAN bus
+    print("[PI5] Starting up...")
+    # Wait for CAN bus
     await asyncio.sleep(1)
     online = can_bus.scan_nodes(timeout=3.0)
     print(f"[PI5] {len(online)} CAN nodes online: {online}")
 
-    # Hoofd naar centrum
+    # Head to center
     head.center()
     await asyncio.sleep(0.5)
 
-    print("[PI5] ✓ Gereed")
+    print("[PI5] ✓ Ready")
 
     # Hoofdlus
     while True:
@@ -176,5 +176,5 @@ async def main():
 try:
     asyncio.run(main())
 except KeyboardInterrupt:
-    print("\n[PI5] Gestopt")
+    print("\n[PI5] Stopped")
     asyncio.run(emergency_stop())

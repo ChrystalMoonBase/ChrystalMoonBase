@@ -1,0 +1,16 @@
+eps,alpha,strategy,radiator_m2,Tmax_C,Tmin_C,heater_kWh_per_lunar_day,battery_kg_at_142Wh_per_kg
+0.02,0.1,hold -20 C,1.5,40.4,-20.1,14.42,102.0
+0.02,0.1,hold -40 C,1.5,40.4,-40.0,7.31,51.0
+0.02,0.1,"hibernate, floor -80 C (193 K)",1.5,40.4,-75.1,0.0,0.0
+0.02,0.1,"hibernate, floor -120 C (153 K)",1.5,40.4,-75.1,0.0,0.0
+0.02,0.1,"hibernate, no heater (battery free-cools)",1.5,40.4,-75.1,0.0,0.0
+0.05,0.2,hold -20 C,1.5,74.7,-20.2,48.3,340.0
+0.05,0.2,hold -40 C,1.5,74.7,-40.1,31.41,221.0
+0.05,0.2,"hibernate, floor -80 C (193 K)",1.5,74.7,-80.1,10.4,73.0
+0.05,0.2,"hibernate, floor -120 C (153 K)",1.5,74.7,-118.6,0.0,0.0
+0.05,0.2,"hibernate, no heater (battery free-cools)",1.5,74.7,-118.6,0.0,0.0
+0.1,0.3,hold -20 C,1.5,89.5,-20.3,105.64,744.0
+0.1,0.3,hold -40 C,1.5,89.5,-40.2,72.27,509.0
+0.1,0.3,"hibernate, floor -80 C (193 K)",1.5,89.5,-80.1,29.17,205.0
+0.1,0.3,"hibernate, floor -120 C (153 K)",1.5,89.5,-120.0,6.86,48.0
+0.1,0.3,"hibernate, no heater (battery free-cools)",1.5,89.5,-146.6,0.0,0.0

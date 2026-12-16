@@ -1,7 +1,7 @@
 # ============================================================
 # CMB8LF v1 — moteus_ctrl.py
 # moteus r4.11 Controller Interface
-# Hogere abstractie boven can_bus.py
+# Higher-level abstraction on top of can_bus.py
 # CC0 · Chrystal Moon Base · 2026
 # ============================================================
 
@@ -10,7 +10,7 @@ from can_bus import CMBCANBus
 from config_v6 import JOINT_LIMITS, TORQUE_LIMITS
 
 class MoteusNode:
-    """Eén moteus r4.11 controller — één BLDC motor."""
+    """One moteus r4.11 controller — one BLDC motor."""
 
     def __init__(self, node_id: int, joint_type: str, can: CMBCANBus):
         self.node_id    = node_id
@@ -34,7 +34,7 @@ class MoteusNode:
 
     def move_to(self, degrees: float, speed: float = 180.0,
                 torque: float = None) -> bool:
-        """Beweeg naar hoek in graden."""
+        """Move to angle in degrees."""
         lo, hi = JOINT_LIMITS.get(self.joint, (-90, 90))
         degrees = max(lo, min(hi, degrees))
         if torque is None:
@@ -43,16 +43,16 @@ class MoteusNode:
             self.node_id, degrees, speed, torque)
 
     def hold(self) -> bool:
-        """Houd huidige positie (laag koppel)."""
+        """Hold the current position (low torque)."""
         return self.can.send_position(
             self.node_id, self._pos, 0.0, 0.2)
 
     def relax(self) -> bool:
-        """Geen koppel — motor vrij te bewegen."""
+        """No torque — motor free to move."""
         return self.can.send_stop(self.node_id)
 
     def center(self) -> bool:
-        """Ga naar nulpositie."""
+        """Go to zero position."""
         return self.move_to(0.0)
 
     def status(self) -> dict:
@@ -63,7 +63,7 @@ class MoteusNode:
 
 
 class LegController:
-    """3-segment been: coxa + femur + tibia."""
+    """3-segment leg: coxa + femur + tibia."""
 
     def __init__(self, leg_id: int, can: CMBCANBus):
         self.leg_id = leg_id
@@ -81,28 +81,28 @@ class LegController:
 
     def move(self, coxa_deg: float, femur_deg: float,
              tibia_deg: float) -> bool:
-        """Beweeg alle 3 gewrichten tegelijk."""
+        """Move all 3 joints at once."""
         ok  = self.coxa.move_to(coxa_deg)
         ok &= self.femur.move_to(femur_deg)
         ok &= self.tibia.move_to(tibia_deg)
         return ok
 
     def hold_all(self) -> bool:
-        """Houd alle gewrichten."""
+        """Hold all joints."""
         return (self.coxa.hold() and
                 self.femur.hold() and
                 self.tibia.hold())
 
     def relax_all(self) -> bool:
-        """Ontspan alle servo's."""
+        """Relax all servos."""
         return (self.coxa.relax() and
                 self.femur.relax() and
                 self.tibia.relax())
 
     def lock(self) -> bool:
         """
-        Bistabiele magneet vergrendeling.
-        Servo's kunnen daarna ontspannen — magneet houdt positie.
+        Bistable magnet locking.
+        Servos can relax afterwards — magnet holds position.
         """
         self.hold_all()
         time.sleep(0.1)
@@ -126,7 +126,7 @@ class LegController:
 
 
 class HeadController:
-    """Hoofd: pan + tilt."""
+    """Head: pan + tilt."""
 
     def __init__(self, can: CMBCANBus):
         self.pan  = MoteusNode(91, "pan",  can)
@@ -141,7 +141,7 @@ class HeadController:
         self.tilt.center()
 
     def scan(self):
-        """360° pan scan voor LIDAR mapping."""
+        """360° pan scan for LIDAR mapping."""
         for angle in range(-90, 91, 10):
             self.pan.move_to(angle, speed=90)
             time.sleep(0.15)

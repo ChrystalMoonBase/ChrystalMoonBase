@@ -11,10 +11,16 @@ it. Structural uses do **not** need this step.
 
 ## When this factory is needed (and when it is not)
 
-Most of the base's aluminium is **structural** — frames, fittings, reinforcement — and
-~99.9 % from the primary route is already ample. This refining factory is only for the
-**minority** that must be ultra-pure: electrical conductors, electronics, fine optics
-mounts. Treating it separately keeps the heavy, Earth-leaning step off the critical path.
+Structural aluminium — frames, fittings, reinforcement — can use the ~99.9 % primary
+route. This refining factory serves everything that must be ultra-pure: electrical
+conductors, electronics, fine optics mounts.
+
+**Update (15 Dec 2026):** the founder's purity principle is that every material used in
+the base is purified to the highest achievable grade, and the network cable core
+(aluminium conductor, see `../../horizon/HORIZON_cable_design_basis.md`) comes entirely from this step. Ultra-pure
+aluminium is therefore no longer a small minority need, and this heavy, Earth-leaning step
+sits on the critical path of the cable network. Which purity is achievable on the Moon is
+an open question **[?]**.
 
 ---
 

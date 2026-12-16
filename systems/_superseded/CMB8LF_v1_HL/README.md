@@ -56,7 +56,7 @@ files that genuinely differ are fully written out here.
 - All leg CAD: `../CMB8LF_v1/cad/CMB8LF_v1_leg_*.scad`, `arm_leg_combined.scad`, `coupling_interface.scad`, `palm_laser.scad`
 - All motion/control firmware: `../CMB8LF_v1/software/{gait,leg,moteus_ctrl,can_bus,rp2350_segment,safety,servo,wave_gait_v6}.py`
 - Laser-palm firmware: `../CMB8LF_v1/software/laser_palm_v6.py`, `palm_spectroscopy.py`
-- Print settings: `../CMB8LF_v1/PRINT_SETTINGS.md`, `CMB8LF-v1-PRINT_SETTINGS.md`
+- Print settings: `../CMB8LF_v1/PRINT_SETTINGS.md`
 - Vacuum prep: `../CMB8LF_v1/VACUUM_PREP.md`
 - Shared dimensions: `../CMB8LF_v1/cad/CMB8LF_v1_vacuum_config.scad` (this variant's config *includes* it and only overrides what changes)
 
