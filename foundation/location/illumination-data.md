@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Location Reference
 
 **Status:** Summary of published third-party data  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

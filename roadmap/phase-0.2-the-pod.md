@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — feasibility not yet demonstrated  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0  
+**Licence:** CC BY-NC 4.0  
 **Last updated:** 2026
 
 > Every number in this document is an estimate based on publicly available data and physics. This is a concept sketch, not an engineering specification. If you find an error, please open an issue or submit a correction. That is the entire point of publishing this openly.

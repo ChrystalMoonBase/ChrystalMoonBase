@@ -1,7 +1,7 @@
 # M-Fuel — Propellant (Hydrogen & Oxygen)
 
 **Status:** Concept proposal, sourced. Tentative — depends on water (M-Water).
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. Makes H₂/O₂ propellant for landing/launch and surface hoppers, and
 hydrogen as a process reductant.
 **Ground truth:** Peary highland; propellant rides on confirmed water + power.

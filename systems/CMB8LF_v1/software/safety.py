@@ -1,6 +1,6 @@
 # CMB-R1 Scale Model — safety.py
 # Current limiting, simultaneous servo limit, failsafe
-# MicroPython · CC0
+# MicroPython · Proprietary, all rights reserved
 #
 # Implemented per the safety checklist:
 # - Max 80% servo range (pulse limiting)

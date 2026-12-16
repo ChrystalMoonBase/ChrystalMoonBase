@@ -3,7 +3,7 @@
 
 **Status:** Speculative long-term vision  
 **Coordinates (proposed):** Near-side equatorial, Oceanus Procellarum / Mare Tranquillitatis  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

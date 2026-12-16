@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Construction Concept
 
 **Status:** Concept proposal — significant engineering development required  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

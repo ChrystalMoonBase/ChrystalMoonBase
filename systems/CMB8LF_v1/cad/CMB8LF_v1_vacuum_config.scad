@@ -2,7 +2,7 @@
 // CMB8LF v1 — vacuum_config.scad v2
 // Central dimension configuration — CALCULATED VALUES
 // Include in all other files
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 // DIMENSION CASCADE: electronics → bone → aerogel → shield → gripper
 // All dimensions scientifically calculated from datasheets

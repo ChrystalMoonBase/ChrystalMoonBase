@@ -3,7 +3,7 @@
 // Bistable Magnetic Coupling — identical at all 9 points
 // NdFeB N52 permanent magnet + release coil
 // Si₃N₄ ceramic ball bearing · MoS₂ coating
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 include <CMB8LF_v1_vacuum_config.scad>

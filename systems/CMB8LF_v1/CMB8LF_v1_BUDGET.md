@@ -1,7 +1,7 @@
 # CMB8LF Prototype — Cost Estimate (head-less)
 
 **Price date:** 6 December 2026 · **Status:** honest estimate, **subject to price fluctuations**
-**CC0 · Chrystal Moon Base**
+**CC BY-NC 4.0 · Chrystal Moon Base**
 
 Prices change almost daily (component shortages, tariffs, exchange rate, stock). This document therefore gives a **price level of 6 Dec 2026 plus an explicit safety margin**. It is a planning figure, not a quotation. Re-check prices at the moment of each order; the BOM is ordered in phases (one leg per month), which also spreads the price risk.
 

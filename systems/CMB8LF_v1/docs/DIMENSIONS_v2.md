@@ -1,6 +1,6 @@
 # CMB8LF Prototype — Dimensions Overview v2
 ## All dimensions calculated from the inside out
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 ---
 
@@ -167,4 +167,4 @@ Pan:       ±90°
 Tilt:      -45° to +90°
 ```
 
-*DIMENSIONS_v2.md · calculated from datasheets · CC0 2026*
+*DIMENSIONS_v2.md · calculated from datasheets · CC BY-NC 4.0 · 2026*

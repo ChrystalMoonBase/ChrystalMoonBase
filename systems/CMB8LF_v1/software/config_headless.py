@@ -3,7 +3,7 @@
 # Variant config OVERRIDES for the head-less build.
 # Import the shared base config, then override the bits that
 # change. Do NOT re-declare shared values here.
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 # Pull in everything from the shared base config.

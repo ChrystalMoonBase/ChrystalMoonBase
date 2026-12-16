@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Phase 0 Earth Programme
 
 **Status:** Not yet begun — requires D1–D4 success  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

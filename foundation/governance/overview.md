@@ -3,7 +3,7 @@
 
 **Status:** Founding concept document 
 **Author:** Berechja Kerkdijk 
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 
@@ -15,7 +15,7 @@ This document describes the proposed governance structure for Chrystal Moon Base
 
 ## Phase 0 — Earth Phase Governance
 
-During Phase 0, CMB is a founder-led open-source project. Berechja Kerkdijk holds final authority on project direction. A growing advisory group of contributors, scientists, and institutional partners will inform decisions without formal voting rights during this phase.
+During Phase 0, CMB is a founder-led, openly published project. Berechja Kerkdijk holds final authority on project direction. A growing advisory group of contributors, scientists, and institutional partners will inform decisions without formal voting rights during this phase.
 
 This structure is intentionally simple. Complex governance is appropriate for complex organisations. At this stage, CMB is a concept document and a Phase 0 demonstrator programme. It does not yet require a board of directors.
 

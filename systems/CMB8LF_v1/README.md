@@ -3,7 +3,7 @@
 
 **Status:** Active development — build one leg at a time
 **Author:** Berechja Kerkdijk
-**Licence:** Hardware: CERN-OHL-S-2.0 · Software: Proprietary (separate private repo) · Docs: CC0
+**Licence:** Designs and docs: CC BY-NC 4.0 · Software: Proprietary (separate private repo)
 
 > **The prototype is the door.** Without a working robot, no door opens.
 > Build it one leg per month. Two years if needed. But build it.
@@ -163,11 +163,10 @@ archive-head-variant/       ← superseded head module (kept for reference)
 
 ## License
 
-- Hardware designs: CERN-OHL-S-2.0
+- Hardware designs and documentation: CC BY-NC 4.0 (attribution required; commercial use by written licence, see `COMMERCIAL-LICENCE.md`)
 - Software: Proprietary — kept in a separate private repository (see `LEGAL-STRUCTURE.md` and `software/README.md`)
-- Documentation: CC0
 
-*CMB8LF Prototype · CC0 2026 · Chrystal Moon Base · No rights reserved*
+*CMB8LF Prototype · CC BY-NC 4.0 · 2026 · Chrystal Moon Base · Attribution required*
 *Multi-AI: Claude · ChatGPT · Meta · DeepSeek · Gemini · Human decisions: Berechja Kerkdijk*
 
 ---

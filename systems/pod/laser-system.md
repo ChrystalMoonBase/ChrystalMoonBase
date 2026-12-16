@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Phase 0.2 Power Architecture
 
 **Status:** Concept proposal — all figures are estimates requiring engineering validation  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

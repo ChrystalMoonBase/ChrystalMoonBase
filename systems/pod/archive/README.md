@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2**
 **Status:** Archived — superseded by v2.5 Rooted Hybrid.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

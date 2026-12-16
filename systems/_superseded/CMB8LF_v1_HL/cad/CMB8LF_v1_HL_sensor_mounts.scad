@@ -3,7 +3,7 @@
 // Body-integrated sensor & camera mounts.
 // REPLACES the old head_module.scad (no head, no pan/tilt).
 // Printable insert carriers that drop into the body recesses.
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 include <CMB8LF_v1_HL_config.scad>

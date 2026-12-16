@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Construction Quality
 
 **Status:** Based on materials science principles and limited published data  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Processing Module Concept
 
 **Status:** Concept proposal — **not a local ISRU product at Peary**
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Ground truth:** `PEARY-MATERIALS-REFERENCE.md`
 
 ---

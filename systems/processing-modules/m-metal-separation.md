@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal, sourced, maximum depth. Tentative — this is a genuinely
 hard, partly unsolved problem; flagged honestly throughout.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. Takes the **mixed metal alloy** from M-MRE and separates it into
 single metals (Al, Fe, Si, Ca, Mg). Without this, MRE gives only "metal soup."
 **Design rule:** *No shortcuts; minimise Earth dependence.* Physical separations

@@ -3,7 +3,7 @@
 
 **Status:** Long-term concept 
 **Author:** Berechja Kerkdijk 
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 
@@ -85,7 +85,7 @@ The livestream does several things simultaneously:
 - Provides transparency — anyone can watch what is being built and how
 - Builds the community of people who care about this project before the base exists
 
-This is not marketing. It is the open source philosophy applied to visibility — show everything, hide nothing, let the world decide if it matters.
+This is not marketing. It is the open-publication philosophy applied to visibility — show everything, hide nothing, let the world decide if it matters.
 
 ---
 
@@ -94,4 +94,4 @@ This is not marketing. It is the open source philosophy applied to visibility �
 1. What is the realistic market size for lunar-manufactured ultra-pure materials, and at what production scale does export become commercially meaningful?
 2. What export container specifications are compatible with returning vehicle payload constraints across all planned launch vehicles?
 3. At what point does export revenue exceed base operating costs — and what does that timeline look like under different growth scenarios?
-4. What intellectual property, if any, attaches to manufacturing processes developed on the base — and how does this interact with the open source hardware commitment?
+4. What intellectual property, if any, attaches to manufacturing processes developed on the base — and how does this interact with the open-publication commitment?

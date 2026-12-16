@@ -4,7 +4,7 @@
 
 **Status:** Concept proposal  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > **Supersedes an earlier "head depot" model.** An older version of this document
 > described the Pod storing **32 interchangeable role-heads** (sintering / thermal-buddy

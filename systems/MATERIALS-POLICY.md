@@ -1,6 +1,6 @@
 # Materials policy — Earth-built robots, Moon-made replacement parts
 
-**Status:** Concept rule, 2026-12-06 · **Licence:** CC0  
+**Status:** Concept rule, 2026-12-06 · **Licence:** CC BY-NC 4.0  
 **Standing rule for this document:** every factual claim carries a link, or is marked **[unverified]**.
 
 ## The rule

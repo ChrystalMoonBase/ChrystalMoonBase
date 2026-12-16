@@ -3,7 +3,7 @@
 **Status:** Proposal and open questions — deliberately tentative. Nothing here is a
 promise or a prediction. Each phase is a *gate*: it must prove itself before the next
 one has any meaning.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

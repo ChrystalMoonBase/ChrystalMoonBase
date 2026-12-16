@@ -1,6 +1,6 @@
 # CMB-R1 Scale Model — servo.py  (PREMIUM BUILD)
 # Servo abstraction — supports DS3240, MG996R, SG90
-# MicroPython · CC0
+# MicroPython · Proprietary, all rights reserved
 
 from config import SERVO_MIN_US, SERVO_MAX_US, SERVO_MID_US, SG90_MIN_US, SG90_MAX_US
 

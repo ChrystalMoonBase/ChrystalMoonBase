@@ -1,6 +1,6 @@
 # CMB8LF v1 — main.py
 # Chrystal Moon Base · CMB8LF series
-# MicroPython · Raspberry Pi Pico W · CC0
+# MicroPython · Raspberry Pi Pico W · Proprietary, all rights reserved
 
 import time
 from machine import I2C, Pin, ADC
@@ -14,7 +14,7 @@ def blink(n=1, ms=120):
 
 blink(3)
 print("\n[BOOT] CMB8LF v1 — Chrystal Moon Base 8 Legged Freaks")
-print("[BOOT] MicroPython · Pico W · CC0")
+print("[BOOT] MicroPython · Pico W · Proprietary")
 
 from config  import (I2C0_SDA, I2C0_SCL, I2C1_SDA, I2C1_SCL, I2C_FREQ,
                      PCA_A, PCA_B, PCA_FREQ, LASER_PIN, LEGS)

@@ -3,7 +3,7 @@
 # Laser Palm Driver — Palm RP2350
 # 808nm sinter + 976nm anneal
 # Peary Highland Anorthosite Protocol
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import time

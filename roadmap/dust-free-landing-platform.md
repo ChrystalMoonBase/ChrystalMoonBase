@@ -3,7 +3,7 @@
 **Status:** Parked concept — **NOT part of the first base.** The first base lands on
 bare regolith like every mission to date. This is an upgrade for when traffic scales
 up. Described so it has a clear place to be developed later.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

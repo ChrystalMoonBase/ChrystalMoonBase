@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Habitat System
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

@@ -3,7 +3,7 @@
 ## Chrystal Moon Base — Ground-Truth Resource Document
 
 **Status:** Reference document — data-grounded, with sources
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Purpose:** This document is the *source of truth* for what materials actually
 exist at the Peary site, in what abundance, and what can realistically be
 extracted from them. All processing-module documents must be consistent with

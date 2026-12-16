@@ -1,7 +1,7 @@
 # M-Silicon — Silicon Extraction & Purification
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. Two very different products from one element: **structural silicon**
 (easy) and **solar/electronic silicon** (extremely demanding). For glass, ferrosilicon,
 and — the prize — locally made solar cells.

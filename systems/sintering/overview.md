@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Core Construction Process
 
 **Status:** Based on published research — not yet demonstrated at required scale  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

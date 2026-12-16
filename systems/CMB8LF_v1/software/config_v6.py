@@ -1,7 +1,7 @@
 # ============================================================
 # CMB8LF v1 — config_v6.py
 # Central configuration for brushless CAN architecture
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 # ── GPIO PINS (Pico W #1 — CAN Master) ──────────────────────

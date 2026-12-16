@@ -2,7 +2,7 @@
 # CMB8LF v1 — moteus_ctrl.py
 # moteus r4.11 Controller Interface
 # Higher-level abstraction on top of can_bus.py
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import time

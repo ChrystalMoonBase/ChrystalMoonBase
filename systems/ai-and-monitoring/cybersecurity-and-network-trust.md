@@ -2,7 +2,7 @@
 **Chrystal Moon Base — AI and Monitoring**
 
 **Status:** Concept proposal — security architecture, **not yet independently audited or penetration-tested**
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Last updated:** July 2026
 **Companion document:** `threat-scenario-analysis.md` (10-scenario stress test of this architecture)
 

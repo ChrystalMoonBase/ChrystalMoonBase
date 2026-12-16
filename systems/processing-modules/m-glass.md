@@ -1,7 +1,7 @@
 # M-Glass — Glass & Mineral Fibre
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. Domes, the **airtight sealing layer** for sintered-regolith rooms,
 optics, solar-cell substrate ("moonglass"), and mineral fibre for reinforcement.
 **Ground truth:** Peary highland / anorthosite (`PEARY-MATERIALS-REFERENCE.md`).

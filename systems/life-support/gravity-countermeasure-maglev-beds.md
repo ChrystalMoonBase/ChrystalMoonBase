@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — novel application, no prototype exists  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

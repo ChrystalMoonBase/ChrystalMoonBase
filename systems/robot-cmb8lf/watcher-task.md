@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > **Terminology updated (was "Watcher head").** An earlier version of this document
 > described the Watcher as one of four physical **heads** a robot would swap on. That is

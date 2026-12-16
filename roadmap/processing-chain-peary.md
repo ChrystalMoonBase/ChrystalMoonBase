@@ -3,7 +3,7 @@
 **Status:** Proposal and open questions — tentative. A qualitative map of which
 factories are useful at *highland Peary*, in what order, and how raw output becomes
 purified product. No quantities; those come later.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

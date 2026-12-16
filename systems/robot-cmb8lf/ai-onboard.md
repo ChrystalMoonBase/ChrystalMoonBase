@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — no software implementation exists  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

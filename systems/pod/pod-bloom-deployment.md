@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Phase 0.2 Technical Concept
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > This document describes a concept, not a tested design. The bloom deployment mechanism has not been prototyped. All descriptions are engineering proposals requiring ground validation.
 

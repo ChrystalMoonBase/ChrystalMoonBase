@@ -3,7 +3,7 @@
 
 **Status:** Speculative long-term vision  
 **Coordinates (proposed):** ~27.3°N, 147.9°E, Mare Moscoviense  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

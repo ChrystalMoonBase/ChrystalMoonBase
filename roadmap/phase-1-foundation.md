@@ -2,7 +2,7 @@
 ## Chrystal Moon Base
 
 **Status:** Long-term concept — requires Phase 0.2 success first  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

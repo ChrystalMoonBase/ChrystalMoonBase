@@ -3,7 +3,7 @@
 **Chrystal Moon Base · Phase 0.2**
 **Status:** Concept proposal — no prototype exists. Open question, not a specification. Revised 6 Dec 2026 (head-less, two-laser, four-finger hands).
 **Kinematic reference:** [Robugtix T8](https://www.robugtix.com) — 8 legs, 3 DOF/leg, verified platform
-**Licence:** CC0 (documents) · CERN-OHL-S-2.0 (hardware designs)
+**Licence:** CC BY-NC 4.0 (documents and hardware designs)
 
 ---
 

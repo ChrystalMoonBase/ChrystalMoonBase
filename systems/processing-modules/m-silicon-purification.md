@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal, sourced, maximum depth. Each purification step is treated
 as its own **sub-factory**. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3, heaviest purification in the base. Takes raw/structural silicon
 (~99 %, from M-Silicon) to **solar/electronic grade (<ppb, 6N–9N+)**. Feeds local
 solar-cell manufacture.

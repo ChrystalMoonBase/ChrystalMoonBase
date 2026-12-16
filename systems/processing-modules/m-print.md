@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Processing Module Concept
 
 **Status:** Concept proposal — no hardware exists  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

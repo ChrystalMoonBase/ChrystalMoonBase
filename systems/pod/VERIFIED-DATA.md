@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2**
 **Status:** Working document, 7 December 2026 (second pass, every source re-opened). Supersedes the unsourced mass figures in `overview.md`, `roadmap/phase-0.2-the-pod.md` and the website once reviewed. Nothing in the older documents has been deleted; they carry a pointer to this file.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > **Labels.** **[verified]** = the linked source states the number. **[calculated]** = our own arithmetic, inputs shown. **[unverified]** = no source, or only a secondary source. A launcher's or lander's capability to the lunar surface is always the operator's number to confirm, not ours.
 > **Credit rule.** Every source is credited by name in section 10. If we used your work and you want the credit changed, open an issue.

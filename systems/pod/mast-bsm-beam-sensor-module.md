@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Phase 0.2 Power Distribution
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

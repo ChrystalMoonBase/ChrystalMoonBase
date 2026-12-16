@@ -1,6 +1,6 @@
 # CMB-R1 Scale Model — leg.py  (PREMIUM BUILD)
 # Single-leg control with IK — DS3240 hip, MG996R knee/pitch, SG90 ankle
-# MicroPython · CC0
+# MicroPython · Proprietary, all rights reserved
 
 import math
 from servo import Servo

@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Validation Programme
 
 **Status:** Planning stage — no hardware exists yet  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

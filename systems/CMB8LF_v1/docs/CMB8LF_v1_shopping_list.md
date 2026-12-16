@@ -1,6 +1,6 @@
 # CMB8LF Prototype — Shopping List
 ## Phased per Build Month
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 See `BOM_v6.md` for full specifications and prices.
 

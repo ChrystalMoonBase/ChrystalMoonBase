@@ -3,7 +3,7 @@
 # Pi5 — Strategic AI · Navigation · CAN Bridge
 # Runs on Raspberry Pi 5 (Python 3.11+)
 # Requirements: pip install python-can asyncio
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import asyncio

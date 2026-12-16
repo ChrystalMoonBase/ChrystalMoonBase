@@ -4,8 +4,7 @@
 #   - 7.4V rail split over 2× 20A buck (A and B)
 #   - MAX_SIMUL_7V4_PER_BUCK = 6 → max 16.8A peak per buck ≤ 20A
 #   - INA226 addresses corrected (no conflict with PCA9685 0x40/0x41)
-# CC0
-
+# Proprietary · All rights reserved
 import time
 import machine
 

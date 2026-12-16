@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — no prototype exists  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0  
+**Licence:** CC BY-NC 4.0  
 **Last updated:** May 2026
 
 > This document combines the CMB8LF robot concept with an independent feasibility assessment. Every claim is referenced. Every uncertainty is stated. If you find an error, open a GitHub Issue.

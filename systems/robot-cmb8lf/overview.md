@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — not yet prototyped  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > This document describes a concept robot system. No physical prototype exists. All specifications are estimates and starting points for engineering. Corrections and improvements are actively sought.
 

@@ -42,10 +42,11 @@ The website at chrystalmoonbase.com supports multiple languages. If you can impr
 
 **Be humble.** This project was started by a non-engineer. Everyone here is working at the edge of what is known. Be patient with each other.
 
-**Keep it open.** Contributions to this repository are made under the following licences:
+**Keep it open.** Contributions to this repository are made under the following terms:
 
-- **Hardware designs** — contributed under CERN-OHL-S-2.0. By submitting hardware design contributions, you agree your work is released under CERN-OHL-S-2.0 and must be attributed accordingly.
-- **Documents and written content** — contributed under CC0 (Public Domain). No attribution required, though always appreciated.
+- **Hardware designs** — contributed under CC BY-NC 4.0. By submitting hardware design contributions, you agree your work is released under CC BY-NC 4.0 and must be attributed accordingly.
+- **Documents and written content** — contributed under CC BY-NC 4.0. You are credited in `CREDITS.md`.
+- **Commercial licensing grant** — so that the project can offer commercial licences (see `COMMERCIAL-LICENCE.md`), you also grant Berechja Kerkdijk and Nexus Ignis B.V. a perpetual, worldwide, non-exclusive right to include your contribution in such commercial licences and to sublicense it for that purpose. You keep the copyright in your contribution. (Draft wording, pending legal review.)
 - **Software** — the software (flight systems, AI, swarm coordination) is proprietary and is not open for external contribution at this time. If you have relevant software expertise and wish to collaborate, contact info@chrystalmoonbase.com directly.
 
 ---

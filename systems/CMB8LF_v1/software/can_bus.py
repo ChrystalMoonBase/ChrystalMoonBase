@@ -4,7 +4,7 @@
 # Wraps python-can + Canable USB-CAN adapter
 # pip install python-can
 # sudo ip link set can0 up type can bitrate 1000000
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import can

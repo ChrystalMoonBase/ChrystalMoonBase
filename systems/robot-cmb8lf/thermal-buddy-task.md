@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > **Terminology updated (was "Thermal Buddy head").** Cooling control is **not** a swappable
 > head — the annealing laser (second laser) is **integrated into every robot** (see `README.md`,

@@ -2,7 +2,7 @@
 
 > **Document:** `docs/infrastructure/peary-deployment.md`  
 > **Revision:** 4 · 2026  
-> **Licence:** CC0 1.0 Universal — Open Blueprint  
+> **Licence:** CC BY-NC 4.0 — Open Blueprint  
 > **Status:** Phase 0 · Planning
 
 ---
@@ -132,6 +132,6 @@ The central communications and coordination platform is a circular zone of 505 m
 
 ---
 
-*Chrystal Moon Base · Open Blueprint · CC0 1.0 Universal*  
+*Chrystal Moon Base · Open Blueprint · CC BY-NC 4.0*  
 *No flags. No patents. For all of humanity.*  
 *[chrystalmoonbase.com](https://chrystalmoonbase.com) · [github.com/ChrystalMoonBase](https://github.com/ChrystalMoonBase/ChrystalMoonBase)*

@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Spatial Planning Concept
 
 **Status:** Speculative concept — actual layout requires detailed site data 
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

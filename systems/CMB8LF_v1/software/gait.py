@@ -1,6 +1,6 @@
 # CMB8LF v1 — gait.py
 # Gait controller with thermally aware speed control
-# MicroPython · CC0
+# MicroPython · Proprietary, all rights reserved
 
 import time
 from config import TRIPOD_A, TRIPOD_B, GAIT_CYCLE_MS, GAIT_STEP_HEIGHT, GAIT_STEP_LENGTH

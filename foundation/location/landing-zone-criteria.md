@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Site Selection
 
 **Status:** Concept document  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

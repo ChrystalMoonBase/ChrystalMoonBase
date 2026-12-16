@@ -1,6 +1,6 @@
 # CMB8LF Prototype — Supplier Contact Templates v6
 ## Order emails for all critical components
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 ---
 
@@ -74,7 +74,7 @@ I am interested in:
 2. C15713 MEMS-FPI spectrometer (SWIR) — 2 units
    For water-ice detection (1490-1850nm)
 
-Project: Chrystal Moon Base (ESA OSIP qualified open-source)
+Project: Chrystal Moon Base (ESA OSIP qualified, openly published)
 Please advise on pricing, availability, and whether
 evaluation units are available for research projects.
 
@@ -106,7 +106,7 @@ The camera will be mounted on the robot head,
 interfaced directly to an NVIDIA Jetson Orin Nano.
 
 Project: Chrystal Moon Base (github.com/ChrystalMoonBase)
-ESA OSIP qualified — open hardware (CERN-OHL-S) & open docs (CC0)
+ESA OSIP qualified — designs and docs published under CC BY-NC 4.0
 
 Please advise on the most suitable model for this application,
 pricing, and whether academic/research pricing applies.
@@ -180,7 +180,7 @@ I am developing a lunar surface robot prototype requiring
 PEEK-CF structural components. I am evaluating the
 FUNMAT HT Enhanced as my primary production printer.
 
-Project: Chrystal Moon Base — ESA OSIP qualified open-source
+Project: Chrystal Moon Base — ESA OSIP qualified, openly published
 lunar construction robot. Full details: chrystalmoonbase.com
 
 Please provide:

@@ -13,7 +13,7 @@
 > magnet paired with a passive layered dome — *might*, one day, in principle, have any
 > role at a CMB habitat. The magnet would bend charged particles; the dome would catch the
 > neutrons the magnet cannot. It is fully separated from the hard CMB pillars. CMB is an
-> independent, open-source project developed by a founder with a vision who is learning as
+> independent, openly published project developed by a founder with a vision who is learning as
 > he goes, so this is written humbly and tentatively. Wherever the sources are more
 > cautious than an earlier, more optimistic version of this idea, the sources win — and
 > even the sources describe an unsolved problem.

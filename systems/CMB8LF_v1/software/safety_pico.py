@@ -2,7 +2,7 @@
 # CMB8LF v1 — safety_pico.py
 # Pico W #2 — Safety · Thermal · Web Interface
 # MicroPython · Independent of Pico W #1 and Pi5
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import time

@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal, sourced. Tentative — **the hardest local-supply problem
 for the atmosphere.**
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. A breathable atmosphere is not pure oxygen — it needs an inert
 **buffer gas** (to lower fire risk and match partial pressures). Sourcing it at Peary is
 genuinely difficult.

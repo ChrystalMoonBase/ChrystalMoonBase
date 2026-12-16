@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Superseded, 2026-07-20. Kept for historical record only.  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > **Why this is archived.** This document describes a physical bayonet-coupling mechanism
 > for swapping distinct sensor "heads" onto the CMB8LF chassis. That design direction

@@ -40,20 +40,20 @@ Wording to use: "Based on data from NASA". Never "with NASA" or "approved by NAS
 
 ## Licences of this project (current, from `LICENSE.md`)
 
-- Hardware designs, schematics and documents: open, CERN-OHL-S-2.0.
+- Hardware designs, schematics and documents: published under CC BY-NC 4.0 (attribution required, non-commercial); commercial use by written licence.
 - Software: proprietary.
 
 ## The game (founder decision, 15 Dec 2026)
 
-The 1:1 game of the base is software. As with the robot, the schematics are open and anyone may build from them, but the game's source code and project files are proprietary and are not published. Players may play it, review it and comment on it.
+The 1:1 game of the base is software. As with the robot, the schematics are published (CC BY-NC 4.0) and anyone may build from them for non-commercial purposes, but the game's source code and project files are proprietary and are not published. Players may play it, review it and comment on it.
 
 Consequences:
 
 - Only sources that allow closed use go into the game: public domain, CC0, and permissive licences with credit. No share-alike or non-commercial material in the game.
 - The register column `usable_in_closed_game` records this per source: `yes`, `no`, or `check` (not yet verified).
-- The open repository keeps stating its own licences. Whether designs contributed by others under CERN-OHL-S may be used inside a closed game depends on `CONTRIBUTING.md` and needs legal review **[?]**.
+- The open repository keeps stating its own licences. Designs contributed by others come under CC BY-NC 4.0 plus the commercial licensing grant in `CONTRIBUTING.md`; whether that grant is enough for use inside a closed game needs legal review **[?]**.
 - The game engine (probably Unreal) has its own terms, to be read before the engine is fixed **[?]**.
-- Proposed sentence for `LICENSE.md`, after legal review: "The 1:1 simulation of the base and its source code are software and fall under the proprietary software licence; the designs and documents they are built from remain open." **[?]**
+- Proposed sentence for `LICENSE.md`, after legal review: "The 1:1 simulation of the base and its source code are software and fall under the proprietary software licence; the designs and documents they are built from remain published under CC BY-NC 4.0." **[?]**
 
 ## How the register is kept
 

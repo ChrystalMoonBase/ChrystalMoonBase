@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2 · Variant A**
 **Status:** Concept. Every number is an estimate; sources and labels are in [VERIFIED-DATA.md](./VERIFIED-DATA.md).
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > The Pathfinder is **not** a small version of the full pod. It is the smallest mission that still proves the things nobody has shown on the Moon: robots that sinter and anneal regolith, a vertical solar mast at the pole, and the laser power link to the robots.
 

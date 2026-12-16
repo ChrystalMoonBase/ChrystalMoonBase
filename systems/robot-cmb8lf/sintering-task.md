@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal — nothing here is tested or validated  
-**Licence:** CC0  
+**Licence:** CC BY-NC 4.0  
 **Revised:** 2026-12-05
 
 > **Terminology.** Sintering is **not** a swappable head. The lasers are integrated

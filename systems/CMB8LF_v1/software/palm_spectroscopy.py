@@ -8,7 +8,7 @@
 # CAN output: only compressed mineral array
 # NEVER raw spectral data over CAN bus
 #
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 # LIBS TECHNICAL NOTE:
 #   Micro-LIBS requires high peak powers (>100 kW, ns pulses)

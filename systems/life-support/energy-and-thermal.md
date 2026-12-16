@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — significant uncertainties remain
 **Author:** Berechja Kerkdijk
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > This document records design reasoning, not settled engineering. Every claim about shielding, heating, or power continuity is offered for review. Where the physics sets a hard limit, that limit is stated plainly; where a solution is hoped for but unproven, it is flagged as an open question. Contributions from radiation physicists, thermal engineers, and power-systems engineers are specifically invited.
 

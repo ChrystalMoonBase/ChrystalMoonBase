@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal with sourced technical grounding. Schematics are
 *conceptual*, not engineering drawings — flagged as such.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role in the chain:** Stage 1 — comes **first**, before MRE and before any
 purification. Turns raw regolith directly into structure (floors, walls, halls,
 underground rooms, silos). Lowest purity requirement (none), highest urgency.

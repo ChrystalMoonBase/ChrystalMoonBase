@@ -30,7 +30,7 @@
 
   <!-- Title -->
   <text class="label label-lg orange" x="600" y="30" text-anchor="middle">CMB8LF v1 — Wiring Diagram v6</text>
-  <text class="label label-sm gray" x="600" y="46" text-anchor="middle">CAN bus · Power · Data · Spectroscopy — CC0 · Chrystal Moon Base · 2026</text>
+  <text class="label label-sm gray" x="600" y="46" text-anchor="middle">CAN bus · Power · Data · Spectroscopy — CC BY-NC 4.0 · Chrystal Moon Base · 2026</text>
 
   <!-- ── BODY CORE ─────────────────────────────────────── -->
   <rect class="panel" x="440" y="60" width="320" height="220" rx="8"/>
@@ -189,6 +189,6 @@
 
   <!-- Footer -->
   <text class="label label-sm gray" x="600" y="780" text-anchor="middle">
-    CMB8LF v1 · Wiring Diagram v6 · CC0 2026 · Chrystal Moon Base · github.com/ChrystalMoonBase
+    CMB8LF v1 · Wiring Diagram v6 · CC BY-NC 4.0 · 2026 · Chrystal Moon Base · github.com/ChrystalMoonBase
   </text>
 </svg>

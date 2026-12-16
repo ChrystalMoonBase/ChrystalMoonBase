@@ -3,7 +3,7 @@
 
 **Status:** Speculative long-term vision  
 **Coordinates (proposed):** 88.63°N, ~33°E  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

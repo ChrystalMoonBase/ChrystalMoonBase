@@ -3,7 +3,7 @@
 **Status:** Parked concept — **explicitly NOT part of the first base.** Described so
 the idea is recorded and can be picked up later, without competing with first-base
 priorities.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

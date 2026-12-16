@@ -1,7 +1,7 @@
 # CMB8LF-S1-HL — Dimensions (delta)
 
 **Variant:** Head-less · **Base dimensions:** `../CMB8LF_v1/docs/DIMENSIONS_v2.md`
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 All body, leg, coupling and motor dimensions are **identical to the base** and are not
 repeated here. This file gives only the **new sensor-position dimensions** introduced by the

@@ -3,7 +3,7 @@
 # Sensor manager for the head-less build: body-integrated
 # sensing + the human override camera feed. Replaces the
 # head's pan/tilt sensor handling. Runs on the Jetson.
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 #
 # Works with (shared base, unchanged):

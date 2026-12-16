@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Phase 0.2 Systems
 
 **Status:** Revised estimate — significant uncertainties remain  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > All figures are estimates based on published data and physics calculations. None have been validated experimentally. The power budget is the single most important uncertainty in the Pod concept.
 

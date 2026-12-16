@@ -3,7 +3,7 @@
 ### (formerly "M-Basalt" — renamed; see note)
 
 **Status:** Concept proposal — properties uncharacterised
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Ground truth:** `PEARY-MATERIALS-REFERENCE.md`
 
 ---

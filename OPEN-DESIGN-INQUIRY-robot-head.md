@@ -111,8 +111,7 @@ We are asking, plainly:
 4. If you would **step back to the detachable head**, what is the deciding reason?
 
 Honest "you got this wrong because…" answers are the most useful kind. The full design is
-open (`github.com/ChrystalMoonBase`, `chrystalmoonbase.com`); hardware under CERN-OHL-S-2.0,
-docs under CC0.
+open (`github.com/ChrystalMoonBase`, `chrystalmoonbase.com`); designs and docs under CC BY-NC 4.0.
 
 > **Note:** the head-less direction is not just a sketch — a **complete parallel prototype
 > variant** is already worked out at `systems/CMB8LF_v1/` (head-less files named `*_HL_*`) (BOM, CAD, schematics, firmware).

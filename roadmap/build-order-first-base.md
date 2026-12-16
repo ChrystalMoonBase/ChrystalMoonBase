@@ -1,7 +1,7 @@
 # Build Order — The First Base
 
 **Status:** Concept proposal (the working sequence for the first base)
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Guiding principle:** *Slow but sure — on the way to maturity.*
 
 ---

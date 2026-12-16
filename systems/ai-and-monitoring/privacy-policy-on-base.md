@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Governance
 
 **Status:** Founding concept document  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

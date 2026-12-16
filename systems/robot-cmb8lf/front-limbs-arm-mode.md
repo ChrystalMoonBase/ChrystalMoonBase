@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal (revised 6 Dec 2026: head-less robot, four-finger laser hand)  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

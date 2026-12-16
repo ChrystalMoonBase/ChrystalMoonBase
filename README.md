@@ -1,11 +1,11 @@
 # Chrystal Moon Base
-## Official Open-Source Repository
+## Official Public Repository
 
 **A concept proposal for a permanent Moon base built from local lunar materials by autonomous robots.**
 No flags. No patents. For all of humanity.
 
 **Website:** https://chrystalmoonbase.com
-**Licence:** Hardware: CERN-OHL-S-2.0 · Documents: CC0 · Software: Proprietary (not published)
+**Licence:** Designs and documents: CC BY-NC 4.0 (attribution required; commercial use by licence) · Software: Proprietary (final software not published; early v1 prototype code can be read for reference)
 **Status:** Phase 0 — Earth demonstrators (concept and planning stage)
 **ESA OSIP:** Qualified — Open for Discussion · 2026
 
@@ -13,7 +13,7 @@ No flags. No patents. For all of humanity.
 
 ## What This Is
 
-Chrystal Moon Base is an open-source concept for building a permanent human settlement on the lunar north pole (Peary Crater rim, 88.63°N) using:
+Chrystal Moon Base is an openly published concept for building a permanent human settlement on the lunar north pole (Peary Crater rim, 88.63°N) using:
 
 - **Autonomous octopod robots** (CMB8LF) — identical sinter robots powered by laser beamed from a ~35-metre solar mast, working together with an Excavator and Ferries (garage capacity 16 robots; the mix is a wish, see [`systems/robot-fleet/README.md`](systems/robot-fleet/README.md))
 - **In-situ laser sintering** — fusing Peary highland regolith (anorthosite) into structural sintered glass-ceramic floors, walls, and dome foundations
@@ -62,7 +62,7 @@ The **CMB8LF Prototype** (Chrystal Moon Base 8 Legged Freaks, version 1) is a 1:
 foundation/
   governance/         CMB authority, tenant model, Earth relationship
   location/           Why Peary Crater — site selection and data
-  philosophy/         Open-source principles, civilisation blueprint
+  philosophy/         Open-publication principles, civilisation blueprint
 
 media/                Pitch, technical, and vision one-pagers
 
@@ -77,7 +77,7 @@ roadmap/
 
 systems/
   CMB8LF_v1/          ← Scale prototype robot (BUILD THIS FIRST)
-    cad/              All 3D models (OpenSCAD) — open hardware
+    cad/              All 3D models (OpenSCAD) — hardware designs
     docs/             BOM, assembly, shopping list
     diagrams/         Wiring, system overview
     (software is proprietary and kept in a separate private repository)

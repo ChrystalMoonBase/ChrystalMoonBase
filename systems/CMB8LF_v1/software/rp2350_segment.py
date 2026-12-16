@@ -3,7 +3,7 @@
 # RP2350 Mini AI — Per Segment Controller
 # Runs on every RP2350 in every bone segment (×24 + head)
 # MicroPython
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 # Functions:
 #   - Local sensor fusion (temp · voltage · strain)

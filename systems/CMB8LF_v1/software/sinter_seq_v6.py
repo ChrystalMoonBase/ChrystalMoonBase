@@ -2,7 +2,7 @@
 # CMB8LF v1 — sinter_seq_v6.py
 # Laser Sinter Sequencer
 # Peary Highland Anorthosite Simulant
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 #
 # L1: 808nm · 2W · sinter · small spot ⌀0.15mm

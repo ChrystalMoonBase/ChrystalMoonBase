@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Governance
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 
@@ -18,7 +18,7 @@ CMB interprets this as: the Moon belongs to all of humanity. What is built there
 
 CMB seeks partnerships with space agencies, not subordination to them. The relationship is:
 
-- CMB provides the open-source concept and the founding infrastructure
+- CMB provides the openly published concept and the founding infrastructure
 - Space agencies provide technical expertise, launch capability, institutional credibility, and resources
 - Both parties benefit from the collaboration
 - Neither party controls the other

@@ -1,6 +1,6 @@
 # CMB-R1 Scale Model — web.py
 # WiFi access point + simple web control interface
-# MicroPython · CC0
+# MicroPython · Proprietary, all rights reserved
 
 import network
 import socket

@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — CMB8LF Robot Fleet
 
 **Status:** Concept proposal — failure strategy, not yet validated
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Last updated:** 2026
 
 > A construction fleet operating for years on the Moon with no human hands on site will suffer failures. The design assumption is **not** that robots do not fail — it is that the fleet *degrades gracefully* instead of failing catastrophically. No single robot failure should stop construction, and most failures should be recoverable by the fleet itself. This document consolidates the failure scenarios and the layered response to each, building on the existing Watcher (`watcher-task.md`), leg-swap and spare-parts depot (`spare-parts-storage-in-pod.md`), and swarm-logic (`swarm-logic.md`) systems.

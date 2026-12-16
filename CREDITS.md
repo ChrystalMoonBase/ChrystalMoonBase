@@ -35,4 +35,4 @@ The open-source software community — particularly the Linux project — provid
 
 ---
 
-*Hardware contributions are made under CERN-OHL-S-2.0. Document contributions are released under CC0 (Public Domain). Software is proprietary and not open for external contribution. Contributors retain attribution for their work in all cases.*
+*Hardware and document contributions are made under CC BY-NC 4.0, with the commercial licensing grant described in CONTRIBUTING.md. Software is proprietary and not open for external contribution. Contributors retain attribution for their work in all cases.*

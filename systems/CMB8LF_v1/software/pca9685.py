@@ -1,6 +1,6 @@
 # CMB-R1 Scale Model — pca9685.py
 # PCA9685 16-channel PWM driver with failsafe
-# MicroPython · CC0
+# MicroPython · Proprietary, all rights reserved
 
 import time
 from machine import I2C

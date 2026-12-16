@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Phase 0.2 Structural Concept
 
 **Status:** Concept proposal — preferred by founder, final selection for engineers  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

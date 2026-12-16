@@ -3,7 +3,7 @@
 // Head-Less variant config — OVERRIDES ONLY
 // Includes the shared base config; adds body-integrated
 // sensor positions. Does NOT redefine shared dimensions.
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 // Pull in ALL shared dimensions (body, legs, couplings, motors).

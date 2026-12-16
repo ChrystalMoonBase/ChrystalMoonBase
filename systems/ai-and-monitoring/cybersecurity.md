@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — AI and Monitoring
 
 **Status:** Concept proposal — security architecture, not yet audited
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Last updated:** 2026
 
 > CMB publishes its designs openly. That makes "security through obscurity" impossible and undesirable — the whole world may know how the system is built. Security must therefore live in cryptography and trust architecture, not in secrecy. This is a strength, not a weakness: the same principle underlies all serious encryption, where the method is public and only the key is secret. This document describes the layered defence and is explicit about where the real risk concentrates.
@@ -65,6 +65,6 @@ This is not a flaw in the design — it is simply where the risk relocates, and 
 2. Exact cryptographic schemes (signature algorithm, key lengths, post-quantum considerations given a multi-decade timeline).
 3. Update-signing key custody, rotation, revocation, and recovery procedures (see above).
 4. Behaviour under a degraded or jammed link during a real attack — does the network fail safe (hold position, autonomous safe mode) rather than fail open?
-5. How the open-source publication boundary is drawn so that designs are open while live keys, signed binaries, and operational secrets are never published (consistent with `LICENSE-SOFTWARE.md`, which keeps flight software proprietary).
+5. How the publication boundary is drawn so that designs are open while live keys, signed binaries, and operational secrets are never published (consistent with `LICENSE-SOFTWARE.md`, which keeps flight software proprietary).
 
 *Security researchers and cryptography engineers are explicitly invited to review and challenge this architecture via GitHub Issues. Responsible-disclosure contact: info@chrystalmoonbase.com.*

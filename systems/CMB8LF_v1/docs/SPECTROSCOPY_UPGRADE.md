@@ -1,6 +1,6 @@
 # CMB8LF Prototype — Spectroscopic Sensor Suite
 ## Layered Material Analysis for ISRU Optimization
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 ---
 
@@ -138,4 +138,4 @@ CAN message (max 40 bytes):
 
 ---
 
-*SPECTROSCOPY_UPGRADE.md · CMB8LF Prototype · CC0 2026*
+*SPECTROSCOPY_UPGRADE.md · CMB8LF Prototype · CC BY-NC 4.0 · 2026*

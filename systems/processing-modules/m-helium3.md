@@ -7,7 +7,7 @@ in the maria, and helium is preferentially **retained in ilmenite** (Ti-rich mar
 Peary lacks. So He-3 mining gives roughly half the (already tiny) yield, in minerals that
 release it poorly. **No He-3 factory is planned for the first base.** Kept only as a
 record / possible far-future mare-phase activity (see `roadmap/.../mare-production-base.md`).
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

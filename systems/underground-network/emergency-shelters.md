@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal 
 **Author:** Berechja Kerkdijk 
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > This is one of the most important documents in the entire repository. The emergency shelter system is not optional infrastructure — it is the last line of defence between 500 people and death on another world. It must be designed, built, tested, and maintained with the highest priority of any system on the base.
 

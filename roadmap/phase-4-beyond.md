@@ -2,7 +2,7 @@
 ## Chrystal Moon Base
 
 **Status:** Highly speculative — 22nd century and beyond  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

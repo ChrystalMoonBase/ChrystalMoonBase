@@ -1,7 +1,7 @@
 # CMB8LF-S1-HL — Bill of Materials (delta against standard)
 
 **Variant:** Head-less · **Base:** `../CMB8LF_v1/CMB8LF_v1_BOM_v6.md`
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 This BOM lists **only what differs** from the standard prototype BOM. Everything not listed
 here (legs, motors, moteus, CAN bus, Jetson, power, laser-palm, coupling, structure, filament)

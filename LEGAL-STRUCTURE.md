@@ -5,7 +5,7 @@
 **Status:** This document describes the intended structure. There is **one legal
 entity — Nexus Ignis B.V.** — a Dutch private limited company with **three internal
 divisions**: (1) 3D-printing (commercial), (2) robotics (commercial), and (3)
-Chrystal Moon Base (CMB), the open-source initiative. The earlier "two-entity"
+Chrystal Moon Base (CMB), the openly published initiative. The earlier "two-entity"
 model (a separate future robotics company) and the Stichting (foundation) plan are
 both **dropped**.
 
@@ -15,9 +15,7 @@ both **dropped**.
 
 There is one company: **Nexus Ignis B.V.**, organised in three divisions —
 3D-printing, robotics, and CMB. The 3D-printing and robotics divisions are
-commercial and earn the revenue. The **CMB division is open source, with one
-exception: the software.** Hardware designs are open (CERN-OHL-S-2.0), documents
-are public domain (CC0), and **all control/firmware software is proprietary** and
+commercial and earn the revenue. The **CMB division publishes its designs and documents openly, with two limits: no commercial use without a licence, and the software stays proprietary.** Hardware designs and documents are published under CC BY-NC 4.0 (attribution required, non-commercial; commercial use by written licence), and **all control/firmware software is proprietary** and
 kept in a separate private repository. CMB itself makes no profit; the commercial
 divisions fund it. Nothing here is hidden.
 
@@ -33,20 +31,20 @@ divisions:
   3D-printing services. Primary revenue today.
 - **Robotics division (commercial)** — grows out of the CMB8LF robot programme;
   intended commercial activity.
-- **CMB division (open-source, no revenue)** — researches and openly publishes
+- **CMB division (openly published, no revenue of its own)** — researches and openly publishes
   technology for a permanent lunar presence using in-situ materials, for the
   benefit of all humanity, with no claim to lunar territory.
 
 There is **no separate robotics company** and **no Stichting** — both earlier ideas
 are dropped. Robotics is a division *inside* Nexus Ignis B.V.
 
-**Why a B.V. and not a Stichting (foundation):** A B.V. is legally free to publish, license openly, and give away its own work for nothing — open licensing (CC0, CERN-OHL) is fully permitted, and the company simply bears the cost. CMB does not need a separate non-profit legal person to be open. Keeping CMB as a division of Nexus Ignis B.V. is simpler and avoids setting up a parallel foundation.
+**Why a B.V. and not a Stichting (foundation):** A B.V. is legally free to publish, license openly, and give away its own work for nothing — open publication under a licence of its choice (here CC BY-NC 4.0) is fully permitted, and the company simply bears the cost. CMB does not need a separate non-profit legal person to be open. Keeping CMB as a division of Nexus Ignis B.V. is simpler and avoids setting up a parallel foundation.
 
-**Honest caveat — openness is policy, not an irreversible legal lock.** A Stichting, by its statutes, *cannot* distribute profit; that permanence is its one real advantage. Under a B.V., the commitment to keep the CMB division open rests on the owner's choice as company policy. A future owner could, in principle, change that policy. We state this plainly rather than imply a guarantee that does not exist. The mitigation is transparency: the open licences already granted (CC0, CERN-OHL-S) are irrevocable for everything already published — once released, it stays released.
+**Honest caveat — openness is policy, not an irreversible legal lock.** A Stichting, by its statutes, *cannot* distribute profit; that permanence is its one real advantage. Under a B.V., the commitment to keep the CMB division open rests on the owner's choice as company policy. A future owner could, in principle, change that policy. We state this plainly rather than imply a guarantee that does not exist. The mitigation is transparency: licences already granted are irrevocable for copies already obtained: everything published before 16 December 2026 under CC0 or CERN-OHL-S-2.0 stays usable under those terms for those who have it.
 
 **Mission of the CMB division:** To research, develop, and openly publish technology for building a permanent human presence on the Moon using in-situ lunar materials, for the benefit of all humanity, with no claim to lunar territory.
 
-**Intellectual property:** CMB intellectual property is held by Berechja Kerkdijk and Nexus Ignis B.V. The hardware and document IP, once published, is open and irrevocably licensed as such. The software IP is retained (proprietary) and not published.
+**Intellectual property:** CMB intellectual property is held by Berechja Kerkdijk and Nexus Ignis B.V. The hardware and document IP, once published, is open and irrevocably licensed as such. The software IP is retained (proprietary). The final software is not published; early prototype code may be read for reference only.
 
 **No territory claim:** CMB claims no part of the lunar surface. The Outer Space Treaty (1967) Article II prohibits national appropriation of the Moon; CMB applies the same principle to itself and to any private entity.
 
@@ -58,9 +56,9 @@ are dropped. Robotics is a division *inside* Nexus Ignis B.V.
 
 ## 2. What Is Open and What Is Not
 
-### 2a. Hardware Designs — CERN-OHL-S-2.0
+### 2a. Hardware Designs — CC BY-NC 4.0
 
-The following are open source under the CERN Open Hardware Licence Version 2 — Strongly Reciprocal:
+The following are published under Creative Commons Attribution-NonCommercial 4.0:
 
 - CMB8LF robot chassis (CMB8LF Prototype scale and CMB8LF lunar) — mechanical design, leg architecture, palm-laser and four-finger-hand interfaces
 - The mast structure — segments, deployment mechanism, anchoring variants
@@ -68,13 +66,13 @@ The following are open source under the CERN Open Hardware Licence Version 2 —
 - All dome architecture designs
 - All processing module concepts (M-Glass, M-Aluminium, M-O2, and all others)
 
-**In practice:** You may build a CMB8LF chassis. You may modify and sell hardware based on these designs. You must credit "Chrystal Moon Base / Nexus Ignis B.V. / Berechja Kerkdijk" and share modifications under the same licence.
+**In practice:** You may build a CMB8LF chassis for non-commercial purposes and modify the designs. You must credit "Chrystal Moon Base / Nexus Ignis B.V. / Berechja Kerkdijk" and indicate any modifications you made. Selling hardware built from these designs, or earning money with them in another way, needs a commercial licence: see [COMMERCIAL-LICENCE.md](./COMMERCIAL-LICENCE.md).
 
 Full licence text: [LICENSE-HARDWARE.md](./LICENSE-HARDWARE.md)
 
-### 2b. Documents and Written Content — CC0 1.0 Universal (Public Domain)
+### 2b. Documents and Written Content — CC BY-NC 4.0
 
-All written documents in this repository are released under CC0. No attribution required, though appreciated.
+All written documents in this repository are published under CC BY-NC 4.0 (same terms as above). Attribution is required.
 
 ### 2c. Software — Proprietary
 
@@ -89,7 +87,7 @@ The following remain proprietary to Nexus Ignis B.V. and are kept in a SEPARATE 
 
 **No software source code is published in this repository.**
 
-**Why:** Open hardware lets anyone build their own robot. Proprietary software protects the supporting company's ability to sustain the initiative financially over a very long timeframe. This position is company policy of the single owner.
+**Why:** Published designs let anyone build their own robot for non-commercial purposes. Proprietary software protects the supporting company's ability to sustain the initiative financially over a very long timeframe. This position is company policy of the single owner.
 
 Full notice: [LICENSE-SOFTWARE.md](./LICENSE-SOFTWARE.md)
 
@@ -111,9 +109,9 @@ Full notice: [LICENSE-SOFTWARE.md](./LICENSE-SOFTWARE.md)
 |---|---|
 | **Nexus Ignis B.V.** | PEEK / high-performance polymer 3D-printing service (Limburg). Legal entity behind CMB. Revenue source. ESA BIC trajectory. Materials learning platform for CMB. |
 | **Future robotics entity** | Intended second commercial pillar, growing from the CMB8LF robot programme. Name to be decided. |
-| **CMB (the initiative)** | Open-source, non-profit. Borne by the above. Makes no profit, claims no ground. |
+| **CMB (the initiative)** | Openly published, non-profit in purpose. Borne by the above. Claims no ground. Commercial use by third parties goes through a licence. |
 
-Any commercial use of CMB open-hardware designs by third parties is governed by CERN-OHL-S-2.0 (attribution + share-alike). The open licences apply equally to everyone, including the supporting companies.
+Any commercial use of CMB designs and documents by third parties needs a written commercial licence (see [COMMERCIAL-LICENCE.md](./COMMERCIAL-LICENCE.md)). The non-commercial licence applies equally to everyone.
 
 ---
 
@@ -121,7 +119,7 @@ Any commercial use of CMB open-hardware designs by third parties is governed by 
 
 This initiative claims no ownership of any part of the lunar surface. The Outer Space Treaty (1967) Article II prohibits national appropriation of the Moon. CMB interprets this as applying to private entities as well.
 
-We own hardware designs and publish them openly. We do not own ground.
+We own our designs and publish them openly. We do not own ground.
 
 ---
 

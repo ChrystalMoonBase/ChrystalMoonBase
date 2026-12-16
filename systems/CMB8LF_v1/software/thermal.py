@@ -1,6 +1,6 @@
 # CMB8LF v1 — thermal.py
 # Thermal management: monitoring, duty-cycle limiting, cooldown posture
-# Raspberry Pi Pico W · MicroPython · CC0
+# Raspberry Pi Pico W · MicroPython · Proprietary, all rights reserved
 #
 # Idea: ChatGPT (vacuum thermal analysis)
 # Implementation: adapted to existing CMB8LF v1 architecture

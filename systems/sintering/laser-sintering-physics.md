@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Sintering Reference
 
 **Status:** Reference document based on published research  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

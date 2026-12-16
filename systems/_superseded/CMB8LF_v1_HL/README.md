@@ -2,7 +2,7 @@
 
 **Status:** Complete parallel design, ready to build if selected
 **Author:** Berechja Kerkdijk
-**Licence:** Hardware: CERN-OHL-S-2.0 · Software: Proprietary (separate private repo) · Docs: CC0
+**Licence:** Designs and docs: CC BY-NC 4.0 · Software: Proprietary (separate private repo)
 
 > **What this is.** A fully worked-out **head-less** version of the CMB8LF-S1 prototype,
 > built and documented *in parallel* with the standard head variant (`../CMB8LF_v1/`). It

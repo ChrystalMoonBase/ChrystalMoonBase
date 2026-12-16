@@ -1,7 +1,7 @@
 # M-Waste & Recycling — The Near-Closed Loop
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** The connective tissue of the whole factory landscape: where every "waste"
 stream goes. The guiding finding — **there is almost no true waste; most residues are
 feedstock for something else.**

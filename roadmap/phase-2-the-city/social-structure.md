@@ -3,7 +3,7 @@
 
 **Status:** Speculative concept — long-term thinking 
 **Author:** Berechja Kerkdijk 
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Foundation / Location
 
 **Status:** Concept proposal — strategy, not a validated flight design
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Last updated:** 2026
 
 > Landing is the single highest-risk moment of the entire mission. A large fraction of recent robotic lunar landing attempts have failed, most often in the terminal descent phase. This document sets out how the Pod is intended to reach a narrow illuminated peak on the Peary rim accurately — and why the strategy deliberately includes redundancy that a cost-driven design might cut.

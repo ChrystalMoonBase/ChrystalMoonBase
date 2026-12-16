@@ -3,7 +3,7 @@
 // Laser Palm + 4-Finger Gripper
 // Dimensions calculated: span 110mm · palm 70mm wide
 // 808nm sinter · 976nm anneal · grip recesses compatible
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 include <CMB8LF_v1_vacuum_config.scad>

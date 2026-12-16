@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — not yet prototyped  
 **Author:** Berechja Kerkdijk  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > This document describes the founder's vision for the CMB8LF chassis in detail. Engineering decisions — materials, exact dimensions, specific mechanisms — remain open for expert input. The vision sets the direction. Engineers determine the execution.
 

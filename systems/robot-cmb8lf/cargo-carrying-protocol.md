@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Multi-Robot Logistics
 
 **Status:** Concept proposal — not yet demonstrated  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

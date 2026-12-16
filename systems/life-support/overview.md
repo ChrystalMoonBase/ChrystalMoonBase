@@ -2,7 +2,7 @@
 ## Chrystal Moon Base
 
 **Status:** Concept proposal — life support engineering is a specialised discipline  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > Life support system design for permanent lunar habitation is one of the most complex engineering challenges in this entire project. This overview is a starting framework. Detailed engineering of each subsystem requires specialist expertise that is explicitly invited via GitHub contributions.
 

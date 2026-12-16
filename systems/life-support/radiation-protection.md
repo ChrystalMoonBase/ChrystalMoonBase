@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Life Support
 
 **Status:** Concept proposal based on published radiation environment data  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

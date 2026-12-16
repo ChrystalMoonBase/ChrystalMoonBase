@@ -1,7 +1,7 @@
 # M-Iron — Iron & Ferrosilicon
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. A **co-product**, not a primary target — highland Peary is iron-poor
 (~5 wt% FeO). The realistic product is **ferrosilicon alloy**, useful as-is.
 **Ground truth:** Peary highland / anorthosite (`PEARY-MATERIALS-REFERENCE.md`).

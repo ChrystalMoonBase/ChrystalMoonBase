@@ -2,7 +2,7 @@
 // CMB8LF v1 — body_chassis.scad
 // Body Chassis — Spin Geometrie · 9 Koppelingspunten
 // PEEK-CF · Two halves (too large for 1 print)
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 include <CMB8LF_v1_vacuum_config.scad>

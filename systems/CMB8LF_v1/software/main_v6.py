@@ -3,7 +3,7 @@
 # Chrystal Moon Base · 8 Legged Freaks
 # Completely rewritten for brushless CAN bus architecture
 # Platform: Raspberry Pi Pico W (×2) + Pi5 coordination
-# CC0 · Berechja Kerkdijk · 2026
+# Proprietary · All rights reserved · Berechja Kerkdijk · 2026
 # ============================================================
 # PICO W #1 — CAN MASTER (this file)
 #   - Wave gait coordination

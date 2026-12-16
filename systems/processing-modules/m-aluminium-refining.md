@@ -1,7 +1,7 @@
 # M-Aluminium-Refining — Ultra-Pure Aluminium (Electrorefining)
 
 **Status:** Concept proposal, sourced, maximum depth. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. Takes structural aluminium (from M-Aluminium / metal separation) to
 **electrical/electronic grade (~99.99 %)** where conductivity or fine fabrication needs
 it. Structural uses do **not** need this step.

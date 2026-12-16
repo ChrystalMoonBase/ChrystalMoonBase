@@ -1,7 +1,7 @@
 # M-Cement — Geopolymer Binder (Low-Energy Construction)
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 1 (build line). A **low-energy alternative/complement to sintering**:
 a castable binder for silos, walls, landing pads and 3D-printed structure — without
 high-temperature melting.

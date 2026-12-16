@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2**
 **Status:** Revised 6 Dec 2026
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

@@ -2,7 +2,7 @@
 ## Chrystal Moon Base
 
 **Status:** Speculative long-term vision  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

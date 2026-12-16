@@ -2,7 +2,7 @@
 # CMB8LF v1 — wave_gait_v6.py
 # Wave Gait Controller — 1 leg at a time · 7 always on the ground
 # Maximum stability · Spider pattern
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import asyncio

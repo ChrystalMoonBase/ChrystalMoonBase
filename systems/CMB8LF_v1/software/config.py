@@ -1,8 +1,7 @@
 # CMB-R1 Scale Model — config.py  (PREMIUM BUILD)
 # Chrystal Moon Base · Phase 0 Demonstrator
 # MicroPython · Raspberry Pi Pico W
-# CC0
-
+# Proprietary · All rights reserved
 # ── SERVO ARCHITECTURE ────────────────────────────────────────────────────────
 #
 #  Hip rotation (hip_rot)   → DS3240  35 kg/cm @ 7.4 V  — directly on LiPo

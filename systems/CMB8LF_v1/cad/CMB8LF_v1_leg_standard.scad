@@ -2,7 +2,7 @@
 // CMB8LF v1 — leg_standard.scad v2
 // Standard Walking Leg — Coxa · Femur · Tibia · Shields
 // ALL DIMENSIONS CALCULATED — electronics → bone → aerogel → shield
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 // RENDER_PART:
 //   "coxa"         — hip bone

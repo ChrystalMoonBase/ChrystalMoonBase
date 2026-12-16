@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2 · Variant B**
 **Status:** Concept. Every number is an estimate; sources and labels are in [VERIFIED-DATA.md](./VERIFIED-DATA.md).
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > This is the pod described in [overview.md](./overview.md): up to 16 robots, a 35 m mast, 600 m² of solar film. What changes here is the delivery assumption and the mass budget. The functions are unchanged.
 

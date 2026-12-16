@@ -1,6 +1,6 @@
 # Head-Less Design — Sensor Relocation
 
-**CMB8LF-S1-HL · Chrystal Moon Base · CC0**
+**CMB8LF-S1-HL · Chrystal Moon Base · CC BY-NC 4.0**
 
 This document specifies exactly how the sensing layer of the standard prototype's detachable
 head is relocated into the body, with no separate head and no pan/tilt. It is the engineering

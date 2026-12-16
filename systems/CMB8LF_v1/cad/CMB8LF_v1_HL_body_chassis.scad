@@ -3,7 +3,7 @@
 // Head-Less body shell: spider body + integrated sensor
 // recesses, 9th (head) coupling BLANKED. 8 leg couplings kept.
 // PEEK-CF · two halves (too large for one print)
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 include <CMB8LF_v1_HL_config.scad>

@@ -3,7 +3,7 @@
 **Status:** Options and data for review — **not a decision.** Final material
 selection is structural/materials engineering work requiring test data that does
 not yet exist.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

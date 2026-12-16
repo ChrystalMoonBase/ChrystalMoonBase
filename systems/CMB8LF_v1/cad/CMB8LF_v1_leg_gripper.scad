@@ -3,7 +3,7 @@
 // Gripper Leg — Legs 1 + 2 (left + right)
 // Identical to standard leg BUT tibia ends in laser palm
 // instead of standard footpad
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 // RENDER_PART:
 //   "coxa"         — hip (identical to standard)

@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2**
 **Status:** Concept proposal, version 2 (13 Dec 2026). No prototype exists. Open questions, not specifications. All numbers below are goals, estimates or software-test results unless a source is linked.
-**Licence:** CC0 (documents) · CERN-OHL-S-2.0 (hardware designs)
+**Licence:** CC BY-NC 4.0 (documents and hardware designs)
 **Supersedes:** [`ORIGINAL-CONCEPT-2026-07-20.md`](ORIGINAL-CONCEPT-2026-07-20.md). Per the publishing rule, the original choices are **kept** and listed as "original option" next to the new design; nothing is deleted.
 
 > **Software tests only.** The calculations in [`software-test/`](software-test/) are our own simplified models. They are purely software and give **no guarantee** about a real test. They exist to steer design choices and to give experts focused questions.

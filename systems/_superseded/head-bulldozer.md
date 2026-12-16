@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Robot System Concept
 
 **Status:** Concept proposal  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > **Terminology updated (was "Bulldozer head").** The bulldozer blade is **one of only two
 > heavy tools** a robot still physically swaps on (the other is the digger) — but it mounts on

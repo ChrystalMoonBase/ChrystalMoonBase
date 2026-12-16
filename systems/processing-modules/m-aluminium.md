@@ -1,7 +1,7 @@
 # M-Aluminium — Aluminium Extraction & Refining
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 2/3. The **primary local structural metal** at Peary (highland
 anorthosite is ~27 % Al₂O₃). Reinforcement, frames, fittings, dome fibre feedstock
 (as alumina).

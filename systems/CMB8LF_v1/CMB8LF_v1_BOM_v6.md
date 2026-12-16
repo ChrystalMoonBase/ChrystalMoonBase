@@ -3,7 +3,7 @@
 # CMB8LF Prototype — Bill of Materials v6
 ## Chrystal Moon Base · 8 Legged Freaks · Full Revision
 **Brushless · 24V Distributed · CAN Bus · Vacuum-Proof**
-**CC0 · Berechja Kerkdijk · 2026**
+**CC BY-NC 4.0 · Berechja Kerkdijk · 2026**
 
 ---
 
@@ -284,7 +284,7 @@ Per month (1 leg)    ~€365-520
 
 ---
 
-**DIY ALTERNATIVES (for open-source contributors without a CreatBot):**
+**DIY ALTERNATIVES (for contributors without a CreatBot):**
 
 ### Alt 1 — Intamsys FUNMAT HT Enhanced (€3,500-4,500)
 - Real PEEK printer; chamber to 90°C; nozzle 450°C; ready out of the box
@@ -381,7 +381,7 @@ MONTH 11-12   Calibration + software
 *CMB8LF Prototype · BOM v6 · Full Revision*
 *Multi-AI: Claude · ChatGPT · Gemini · DeepSeek · Meta*
 *Human decisions: Berechja Kerkdijk*
-*CC0 2026 — Chrystal Moon Base — No rights reserved*
+*CC BY-NC 4.0 · 2026 — Chrystal Moon Base — Attribution required · non-commercial*
 *No flags. No patents. For all humanity. 🌙*
 
 

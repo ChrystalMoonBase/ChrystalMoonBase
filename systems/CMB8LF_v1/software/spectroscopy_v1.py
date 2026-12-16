@@ -11,7 +11,7 @@
 #   Format: {"SiO2": 45.2, "Al2O3": 34.1, "CaO": 12.3, ...}
 #
 # Platform: Pi5 (Python 3.x) — for HSI processing
-# CC0 · Chrystal Moon Base · 2026
+# Proprietary · All rights reserved · Chrystal Moon Base · 2026
 # ============================================================
 
 import numpy as np

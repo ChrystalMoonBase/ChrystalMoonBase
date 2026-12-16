@@ -1,7 +1,7 @@
 # M-Oxygen — Oxygen Extraction & Purification
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 2/3. The single most important consumable: life-support atmosphere
 and propellant oxidiser. Largely a *co-product* of the MRE keystone, then purified.
 **Ground truth:** Peary highland / anorthosite (`PEARY-MATERIALS-REFERENCE.md`).

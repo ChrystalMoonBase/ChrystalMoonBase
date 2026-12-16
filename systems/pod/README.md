@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 0.2**
 **Status:** Concept proposal — open question, not a flight specification.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

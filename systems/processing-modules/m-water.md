@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal, sourced. Tentative — **depends on Peary cold-trap ice
 being confirmed.**
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3 (polar stream). Life support, process water, and the feedstock for
 propellant and for hydrogen as a reductant.
 **Ground truth:** Peary highland / anorthosite; polar cold traps unconfirmed.

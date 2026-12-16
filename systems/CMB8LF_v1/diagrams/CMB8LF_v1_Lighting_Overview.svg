@@ -219,6 +219,6 @@
 <line x1="0" y1="2340" x2="1682" y2="2340" stroke="#220000" stroke-width="1.5"/>
 <rect x="0" y="2340" width="1682" height="38" fill="#030810"/>
 <rect x="0" y="2340" width="10" height="38" fill="#660000"/>
-<text x="841" y="2356" text-anchor="middle" style="font-size:9px;font-family:Courier New;fill:#331111;letter-spacing:2px">CMB8LF v1 · AMBIENT LIGHTING · ROG STRIX BREATHING EFFECT · CC0 2026 · CHRYSTAL MOON BASE</text>
+<text x="841" y="2356" text-anchor="middle" style="font-size:9px;font-family:Courier New;fill:#331111;letter-spacing:2px">CMB8LF v1 · AMBIENT LIGHTING · ROG STRIX BREATHING EFFECT · CC BY-NC 4.0 2026 · CHRYSTAL MOON BASE</text>
 <text x="841" y="2370" text-anchor="middle" style="font-size:8px;font-family:Courier New;fill:#220a0a">All zones on 1 WS2812B chain · PEBA Shore 85 diffusers · RGB(180,0,0) · never fully off</text>
 </svg>

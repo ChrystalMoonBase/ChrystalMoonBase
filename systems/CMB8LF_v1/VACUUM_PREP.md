@@ -1,6 +1,6 @@
 # CMB8LF Prototype — Vacuum Preparation v6
 **Protocols for vacuum chamber testing**
-**CC0 · Chrystal Moon Base · 2026**
+**CC BY-NC 4.0 · Chrystal Moon Base · 2026**
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Status:** Concept proposal with sourced technical grounding. Tentative where the
 science is still maturing — flagged as such.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role in the chain:** The keystone. From regolith + energy it produces oxygen,
 molten metal alloys, and ceramic slag at once. Everything in Stage 3 (purification)
 depends on its raw output. See `../../roadmap/processing-chain-peary.md`.

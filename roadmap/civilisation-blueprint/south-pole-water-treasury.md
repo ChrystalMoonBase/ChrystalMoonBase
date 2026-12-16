@@ -3,7 +3,7 @@
 
 **Status:** Speculative long-term vision  
 **Coordinates (proposed):** ~89.5°S, Sverdrup-Henson basin  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

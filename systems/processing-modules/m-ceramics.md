@@ -1,7 +1,7 @@
 # M-Ceramics — Alumina (Al₂O₃) & High-Temperature Ceramics
 
 **Status:** Concept proposal, sourced. Tentative where noted.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 **Role:** Stage 3. High-temperature, hard, electrically-insulating parts — crucible
 liners, furnace/reactor components, electrical insulators, and the **alumina fibre** that
 reinforces the domes.

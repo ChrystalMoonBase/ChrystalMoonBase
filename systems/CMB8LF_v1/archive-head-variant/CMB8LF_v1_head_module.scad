@@ -2,7 +2,7 @@
 // CMB8LF v1 — head_module.scad
 // Head Module — All Sensors · Pan + Tilt
 // Position: BETWEEN leg 1 and leg 2 (not on top)
-// CC0 · Chrystal Moon Base · 2026
+// CC BY-NC 4.0 · Chrystal Moon Base · 2026
 // ============================================================
 
 include <CMB8LF_v1_vacuum_config.scad>

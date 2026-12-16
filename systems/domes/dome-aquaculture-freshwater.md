@@ -3,7 +3,7 @@
 
 **Status:** Concept proposal — significant uncertainties remain
 **Author:** Berechja Kerkdijk
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > Every figure in this document is an estimate, drawn from terrestrial aquaculture data and extrapolated to the lunar environment. None has been validated under lunar conditions, because no such conditions have yet been tested. The purpose of publishing this openly is so that people who can do the calculations — aquaculture engineers, geochemists, process engineers, radiation physicists — find it, and either improve it or show why it cannot work. Both outcomes are valuable.
 

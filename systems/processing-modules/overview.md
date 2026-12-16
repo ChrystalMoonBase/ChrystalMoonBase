@@ -3,7 +3,7 @@
 **Status:** Index to the factory landscape. All modules are concept proposals with
 sourced grounding; tentative throughout. **Ground truth: Peary is highland / anorthosite**
 (`../../PEARY-MATERIALS-REFERENCE.md`).
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 > Visual map: **`processing-chain-diagram.svg`** (renders in GitHub).
 > Chain & ordering logic: **`../../roadmap/processing-chain-peary.md`**.

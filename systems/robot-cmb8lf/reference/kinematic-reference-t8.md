@@ -1,7 +1,7 @@
 # Kinematic Reference: Robugtix T8
 
 **Chrystal Moon Base · Phase 0.2**
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

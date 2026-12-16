@@ -2,7 +2,7 @@
 
 **Chrystal Moon Base · Phase 1.2 (Underground Infrastructure)**
 **Status:** Concept proposal — no prototype exists. This is an open question, not a specification.
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 

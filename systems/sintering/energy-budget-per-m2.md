@@ -2,7 +2,7 @@
 ## Chrystal Moon Base — Sintering Economics
 
 **Status:** Estimate with high uncertainty  
-**Licence:** CC0
+**Licence:** CC BY-NC 4.0
 
 ---
 
